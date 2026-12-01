@@ -1,105 +1,663 @@
-import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
-import { OrbitControls } from "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js";
-import { ALPHABET, ROTOR_SPECS, EnigmaMachine, parsePlugboard, randomConfiguration } from "./enigma/core.js";
+import {
+  ALPHABET,
+  HISTORICAL_PRESETS,
+  ROTOR_SPECS,
+  EnigmaMachine,
+  formatGroups,
+  parsePlugboard,
+  randomConfiguration,
+  runSelfTests
+} from "./enigma/core.js";
+import { EnigmaAudio } from "./enigma/audio.js";
+import { ENIGMA_ROWS, EnigmaScene } from "./scene/enigmaScene.js";
 
-const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
-const names = Object.keys(ROTOR_SPECS), roman = { I: "Ⅰ", II: "Ⅱ", III: "Ⅲ", IV: "Ⅳ", V: "Ⅴ" };
+const $ = (sel) => document.querySelector(sel);
+const $$ = (sel) => [...document.querySelectorAll(sel)];
+
+const PLUG_COLORS = [
+  "#c65b49", "#5496ad", "#d4ad63", "#649e7c", "#a8739c",
+  "#cf7e4e", "#6e8bb8", "#aa9861", "#b86274", "#5aa69a"
+];
+
 const machine = new EnigmaMachine();
-const state = { input: "", output: "", logs: [], operation: "encode", mode: "outer", pressed: new Set(), scene: null };
+const audio = new EnigmaAudio();
+let scene3d = null;
 
-function options() { return names.map((n) => `<option value="${n}">${roman[n]} 号</option>`).join(""); }
-function letters() { return [...ALPHABET].map((l, i) => `<option value="${i}">${l} / ${String(i + 1).padStart(2, "0")}</option>`).join(""); }
-function status(text, error = false) { $("#statusText").textContent = text; $(".status i").style.background = error ? "var(--red)" : "var(--green)"; }
-function config() {
-  return { rotors: $$(".rotor-choice").map((e) => e.value), rings: $$(".ring-choice").map((e) => +e.value),
-    positions: machine.rotors.map((r) => r.position), reflector: $("#reflectorSelect").value, plugboard: machine.plugboardPairs };
+const appState = {
+  inputRaw: "",
+  outputRaw: "",
+  logs: [],
+  pressedKeys: new Set(),
+  selectedPlug: null,
+  lidOpen: true,
+  soundOn: true,
+  toastTimer: null
+};
+
+function showToast(msg) {
+  const el = $("#toast");
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(appState.toastTimer);
+  appState.toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
 }
-function resetSession(clearInput = true) {
-  state.input = ""; state.output = ""; state.logs = []; state.pressed.clear();
-  if (clearInput) $("#textInput").value = "";
-  $$(".key").forEach((e) => e.classList.remove("pressed"));
-  $$(".lamp").forEach((e) => e.classList.remove("on"));
-  update(); logs();
+
+function renderSignalStrip(trace) {
+  const rNames = machine.rotors.map((r) => r.name);
+  const nodes = trace
+    ? [
+        { tag: "键入", val: trace.input, cls: "fwd" },
+        { tag: "插线", val: trace.plugIn, cls: "fwd" },
+        { tag: "ETW", val: trace.etwIn, cls: "fwd" },
+        { tag: `右 ${rNames[2]}`, val: trace.forward[0], cls: "fwd" },
+        { tag: `中 ${rNames[1]}`, val: trace.forward[1], cls: "fwd" },
+        { tag: `左 ${rNames[0]}`, val: trace.forward[2], cls: "fwd" },
+        { tag: `UKW-${trace.reflector}`, val: trace.reflected, cls: "ukw" },
+        { tag: `左 ${rNames[0]}`, val: trace.reverse[0], cls: "rev" },
+        { tag: `中 ${rNames[1]}`, val: trace.reverse[1], cls: "rev" },
+        { tag: `右 ${rNames[2]}`, val: trace.reverse[2], cls: "rev" },
+        { tag: "ETW", val: trace.etwOut, cls: "rev" },
+        { tag: "插线", val: trace.output, cls: "rev" },
+        { tag: "灯亮", val: trace.output, cls: "rev" }
+      ]
+    : [
+        { tag: "键入", val: "·", cls: "fwd" },
+        { tag: "插线", val: "·", cls: "fwd" },
+        { tag: "ETW", val: "·", cls: "fwd" },
+        { tag: `右 ${rNames[2]}`, val: "·", cls: "fwd" },
+        { tag: `中 ${rNames[1]}`, val: "·", cls: "fwd" },
+        { tag: `左 ${rNames[0]}`, val: "·", cls: "fwd" },
+        { tag: `UKW-${machine.reflectorName}`, val: "·", cls: "ukw" },
+        { tag: `左 ${rNames[0]}`, val: "·", cls: "rev" },
+        { tag: `中 ${rNames[1]}`, val: "·", cls: "rev" },
+        { tag: `右 ${rNames[2]}`, val: "·", cls: "rev" },
+        { tag: "ETW", val: "·", cls: "rev" },
+        { tag: "插线", val: "·", cls: "rev" },
+        { tag: "灯亮", val: "·", cls: "rev" }
+      ];
+
+  $("#signalFlow").innerHTML = nodes
+    .map(
+      (n) =>
+        `<div class="sig-node ${n.cls}${trace ? " active" : ""}"><span class="sig-val">${n.val}</span><span class="sig-tag">${n.tag}</span></div>`
+    )
+    .join("");
 }
-function update() {
-  const decode = state.operation === "decode", il = decode ? "密文" : "明文", ol = decode ? "明文" : "密文";
-  $("#textInputLabel").textContent = `输入${il}`; $("#textInput").placeholder = `粘贴${il}，仅处理英文字母 A–Z`;
-  $("#textInput").setAttribute("aria-label", `输入${il}`); $("#inputReadoutLabel").textContent = il; $("#outputReadoutLabel").textContent = ol;
-  $("#inputReadout").textContent = state.input || "—"; $("#outputReadout").textContent = state.output || "—";
-  $("#signalCount").textContent = `${String([...state.input].filter((x) => ALPHABET.includes(x)).length).padStart(2, "0")} 个字母`;
-  $("#operationNote").textContent = decode ? "解码：输入密文，使用当前转子设置还原明文" : "编码：输入明文，使用当前转子设置生成密文";
-  $("#pathDirection").textContent = decode ? "密文输入 / 同路径逆运算" : "明文输入 / 正向加密";
+
+function buildRotorRows() {
+  const rotorOpts = Object.keys(ROTOR_SPECS)
+    .map((n) => `<option value="${n}">${n} (${ROTOR_SPECS[n].notch})</option>`)
+    .join("");
+  const ringOpts = [...ALPHABET]
+    .map((l, i) => `<option value="${i}">${l} · ${String(i + 1).padStart(2, "0")}</option>`)
+    .join("");
+
+  const slotTitles = ["左 R1", "中 R2", "右 R3"];
+  $("#rotorList").innerHTML = slotTitles
+    .map(
+      (title, idx) => `
+      <div class="rotor-row" data-slot="${idx}">
+        <div class="slot-name">${title.split(" ")[0]}<small>${title.split(" ")[1]}</small></div>
+        <select class="rotor-select" aria-label="${title} 转子型号">${rotorOpts}</select>
+        <select class="ring-select" aria-label="${title} 环设置">${ringOpts}</select>
+        <div class="window-stepper">
+          <button type="button" data-delta="-1" aria-label="${title} 窗口减一">−</button>
+          <span class="window-letter">A</span>
+          <button type="button" data-delta="1" aria-label="${title} 窗口加一">+</button>
+        </div>
+      </div>`
+    )
+    .join("");
 }
-function syncRotors() {
-  machine.rotors.forEach((r, i) => { const row = $(`.rotor-row[data-index="${i}"]`); if (!row) return;
-    row.querySelector(".rotor-choice").value = r.name; row.querySelector(".ring-choice").value = String(r.ring);
-    row.querySelector(".window").textContent = ALPHABET[r.position]; if (state.scene?.rotors[i]) state.scene.rotors[i].rotation.z = -r.position * Math.PI * 2 / 26;
+
+function buildTouchPad() {
+  $("#padLamps").innerHTML = ENIGMA_ROWS.map(
+    (row) => `<div class="pad-row">${[...row].map((ch) => `<span class="pad-lamp" data-lamp="${ch}">${ch}</span>`).join("")}</div>`
+  ).join("");
+
+  $("#padKeys").innerHTML = ENIGMA_ROWS.map(
+    (row) => `<div class="pad-row">${[...row].map((ch) => `<button class="pad-key" type="button" data-key="${ch}">${ch}</button>`).join("")}</div>`
+  ).join("");
+}
+
+function buildPlugMatrix() {
+  $("#plugMatrix").innerHTML = [...ALPHABET]
+    .map((ch) => `<button class="plug-cell" type="button" data-plug="${ch}">${ch}</button>`)
+    .join("");
+}
+
+function syncUI() {
+  // 转子列表与顶栏实时窗口
+  machine.rotors.forEach((r, idx) => {
+    const row = $(`.rotor-row[data-slot="${idx}"]`);
+    if (!row) return;
+    row.querySelector(".rotor-select").value = r.name;
+    row.querySelector(".ring-select").value = String(r.ring);
+    row.querySelector(".window-letter").textContent = ALPHABET[r.position];
+  });
+
+  const posStr = machine.getDisplayPositions();
+  $("#windowLiveReadout").textContent = `窗口 ${posStr[0]} · ${posStr[1]} · ${posStr[2]}`;
+
+  // 反射器分段按钮
+  $$("[data-reflector]").forEach((btn) => {
+    const active = btn.dataset.reflector === machine.reflectorName;
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-checked", String(active));
+  });
+
+  // 电报纸带
+  $("#inputTape").textContent = formatGroups(appState.inputRaw) || "—";
+  $("#outputTape").textContent = formatGroups(appState.outputRaw) || "—";
+  $("#tapeCount").textContent = `${appState.inputRaw.length} 字符`;
+
+  // 插线板矩阵与配对列表
+  renderPlugboardUI();
+
+  // 信号路径条
+  renderSignalStrip(machine.lastTrace);
+
+  // 逐键日志
+  renderLogs();
+
+  // 同步 3D 模型
+  scene3d?.syncMachineState(machine);
+  scene3d?.setSelectedPlugLetter(appState.selectedPlug);
+}
+
+function renderPlugboardUI() {
+  const pairs = machine.plugboardPairs;
+  const colorMap = new Map();
+  pairs.forEach((pair, idx) => {
+    const color = PLUG_COLORS[idx % PLUG_COLORS.length];
+    colorMap.set(pair[0], color);
+    colorMap.set(pair[1], color);
+  });
+
+  $$(".plug-cell").forEach((cell) => {
+    const ch = cell.dataset.plug;
+    const isSelected = ch === appState.selectedPlug;
+    const pairColor = colorMap.get(ch);
+    cell.classList.toggle("selected", isSelected);
+    cell.classList.toggle("paired", Boolean(pairColor) && !isSelected);
+    if (pairColor) {
+      cell.style.setProperty("--pair-color", pairColor);
+    } else {
+      cell.style.removeProperty("--pair-color");
+    }
+  });
+
+  $("#plugStatus").textContent = appState.selectedPlug
+    ? `已选中插孔 ${appState.selectedPlug}，请再点另一个字母完成连线`
+    : `已连接 ${pairs.length} / 10 对（点击两孔连线，或直接点击 3D 机身正面插孔）`;
+
+  $("#plugTextInput").value = pairs.join(" ");
+  $("#plugPairList").innerHTML = pairs.length
+    ? pairs
+        .map((pair, idx) => {
+          const color = PLUG_COLORS[idx % PLUG_COLORS.length];
+          return `<span class="pair-item" style="--pair-color:${color}">${pair[0]} ↔ ${pair[1]}<button type="button" data-remove-pair="${pair}" aria-label="断开 ${pair}">×</button></span>`;
+        })
+        .join("")
+    : `<span class="hint-text">当前无插线连接</span>`;
+}
+
+function renderLogs() {
+  const wrap = $("#logRows");
+  if (!appState.logs.length) {
+    wrap.innerHTML = `<div class="log-empty">按下任意字母键或运行历史密电后显示逐键追踪</div>`;
+    return;
+  }
+  wrap.innerHTML = appState.logs
+    .slice(-40)
+    .reverse()
+    .map(
+      (item) => `
+      <div class="log-row">
+        <span>${String(item.idx).padStart(2, "0")}</span>
+        <span>${item.window}${item.doubleStepped ? "*" : ""}</span>
+        <span class="log-map">${item.input} → ${item.output}</span>
+        <span class="log-path">${item.summary}</span>
+      </div>`
+    )
+    .join("");
+}
+
+function clearTapeOnly() {
+  appState.inputRaw = "";
+  appState.outputRaw = "";
+  appState.logs = [];
+  appState.pressedKeys.clear();
+  setLampLit(null);
+  scene3d?.showSignalTrace(null);
+}
+
+function setLampLit(letter) {
+  $$(".pad-lamp").forEach((el) => el.classList.toggle("lit", el.dataset.lamp === letter));
+  scene3d?.setActiveLamp(letter);
+}
+
+function handleKeyPress(rawLetter) {
+  const letter = String(rawLetter || "").toUpperCase();
+  if (!ALPHABET.includes(letter) || appState.pressedKeys.has(letter)) return;
+  appState.pressedKeys.add(letter);
+
+  // 如果盒盖处于闭合状态，自动打开以便观察灯板与键盘
+  if (!appState.lidOpen) {
+    setLidState(true);
+  }
+
+  const out = machine.encryptLetter(letter);
+  const trace = machine.lastTrace;
+  const steppedCount = trace.stepped.filter(Boolean).length;
+
+  appState.inputRaw += letter;
+  appState.outputRaw += out;
+  appState.logs.push({
+    idx: appState.logs.length + 1,
+    window: trace.window,
+    input: letter,
+    output: out,
+    doubleStepped: trace.doubleStepped,
+    summary: `${trace.plugIn}→[${trace.forward.join("")}]→${trace.reflected}→[${trace.reverse.join("")}]`
+  });
+
+  audio.playKeyPress(steppedCount);
+  scene3d?.pressKeyVisual(letter);
+  $(`.pad-key[data-key="${letter}"]`)?.classList.add("pressed");
+  setLampLit(out);
+  scene3d?.showSignalTrace(trace);
+  syncUI();
+}
+
+function handleKeyRelease(rawLetter) {
+  const letter = String(rawLetter || "").toUpperCase();
+  if (!appState.pressedKeys.has(letter)) return;
+  appState.pressedKeys.delete(letter);
+
+  audio.playKeyRelease();
+  scene3d?.releaseKeyVisual(letter);
+  $(`.pad-key[data-key="${letter}"]`)?.classList.remove("pressed");
+
+  if (appState.pressedKeys.size === 0) {
+    setLampLit(null);
+  }
+}
+
+function runBatchText(text, resetBefore = true) {
+  const clean = String(text ?? "").toUpperCase().replace(/[^A-Z]/g, "");
+  if (!clean) {
+    showToast("请输入英文字母 A–Z");
+    return;
+  }
+  if (!appState.lidOpen) setLidState(true);
+  if (resetBefore) {
+    machine.reset();
+    clearTapeOnly();
+  }
+
+  for (const ch of clean) {
+    const out = machine.encryptLetter(ch);
+    const trace = machine.lastTrace;
+    appState.inputRaw += ch;
+    appState.outputRaw += out;
+    appState.logs.push({
+      idx: appState.logs.length + 1,
+      window: trace.window,
+      input: ch,
+      output: out,
+      doubleStepped: trace.doubleStepped,
+      summary: `${trace.plugIn}→[${trace.forward.join("")}]→${trace.reflected}→[${trace.reverse.join("")}]`
+    });
+  }
+
+  audio.playKeyPress(2);
+  const last = machine.lastTrace;
+  if (last) {
+    setLampLit(last.output);
+    scene3d?.showSignalTrace(last);
+    setTimeout(() => {
+      if (appState.pressedKeys.size === 0) setLampLit(null);
+    }, 1100);
+  }
+  syncUI();
+  showToast(`已转换 ${clean.length} 个字母`);
+}
+
+function handlePlugClick(letter) {
+  const pairs = [...machine.plugboardPairs];
+  const existingIdx = pairs.findIndex((p) => p.includes(letter));
+
+  // 如果点到已连线的插孔，直接拔掉该导线
+  if (existingIdx >= 0) {
+    const removed = pairs.splice(existingIdx, 1)[0];
+    appState.selectedPlug = null;
+    applyPlugboardPairs(pairs);
+    audio.playPlug(false);
+    showToast(`已拔除插线 ${removed[0]} ↔ ${removed[1]}`);
+    return;
+  }
+
+  if (!appState.selectedPlug) {
+    appState.selectedPlug = letter;
+    audio.playRotorTick();
+    syncUI();
+    return;
+  }
+
+  if (appState.selectedPlug === letter) {
+    appState.selectedPlug = null;
+    syncUI();
+    return;
+  }
+
+  if (pairs.length >= 10) {
+    appState.selectedPlug = null;
+    showToast("插线板最多支持 10 对连接");
+    syncUI();
+    return;
+  }
+
+  const a = appState.selectedPlug;
+  const b = letter;
+  const pair = a < b ? `${a}${b}` : `${b}${a}`;
+  pairs.push(pair);
+  appState.selectedPlug = null;
+  applyPlugboardPairs(pairs);
+  audio.playPlug(true);
+  showToast(`已连接插线 ${pair[0]} ↔ ${pair[1]}`);
+}
+
+function applyPlugboardPairs(pairs) {
+  $("#plugError").textContent = "";
+  machine.applyConfiguration({
+    rotors: machine.rotors.map((r) => r.name),
+    rings: machine.rotors.map((r) => r.ring),
+    positions: machine.rotors.map((r) => r.position),
+    reflector: machine.reflectorName,
+    plugboard: pairs
+  });
+  clearTapeOnly();
+  syncUI();
+}
+
+function setLidState(open) {
+  appState.lidOpen = Boolean(open);
+  scene3d?.setLidOpen(appState.lidOpen);
+  $("#lidToggleBtn").textContent = appState.lidOpen ? "合上木盖" : "打开木盖";
+  audio.playLid(appState.lidOpen);
+}
+
+function bindEvents() {
+  // 视图三态切换
+  $$("[data-view]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const mode = btn.dataset.view;
+      $$("[data-view]").forEach((b) => {
+        const active = b.dataset.view === mode;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-selected", String(active));
+      });
+      if (mode !== "solid" && !appState.lidOpen) {
+        appState.lidOpen = true;
+        $("#lidToggleBtn").textContent = "合上木盖";
+      }
+      scene3d?.setViewMode(mode, true);
+    });
+  });
+
+  $("#lidToggleBtn").addEventListener("click", () => setLidState(!appState.lidOpen));
+  $("#resetCamBtn").addEventListener("click", () => scene3d?.resetCamera());
+
+  // 顶栏工具
+  $("#soundToggleBtn").addEventListener("click", () => {
+    appState.soundOn = !appState.soundOn;
+    audio.setEnabled(appState.soundOn);
+    $("#soundToggleBtn").textContent = appState.soundOn ? "音效：开" : "音效：关";
+    $("#soundToggleBtn").setAttribute("aria-pressed", String(appState.soundOn));
+  });
+
+  $("#randomKeyBtn").addEventListener("click", () => {
+    const cfg = randomConfiguration();
+    machine.applyConfiguration(cfg);
+    appState.selectedPlug = null;
+    clearTapeOnly();
+    audio.playRotorTick();
+    syncUI();
+    showToast(`已生成随机日钥：${cfg.rotors.join("-")} / 窗 ${machine.getDisplayPositions()}`);
+  });
+
+  $("#resetMachineBtn").addEventListener("click", () => {
+    machine.reset();
+    clearTapeOnly();
+    audio.playRotorTick();
+    syncUI();
+    showToast(`窗口已复位至 ${machine.getDisplayPositions()}`);
+  });
+
+  // 右侧分页
+  $$(".tab-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = btn.dataset.tab;
+      $$(".tab-btn").forEach((b) => {
+        const active = b.dataset.tab === target;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-selected", String(active));
+      });
+      $$(".tab-pane").forEach((pane) => {
+        const show = pane.id === `pane-${target}`;
+        pane.hidden = !show;
+        pane.classList.toggle("active", show);
+      });
+    });
+  });
+
+  // 转子型号 / 环设置 / 步进按钮
+  $("#rotorList").addEventListener("change", (e) => {
+    if (!e.target.matches(".rotor-select, .ring-select")) return;
+    const rotors = $$(".rotor-select").map((s) => s.value);
+    const rings = $$(".ring-select").map((s) => Number(s.value));
+    if (new Set(rotors).size !== 3) {
+      showToast("三个槽位不能装入相同型号的转子");
+      syncUI();
+      return;
+    }
+    machine.applyConfiguration({
+      rotors,
+      rings,
+      positions: machine.rotors.map((r) => r.position),
+      reflector: machine.reflectorName,
+      plugboard: machine.plugboardPairs
+    });
+    clearTapeOnly();
+    audio.playRotorTick();
+    syncUI();
+  });
+
+  $("#rotorList").addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-delta]");
+    if (!btn) return;
+    const slot = Number(btn.closest(".rotor-row").dataset.slot);
+    machine.stepRotorManual(slot, Number(btn.dataset.delta));
+    clearTapeOnly();
+    audio.playRotorTick();
+    syncUI();
+  });
+
+  // 反射器切换
+  $$("[data-reflector]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      machine.applyConfiguration({
+        rotors: machine.rotors.map((r) => r.name),
+        rings: machine.rotors.map((r) => r.ring),
+        positions: machine.rotors.map((r) => r.position),
+        reflector: btn.dataset.reflector,
+        plugboard: machine.plugboardPairs
+      });
+      clearTapeOnly();
+      audio.playRotorTick();
+      syncUI();
+    });
+  });
+
+  // 历史密电与经典测试一键加载并运行
+  $$("[data-preset]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const preset = HISTORICAL_PRESETS[btn.dataset.preset];
+      if (!preset) return;
+      machine.applyConfiguration(preset);
+      appState.selectedPlug = null;
+      $("#batchInput").value = preset.sampleText;
+      $("#presetDesc").textContent = preset.description;
+      runBatchText(preset.sampleText, true);
+    });
+  });
+
+  // 批量转换与纸带操作
+  $("#runBatchBtn").addEventListener("click", () => runBatchText($("#batchInput").value, true));
+  $("#batchInput").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      runBatchText($("#batchInput").value, true);
+    }
+  });
+
+  $("#swapVerifyBtn").addEventListener("click", () => {
+    if (!appState.outputRaw) {
+      showToast("先输入或转换一段文字再验算互逆还原");
+      return;
+    }
+    const cipher = appState.outputRaw;
+    $("#batchInput").value = formatGroups(cipher);
+    runBatchText(cipher, true);
+    showToast("已复位初态并回填密文，输出即原始明文");
+  });
+
+  $("#copyOutputBtn").addEventListener("click", async () => {
+    const text = formatGroups(appState.outputRaw);
+    if (!text) return showToast("当前没有可复制的输出");
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast("已复制输出电文");
+    } catch {
+      showToast("复制失败，请手动选中文本");
+    }
+  });
+
+  $("#clearTapeBtn").addEventListener("click", () => {
+    $("#batchInput").value = "";
+    machine.reset();
+    clearTapeOnly();
+    syncUI();
+  });
+
+  $("#togglePadBtn").addEventListener("click", () => {
+    const pad = $("#touchPad");
+    const nextHidden = !pad.hidden;
+    pad.hidden = nextHidden;
+    $("#togglePadBtn").setAttribute("aria-expanded", String(!nextHidden));
+  });
+
+  // 2D 触控键盘
+  $("#padKeys").addEventListener("pointerdown", (e) => {
+    const btn = e.target.closest(".pad-key");
+    if (!btn) return;
+    e.preventDefault();
+    handleKeyPress(btn.dataset.key);
+  });
+  $("#padKeys").addEventListener("pointerup", (e) => {
+    const btn = e.target.closest(".pad-key");
+    if (btn) handleKeyRelease(btn.dataset.key);
+  });
+  $("#padKeys").addEventListener("pointerleave", () => {
+    [...appState.pressedKeys].forEach(handleKeyRelease);
+  });
+
+  // 插线板矩阵、文本输入与删除
+  $("#plugMatrix").addEventListener("click", (e) => {
+    const cell = e.target.closest(".plug-cell");
+    if (cell) handlePlugClick(cell.dataset.plug);
+  });
+
+  $("#plugApplyBtn").addEventListener("click", () => {
+    try {
+      const pairs = parsePlugboard($("#plugTextInput").value);
+      appState.selectedPlug = null;
+      applyPlugboardPairs(pairs);
+      audio.playPlug(true);
+      showToast(`插线板已更新（${pairs.length} 对）`);
+    } catch (err) {
+      $("#plugError").textContent = err.message;
+    }
+  });
+
+  $("#plugClearBtn").addEventListener("click", () => {
+    appState.selectedPlug = null;
+    applyPlugboardPairs([]);
+    audio.playPlug(false);
+    showToast("已拔除全部插线");
+  });
+
+  $("#plugPairList").addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-remove-pair]");
+    if (!btn) return;
+    const target = btn.dataset.removePair;
+    applyPlugboardPairs(machine.plugboardPairs.filter((p) => p !== target));
+    audio.playPlug(false);
+  });
+
+  // 实体电脑键盘直接敲击 A–Z
+  window.addEventListener("keydown", (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.target && e.target.matches("input, select, textarea")) return;
+    if (/^[a-zA-Z]$/.test(e.key)) {
+      e.preventDefault();
+      handleKeyPress(e.key);
+    }
+  });
+  window.addEventListener("keyup", (e) => {
+    if (/^[a-zA-Z]$/.test(e.key)) handleKeyRelease(e.key);
+  });
+  window.addEventListener("blur", () => {
+    [...appState.pressedKeys].forEach(handleKeyRelease);
   });
 }
-function logs() {
-  const panel = $("#logPanel"); if (!$("#logToggle").checked) { panel.innerHTML = '<div class="log-empty">日志已隐藏</div>'; return; }
-  panel.innerHTML = state.logs.length ? state.logs.slice(-16).reverse().map((e) => `<div class="log-entry"><strong>${e.index}</strong><span>${e.window}</span><span>${e.input} → ${e.output}</span><span>${e.reflector}</span></div>`).join("") : '<div class="log-empty">输入字母后显示逐键记录</div>';
+
+function renderSelfChecks() {
+  const results = runSelfTests();
+  $("#selfCheckList").innerHTML = results
+    .map(
+      (r) =>
+        `<li><span>${r.label}</span><strong class="${r.pass ? "" : "fail"}">${r.pass ? "通过" : "失败"}</strong></li>`
+    )
+    .join("");
 }
-function lamp(letter) { $$(".lamp").forEach((e) => e.classList.toggle("on", e.dataset.letter === letter)); }
-function trace(t) {
-  $$(".path-node").forEach((e) => e.classList.remove("active")); if (!t) { $(".path-node").classList.add("active"); $("#pathCaption").textContent = "等待按键"; return; }
-  $$(".path-node").forEach((e, i) => setTimeout(() => e.classList.add("active"), i * 45)); $("#pathCaption").textContent = `${t.input} → ${t.output} · ${machine.getDisplayPositions()}`;
+
+function init3D() {
+  try {
+    scene3d = new EnigmaScene($("#enigmaCanvas"), {
+      onKeyPress: (ch) => handleKeyPress(ch),
+      onKeyRelease: (ch) => handleKeyRelease(ch),
+      onRotorClick: (slot, delta) => {
+        machine.stepRotorManual(slot, delta);
+        clearTapeOnly();
+        audio.playRotorTick();
+        syncUI();
+      },
+      onPlugClick: (ch) => handlePlugClick(ch)
+    });
+    scene3d.syncMachineState(machine);
+  } catch (err) {
+    console.error("Enigma 3D initialization error:", err);
+    $("#webglFallback").hidden = false;
+  }
 }
-function press(letter) {
-  letter = letter.toUpperCase(); if (!ALPHABET.includes(letter) || state.pressed.has(letter)) return; state.pressed.add(letter);
-  $(`.key[data-letter="${letter}"]`)?.classList.add("pressed"); const output = machine.encryptLetter(letter);
-  state.input += letter; state.output += output; $("#textInput").value = state.input; lamp(output);
-  state.logs.push({ index: state.logs.length + 1, input: letter, output, window: machine.getDisplayPositions(), reflector: machine.reflectorName });
-  update(); syncRotors(); trace(machine.lastTrace); logs(); status("信号通过");
-}
-function release(letter) { state.pressed.delete(letter.toUpperCase()); $(`.key[data-letter="${letter.toUpperCase()}"]`)?.classList.remove("pressed"); if (!state.pressed.size) $$(".lamp").forEach((e) => e.classList.remove("on")); }
-function processText() {
-  const text = $("#textInput").value.toUpperCase(); machine.reset(); resetSession(false);
-  for (const ch of text) { if (ALPHABET.includes(ch)) { const out = machine.encryptLetter(ch); state.input += ch; state.output += out; state.logs.push({ index: state.logs.length + 1, input: ch, output: out, window: machine.getDisplayPositions(), reflector: machine.reflectorName }); } else { state.input += ch; state.output += ch; } }
-  update(); syncRotors(); logs(); trace(machine.lastTrace); status(state.operation === "decode" ? "解码完成" : "编码完成");
-}
-function operation(mode) { state.operation = mode; machine.reset(); resetSession(); $$(".operation-btn").forEach((e) => { const active = e.dataset.operation === mode; e.classList.toggle("active", active); e.setAttribute("aria-selected", active); }); update(); status(mode === "decode" ? "解码模式" : "编码模式"); }
-function buildUI() {
-  $("#rotorRows").innerHTML = ["左", "中", "右"].map((slot, i) => `<div class="rotor-row" data-index="${i}"><span class="rotor-slot">${slot}</span><select class="rotor-choice" aria-label="${slot}转子">${options()}</select><select class="ring-choice" aria-label="${slot}环设置">${letters()}</select><span class="window">${"AAA"[i]}</span><div class="stepper"><button type="button" data-step="-1">−</button><button type="button" data-step="1">＋</button></div></div>`).join("");
-  $("#keyboard").innerHTML = ["QWERTZUIOP", "ASDFGHJKL", "YXCVBNM"].map((r) => `<div class="key-row">${[...r].map((l) => `<button class="key" type="button" data-letter="${l}">${l}</button>`).join("")}</div>`).join("");
-  $("#lamps").innerHTML = [...ALPHABET].map((l) => `<div class="lamp" data-letter="${l}">${l}</div>`).join("");
-  syncRotors();
-}
-function bind() {
-  $$(".rotor-choice,.ring-choice").forEach((e) => e.addEventListener("change", () => { const c = config(); if (new Set(c.rotors).size !== 3) return status("三个转子不能重复", true); machine.applyConfiguration(c); resetSession(); syncRotors(); status("设置已更新"); }));
-  $$(".stepper button").forEach((e) => e.addEventListener("click", () => { const i = +e.closest(".rotor-row").dataset.index, p = machine.rotors.map((r) => r.position); p[i] = (p[i] + +e.dataset.step + 26) % 26; machine.setPositions(p); resetSession(); syncRotors(); }));
-  $$(".key").forEach((e) => { const l = e.dataset.letter; e.addEventListener("pointerdown", (x) => { x.preventDefault(); press(l); }); e.addEventListener("pointerup", () => release(l)); e.addEventListener("pointerleave", () => release(l)); });
-  window.addEventListener("keydown", (e) => { if (!e.target.matches("input,select,button") && /^[a-zA-Z]$/.test(e.key)) { e.preventDefault(); press(e.key); } });
-  window.addEventListener("keyup", (e) => { if (/^[a-zA-Z]$/.test(e.key)) release(e.key); }); window.addEventListener("blur", () => [...state.pressed].forEach(release));
-  $("#encodeModeBtn").addEventListener("click", () => operation("encode")); $("#decodeModeBtn").addEventListener("click", () => operation("decode"));
-  $("#processTextBtn").addEventListener("click", processText); $("#textInput").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); processText(); } });
-  $("#clearTextBtn").addEventListener("click", () => { machine.reset(); resetSession(); syncRotors(); status("文本已清空"); }); $("#logToggle").addEventListener("change", logs);
-  $("#reflectorSelect").addEventListener("change", () => { machine.applyConfiguration({ ...config(), reflector: $("#reflectorSelect").value }); resetSession(); status("反射器已更新"); });
-  $("#plugboardApply").addEventListener("click", () => { try { const pairs = parsePlugboard($("#plugboardInput").value); machine.applyConfiguration({ ...config(), plugboard: pairs }); $("#plugboardInput").value = pairs.join(" "); $("#plugboardError").textContent = ""; resetSession(); renderPlugs(); status("插线板已更新"); } catch (e) { $("#plugboardError").textContent = e.message; status("插线板设置有误", true); } });
-  $("#resetBtn").addEventListener("click", () => { machine.reset(); resetSession(); syncRotors(); status("已恢复当前设置"); });
-  $("#presetBtn").addEventListener("click", () => { machine.applyConfiguration({ rotors: ["II", "IV", "V"], rings: [1, 10, 2], positions: [0, 3, 19], reflector: "B", plugboard: ["AV", "BS", "CG", "DL", "FU"] }); $("#reflectorSelect").value = "B"; $("#plugboardInput").value = machine.plugboardPairs.join(" "); resetSession(); syncRotors(); renderPlugs(); status("示例日钥已载入"); });
-  $("#randomBtn").addEventListener("click", () => { const c = randomConfiguration(); machine.applyConfiguration(c); $("#reflectorSelect").value = c.reflector; $("#plugboardInput").value = ""; resetSession(); syncRotors(); renderPlugs(); status("随机密钥已生成"); });
-  $$(".mode-btn").forEach((e) => e.addEventListener("click", () => { const inner = e.dataset.mode === "inner"; state.mode = e.dataset.mode; $$(".mode-btn").forEach((b) => { const a = b.dataset.mode === state.mode; b.classList.toggle("active", a); b.setAttribute("aria-selected", a); }); $("#modeCaption").textContent = inner ? "内部视图 / INTERNAL" : "外观视图 / MACHINE VIEW"; state.scene?.inner && (state.scene.inner.visible = inner); status(inner ? "内部模式" : "外观模式"); }));
-}
-function renderPlugs() { const pairs = machine.plugboardPairs; $("#plugboardChips").innerHTML = pairs.length ? pairs.map((p) => `<span class="plug-chip">${p[0]} ↔ ${p[1]}</span>`).join("") : '<span class="empty-chip">未连接</span>'; }
-function sprite(text, color = "#efd49a") { const c = document.createElement("canvas"); c.width = 128; c.height = 64; const x = c.getContext("2d"); x.fillStyle = color; x.font = "700 28px monospace"; x.textAlign = "center"; x.fillText(text, 64, 38); const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true })); s.scale.set(.55, .28, 1); return s; }
-function scene() {
-  const canvas = $("#scene"), renderer = new THREE.WebGLRenderer({ canvas, antialias: true }); renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setClearColor(0x10191b);
-  const world = new THREE.Scene(), camera = new THREE.PerspectiveCamera(34, 1, .1, 100); camera.position.set(8, 5.6, 10.6); const controls = new OrbitControls(camera, canvas); controls.enableDamping = true; controls.target.set(0, .2, 0);
-  world.add(new THREE.HemisphereLight(0xdbe2dc, 0x182326, 2.2)); const light = new THREE.DirectionalLight(0xf2d6a3, 3); light.position.set(4, 8, 7); world.add(light);
-  const root = new THREE.Group(); world.add(root); const outer = new THREE.Group(); root.add(outer); const inner = new THREE.Group(); root.add(inner);
-  const m = (color, roughness = .5, metalness = .2) => new THREE.MeshStandardMaterial({ color, roughness, metalness });
-  const body = new THREE.Mesh(new THREE.BoxGeometry(7.9, 2.25, 4.2), m(0x5b3c27, .82, .08)); body.position.y = -.15; outer.add(body);
-  const panel = new THREE.Mesh(new THREE.BoxGeometry(7.25, .08, 3.58), m(0x151e20, .38, .3)); panel.position.y = 1.12; outer.add(panel);
-  const lid = new THREE.Mesh(new THREE.BoxGeometry(7.75, .14, 3.55), m(0x795037, .76, .08)); lid.position.set(0, 1.15, -1.1); outer.add(lid);
-  const rots = ["I", "II", "III"].map((n, i) => { const g = new THREE.Group(); const r = new THREE.Mesh(new THREE.CylinderGeometry(.72, .72, .46, 40), m(0x9f7745, .3, .7)); r.rotation.x = Math.PI / 2; g.add(r); const ring = new THREE.Mesh(new THREE.TorusGeometry(.71, .05, 12, 40), m(0xd3b172, .28, .8)); ring.position.z = .25; g.add(ring); const t = sprite(roman[n]); t.position.z = .3; g.add(t); g.position.set((i - 1) * 1.65, .35, .15); inner.add(g); return g; });
-  const etw = new THREE.Mesh(new THREE.CylinderGeometry(.58, .58, .18, 32), m(0xc1a26c, .3, .75)); etw.rotation.x = Math.PI / 2; etw.position.set(-2.9, .35, .15); inner.add(etw);
-  const ukw = new THREE.Mesh(new THREE.TorusGeometry(.72, .16, 18, 40), m(0x668f86, .34, .52)); ukw.position.set(2.9, .35, .15); inner.add(ukw);
-  const resize = () => { const w = canvas.clientWidth, h = canvas.clientHeight; camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setSize(w, h, false); }; window.addEventListener("resize", resize); resize();
-  inner.visible = false; state.scene = { inner, rotors: rots }; renderer.setAnimationLoop(() => { rots.forEach((r, i) => r.rotation.z += (-(machine.rotors[i]?.position || 0) * Math.PI * 2 / 26 - r.rotation.z) * .15); controls.update(); renderer.render(world, camera); });
-}
-function runChecks() {
-  const checks = [["T1", new EnigmaMachine().encryptText("AAAAA") === "BDZGO"], ["D1", (() => { const c = { rotors: ["II", "IV", "V"], rings: [1, 10, 2], positions: [0, 3, 19], reflector: "B", plugboard: ["AV", "BS", "CG", "DL", "FU"] }, p = "THEEAGLEHASLANDED"; return new EnigmaMachine(c).decryptText(new EnigmaMachine(c).encryptText(p)) === p; })()]];
-  $("#testSummary").innerHTML = checks.map(([id, pass]) => `<span class="test-pill${pass ? "" : " fail"}">${id} ${pass ? "通过" : "失败"}</span>`).join("");
-}
-buildUI(); bind(); renderPlugs(); update(); scene(); runChecks();
+
+buildRotorRows();
+buildTouchPad();
+buildPlugMatrix();
+renderSelfChecks();
+bindEvents();
+init3D();
+syncUI();

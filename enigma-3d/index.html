@@ -3,134 +3,210 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#10191b" />
-    <meta name="description" content="恩尼格玛 I 号机三维交互教学演示" />
+    <meta name="theme-color" content="#0e1113" />
+    <meta name="description" content="恩尼格玛 I 号机三维交互实验台：可点击 3D 实体操作、X 光电流透视、严格历史密码学核心与 1941 实战密电验算。" />
+    <title>恩尼格玛 I 号机 · 三维交互实验台</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e1113'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23d4ad63' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%235bc7bd'/%3E%3C/svg%3E" />
     <link rel="stylesheet" href="src/styles.css" />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2310191b'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23d8b978' stroke-width='2'/%3E%3Cpath d='M16 8v16M8 16h16' stroke='%237cd2c8' stroke-width='2'/%3E%3C/svg%3E" />
     <script type="importmap">
       {
         "imports": {
-          "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-          "three/": "https://cdn.jsdelivr.net/npm/three@0.160.0/"
+          "three": "./vendor/three/three.module.min.js",
+          "three/": "./vendor/three/"
         }
       }
     </script>
-    <title>恩尼格玛 I 号机 / 三维交互实验台</title>
   </head>
   <body>
-    <div id="app">
+    <div class="app-shell">
       <header class="topbar">
-        <div class="brand">
-          <div class="brand-mark" aria-hidden="true">⟡</div>
-          <div>
-            <h1>恩尼格玛 I 号机</h1>
-            <p>三维交互实验台 · 教学演示</p>
-          </div>
+        <div class="brand-group">
+          <a class="back-link" href="../trash.html" title="返回垃圾桶">← 垃圾桶</a>
+          <h1>恩尼格玛 I 号机</h1>
         </div>
-        <div class="top-actions">
-          <span class="status"><i></i><span id="statusText">系统就绪</span></span>
-          <button class="tool-btn" id="presetBtn" type="button">载入示例日钥</button>
-          <button class="tool-btn" id="randomBtn" type="button">随机密钥</button>
-          <button class="tool-btn accent" id="resetBtn" type="button">↺ 重置</button>
+        <div class="top-controls">
+          <button class="ghost-btn" id="soundToggleBtn" type="button" aria-pressed="true">音效：开</button>
+          <button class="ghost-btn" id="randomKeyBtn" type="button">随机日钥</button>
+          <button class="ghost-btn" id="resetMachineBtn" type="button">复位窗口</button>
         </div>
       </header>
 
-      <main class="workspace">
-        <section class="stage-panel" aria-label="三维恩尼格玛模型">
-          <div class="stage-toolbar">
-            <div class="mode-switch" role="tablist" aria-label="模型模式">
-              <button class="mode-btn active" data-mode="outer" role="tab" aria-selected="true" type="button">外观模式</button>
-              <button class="mode-btn" data-mode="inner" role="tab" aria-selected="false" type="button">内部模式</button>
-            </div>
-            <span class="drag-hint">拖动旋转 · 滚轮缩放</span>
-          </div>
-          <canvas id="scene" aria-label="Three.js 三维模型"></canvas>
-          <div class="stage-caption">
-            <div><span class="eyebrow" id="modeCaption">外观视图 / MACHINE VIEW</span><strong>ENIGMA I</strong></div>
-            <div class="scene-readout">木箱 · 胶木 · 黄铜<br /><span id="pathCaption">等待按键</span></div>
-          </div>
-        </section>
-
-        <aside class="control-panel">
-          <section class="control-section">
-            <div class="section-title"><h2>转子与设置</h2><span>Rotor assembly</span></div>
-            <div class="rotor-head"><span>位置</span><span>转子</span><span>环设置</span><span>窗口</span><span>调节</span></div>
-            <div id="rotorRows" class="rotor-rows"></div>
-            <div class="reflector-row">
-              <label for="reflectorSelect">反射器 <small>Reflector</small></label>
-              <select id="reflectorSelect" aria-label="反射器">
-                <option value="B">UKW-B</option>
-                <option value="C">UKW-C</option>
-              </select>
-            </div>
-            <div class="config-note">转子顺序为左 → 右；窗口位置为 Grundstellung。修改设置会清空当前输入。</div>
-          </section>
-
-          <section class="control-section">
-            <div class="section-title"><h2>插线板</h2><span>Steckerbrett</span></div>
-            <div class="plug-form">
-              <input id="plugboardInput" type="text" value="" placeholder="例如：AB CD EF" aria-label="插线板配对" />
-              <button id="plugboardApply" class="small-btn" type="button">应用</button>
-            </div>
-            <div id="plugboardError" class="field-error" role="status"></div>
-            <div id="plugboardChips" class="plug-chips"><span class="empty-chip">未连接</span></div>
-          </section>
-
-          <section class="signal-section">
-            <div class="section-title"><h2>操作模式</h2><span id="signalCount">00 个字符</span></div>
-            <div class="operation-switch" role="tablist" aria-label="编码或解码">
-              <button class="operation-btn active" id="encodeModeBtn" data-operation="encode" role="tab" aria-selected="true" type="button">编码</button>
-              <button class="operation-btn" id="decodeModeBtn" data-operation="decode" role="tab" aria-selected="false" type="button">解码</button>
-            </div>
-            <div class="operation-note" id="operationNote">编码：输入明文，输出密文</div>
-            <div class="text-entry">
-              <label for="textInput" id="textInputLabel">输入明文</label>
-              <div class="text-entry-line">
-                <input id="textInput" type="text" autocomplete="off" spellcheck="false" placeholder="输入英文字母 A–Z" aria-label="输入明文" />
-                <button id="processTextBtn" class="small-btn process-btn" type="button">开始</button>
-                <button id="clearTextBtn" class="small-btn" type="button">清空</button>
+      <main class="studio">
+        <section class="stage-column" aria-label="三维恩尼格玛机交互展台">
+          <div class="canvas-wrap">
+            <div class="stage-bar">
+              <div class="segmented" role="tablist" aria-label="三维视图模式">
+                <button class="seg-btn active" data-view="solid" role="tab" aria-selected="true" type="button">实体操作</button>
+                <button class="seg-btn" data-view="xray" role="tab" aria-selected="false" type="button">X 光透视</button>
+                <button class="seg-btn" data-view="exploded" role="tab" aria-selected="false" type="button">拆解光路</button>
+              </div>
+              <div class="stage-actions">
+                <button class="stage-btn" id="lidToggleBtn" type="button">合上木盖</button>
+                <button class="stage-btn" id="resetCamBtn" type="button">归位视角</button>
               </div>
             </div>
-            <div class="section-title path-title"><h2>信号路径</h2><span id="pathDirection">正向 / 反射 / 逆向</span></div>
-            <div id="pathNodes" class="path-nodes">
-              <div class="path-node active"><b>键</b><span>输入</span></div>
-              <div class="path-node"><b>电</b><span>电池</span></div>
-              <div class="path-node"><b>PB</b><span>插线板</span></div>
-              <div class="path-node"><b>ETW</b><span>进位轮</span></div>
-              <div class="path-node"><b>R</b><span>转子组</span></div>
-              <div class="path-node"><b>UKW</b><span>反射器</span></div>
-              <div class="path-node"><b>灯</b><span>输出</span></div>
+
+            <canvas id="enigmaCanvas" aria-label="恩尼格玛 I 号机 Three.js 三维模型"></canvas>
+
+            <div class="stage-footer">
+              <span id="stageHint">直接点击 3D 键盘、黄铜拨轮或正面插孔，或敲击键盘 A–Z</span>
+              <span class="window-live" id="windowLiveReadout">窗口 A · A · A</span>
             </div>
-            <div class="readout-grid">
-              <div class="readout"><span id="inputReadoutLabel">明文</span><strong id="inputReadout">—</strong></div>
-              <div class="readout"><span id="outputReadoutLabel">密文</span><strong id="outputReadout">—</strong></div>
+
+            <div class="webgl-fallback" id="webglFallback" hidden>
+              <p>三维渲染引擎未能加载（请检查网络或 WebGL 支持），右侧电报与密码学模拟仍可正常使用。</p>
+            </div>
+          </div>
+
+          <section class="signal-strip" aria-label="实时往返电信号路径">
+            <div class="signal-head">
+              <h2>电信号往返回路</h2>
+              <div class="signal-legend">
+                <span class="legend-item fwd">去程</span>
+                <span class="legend-item ukw">反射</span>
+                <span class="legend-item rev">回程</span>
+              </div>
+            </div>
+            <div class="signal-flow" id="signalFlow"></div>
+          </section>
+        </section>
+
+        <aside class="inspector" aria-label="密钥与电报控制台">
+          <section class="tape-section">
+            <div class="tape-head">
+              <h2>电报纸带</h2>
+              <span class="tape-meta" id="tapeCount">0 字符</span>
+            </div>
+
+            <div class="tape-rows">
+              <div class="tape-box">
+                <span class="tape-label">输入</span>
+                <output class="tape-code" id="inputTape">—</output>
+              </div>
+              <div class="tape-box output">
+                <span class="tape-label">输出</span>
+                <output class="tape-code" id="outputTape">—</output>
+              </div>
+            </div>
+
+            <div class="batch-row">
+              <input
+                id="batchInput"
+                type="text"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="粘贴或输入英文字母（A–Z）批量转换"
+                aria-label="批量输入电文"
+              />
+              <button class="primary-btn" id="runBatchBtn" type="button">转换</button>
+            </div>
+
+            <div class="tape-actions">
+              <button class="subtle-btn" id="swapVerifyBtn" type="button" title="将输出密文回填并复位转子，一键验证 Enigma 互逆还原">密文回填验算</button>
+              <button class="subtle-btn" id="copyOutputBtn" type="button">复制输出</button>
+              <button class="subtle-btn" id="clearTapeBtn" type="button">清空</button>
+              <button class="subtle-btn mobile-pad-toggle" id="togglePadBtn" type="button" aria-expanded="false">触控键盘</button>
+            </div>
+
+            <div class="touch-pad" id="touchPad" hidden>
+              <div class="pad-lamps" id="padLamps"></div>
+              <div class="pad-keys" id="padKeys"></div>
             </div>
           </section>
 
-          <section class="lamp-section">
-            <div class="section-title"><h2>灯板</h2><span>按住点亮</span></div>
-            <div id="lamps" class="lamps"></div>
+          <nav class="panel-tabs" role="tablist" aria-label="控制分页">
+            <button class="tab-btn active" data-tab="rotors" role="tab" aria-selected="true" type="button">转子与密钥</button>
+            <button class="tab-btn" data-tab="plugboard" role="tab" aria-selected="false" type="button">插线板</button>
+            <button class="tab-btn" data-tab="trace" role="tab" aria-selected="false" type="button">逐键记录</button>
+          </nav>
+
+          <section class="tab-pane active" id="pane-rotors" role="tabpanel">
+            <div class="rotor-grid-head">
+              <span>槽位</span>
+              <span>型号</span>
+              <span>环设置</span>
+              <span>窗口</span>
+            </div>
+            <div class="rotor-list" id="rotorList"></div>
+
+            <div class="reflector-bar">
+              <span>反射器</span>
+              <div class="segmented compact" role="radiogroup" aria-label="反射器型号">
+                <button class="seg-btn active" data-reflector="B" role="radio" aria-checked="true" type="button">UKW-B</button>
+                <button class="seg-btn" data-reflector="C" role="radio" aria-checked="false" type="button">UKW-C</button>
+              </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="preset-block">
+              <div class="block-head">
+                <h3>历史密电与经典测试</h3>
+                <span class="hint-text" id="presetDesc">点击下方案例一键载入密钥</span>
+              </div>
+              <div class="preset-list">
+                <button class="preset-item" data-preset="barbarossa" type="button">
+                  <strong>1941 巴巴罗萨实战密电</strong>
+                  <span>II-IV-V · 环 02-21-12 · 窗 BLA · 10 对插线，一键还原 184 字母德语明文</span>
+                </button>
+                <button class="preset-item" data-preset="doubleStep" type="button">
+                  <strong>机械双步进演示（ADU）</strong>
+                  <span>I-II-III · 窗 ADU，连敲三键观察中转子在缺口 E 处被联动推进两次</span>
+                </button>
+                <button class="preset-item" data-preset="standard" type="button">
+                  <strong>标准出厂基准（AAA）</strong>
+                  <span>I-II-III · 环 AAA · 无插线，输入 AAAAA 严格输出 BDZGO</span>
+                </button>
+              </div>
+            </div>
           </section>
 
-          <section class="keyboard-section" aria-label="QWERTZ 键盘">
-            <div class="section-title"><h2>键盘</h2><span>QWERTZ</span></div>
-            <div id="keyboard" class="keyboard"></div>
+          <section class="tab-pane" id="pane-plugboard" role="tabpanel" hidden>
+            <div class="block-head">
+              <h3>Steckerbrett 插线板</h3>
+              <span class="hint-text" id="plugStatus">已连接 0 / 10 对（点击两个字母配对，或直接点 3D 机身前孔）</span>
+            </div>
+
+            <div class="plug-matrix" id="plugMatrix"></div>
+
+            <div class="plug-input-row">
+              <input id="plugTextInput" type="text" placeholder="快捷输入：AV BS CG DL" aria-label="插线板配对文本" />
+              <button class="subtle-btn" id="plugApplyBtn" type="button">应用</button>
+              <button class="subtle-btn" id="plugClearBtn" type="button">全拔</button>
+            </div>
+            <p class="error-msg" id="plugError" role="status"></p>
+            <div class="plug-pair-list" id="plugPairList"></div>
           </section>
 
-          <section class="log-section">
-            <div class="section-title"><h2>加密日志</h2><label class="toggle"><input id="logToggle" type="checkbox" checked /><span></span>显示</label></div>
-            <div id="logPanel" class="log-panel"><div class="log-empty">输入字母后显示逐键记录</div></div>
+          <section class="tab-pane" id="pane-trace" role="tabpanel" hidden>
+            <div class="block-head">
+              <h3>逐键追踪</h3>
+              <span class="hint-text">同一密钥下加解密完全互逆，且字母永不映射到自身</span>
+            </div>
+            <div class="log-table-wrap">
+              <div class="log-head">
+                <span>#</span>
+                <span>窗口</span>
+                <span>变换</span>
+                <span>路径摘要</span>
+              </div>
+              <div class="log-rows" id="logRows">
+                <div class="log-empty">按下任意字母键或运行历史密电后显示逐键追踪</div>
+              </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="self-check">
+              <h3>历史密码学自检</h3>
+              <ul class="check-list" id="selfCheckList"></ul>
+            </div>
           </section>
         </aside>
       </main>
-
-      <footer class="verification-bar">
-        <div><span class="verify-kicker">M1 CORE CHECK</span><strong>密码核心验收</strong></div>
-        <div id="testSummary" class="test-summary"></div>
-        <p id="specNote" class="spec-note">标准双跳步：III 号转子缺口为 V。</p>
-      </footer>
     </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <script type="module" src="src/main.js"></script>
-    <script type="module" src="src/model-fix.js"></script>
   </body>
 </html>
