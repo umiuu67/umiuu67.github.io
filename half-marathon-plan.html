@@ -1741,8 +1741,18 @@ footer { padding-top: 24px; color: var(--soft); font-size: 13px; }
   function $(id) { return document.getElementById(id); }
   function loadJSON(k, fb) { try { var r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; } catch (e) { return fb; } }
   function saveJSON(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
-  var logs = loadJSON(STORE.logs, {});
-  var vols = loadJSON(STORE.vols, {});
+  /* SEED-LOGS-BEGIN — Muse 端打卡种子：Marston 在微信里报的跑，由 Muse 记在这里并随页面发布；本机浏览器里自己打的勾优先（按字段合并）。由 update_seed.py 根据 checkins.json 生成，勿手改。 */
+  var SEED_LOGS = {};
+  var SEED_VOLS = {};
+  /* SEED-LOGS-END */
+  function mergeSeed(seed, stored) {
+    var out = {};
+    Object.keys(seed || {}).forEach(function (k) { out[k] = Object.assign({}, seed[k]); });
+    Object.keys(stored || {}).forEach(function (k) { out[k] = Object.assign({}, out[k], stored[k]); });
+    return out;
+  }
+  var logs = mergeSeed(SEED_LOGS, loadJSON(STORE.logs, {}));
+  var vols = Object.assign({}, SEED_VOLS, loadJSON(STORE.vols, {}));
 
   /* ---------- theme ---------- */
   var THEMES = ['auto', 'dark', 'light'];
