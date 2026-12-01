@@ -1,0 +1,1972 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta id="metaTheme" name="theme-color" content="#123a4a">
+<title>无锡马拉松半程 · 破 2:20 训练课表</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #f3f5f2; --surface: #ffffff; --surface-2: #e9eeeb; --ink: #123a4a; --fg: #233238; --soft: #5a6a70; --line: #d5ddd9;
+  --accent: #c0582c; --accent-soft: #fbe9df; --green: #1f6b4f; --green-soft: #e0f0e7; --amber: #8a5a07; --amber-soft: #f8eed6;
+  --red: #b0352a; --red-soft: #fbe3e0; --blue: #1d5f86; --blue-soft: #e1eef6; --violet: #5b4a99; --violet-soft: #ebe7f7;
+  --hero-bg: linear-gradient(135deg, #123a4a 0%, #1d5f6b 60%, #2f7d6b 100%); --hero-fg: #f6f8f4; --hero-sub: #cfe3df;
+  --btn-bg: #123a4a; --btn-fg: #f6f8f4; --shadow: 0 2px 10px rgba(18, 58, 74, .07);
+  --font-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="auto"] {
+    --bg: #11171a; --surface: #182126; --surface-2: #212c32; --ink: #e6eeea; --fg: #d0d8d5; --soft: #93a3a6; --line: #2c3a40;
+    --accent: #ec8c5f; --accent-soft: #3b251b; --green: #6fc59b; --green-soft: #1a3027; --amber: #e7b65c; --amber-soft: #352a16;
+    --red: #ee7d72; --red-soft: #3b201e; --blue: #79b8de; --blue-soft: #1a2c38; --violet: #ab9cf0; --violet-soft: #29243d;
+    --hero-bg: linear-gradient(135deg, #15323d 0%, #1b4650 60%, #22564b 100%); --hero-fg: #eef3ef; --hero-sub: #b9d1cc;
+    --btn-bg: #6fc59b; --btn-fg: #0e1d17; --shadow: 0 2px 12px rgba(0, 0, 0, .35);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #11171a; --surface: #182126; --surface-2: #212c32; --ink: #e6eeea; --fg: #d0d8d5; --soft: #93a3a6; --line: #2c3a40;
+  --accent: #ec8c5f; --accent-soft: #3b251b; --green: #6fc59b; --green-soft: #1a3027; --amber: #e7b65c; --amber-soft: #352a16;
+  --red: #ee7d72; --red-soft: #3b201e; --blue: #79b8de; --blue-soft: #1a2c38; --violet: #ab9cf0; --violet-soft: #29243d;
+  --hero-bg: linear-gradient(135deg, #15323d 0%, #1b4650 60%, #22564b 100%); --hero-fg: #eef3ef; --hero-sub: #b9d1cc;
+  --btn-bg: #6fc59b; --btn-fg: #0e1d17; --shadow: 0 2px 12px rgba(0, 0, 0, .35);
+}
+:root[data-theme="light"] { color-scheme: light; }
+
+html:not(.js-on) .js-only { display: none !important; }
+html.js-on .no-js-tip { display: none !important; }
+[hidden] { display: none !important; }
+
+* { box-sizing: border-box; }
+html { scroll-padding-top: 16px; scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.72 var(--font-sans); -webkit-text-size-adjust: 100%; }
+main { max-width: 860px; margin: 0 auto; padding: 20px max(14px, env(safe-area-inset-right)) max(56px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left)); }
+
+header { background: var(--hero-bg); border-radius: 20px; color: var(--hero-fg); padding: 26px 26px 22px; box-shadow: var(--shadow); }
+.hero-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.hero-eyebrow { font-size: 13px; letter-spacing: .04em; color: var(--hero-sub); margin: 0; }
+.theme-btn { min-height: 34px; padding: 4px 11px; border-radius: 999px; border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.12); color: var(--hero-fg); font: 13px var(--font-sans); cursor: pointer; }
+h1 { font-family: var(--font-serif); font-weight: 700; font-size: clamp(28px, 5.6vw, 42px); line-height: 1.2; margin: 10px 0 8px; letter-spacing: .02em; }
+.hero-meta { color: var(--hero-sub); margin: 0; font-size: 15px; }
+.hero-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
+.stat { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.16); border-radius: 12px; padding: 8px 10px; }
+.stat b { display: block; font-size: 19px; font-family: var(--font-serif); color: var(--hero-fg); line-height: 1.3; }
+.stat span { font-size: 12px; color: var(--hero-sub); }
+#countdown { font-weight: 600; color: var(--hero-fg); }
+
+h2 { font-family: var(--font-serif); font-weight: 700; font-size: 23px; margin: 34px 0 12px; line-height: 1.35; color: var(--ink); }
+h3 { font-family: var(--font-serif); font-weight: 700; font-size: 17px; color: var(--ink); margin: 18px 0 6px; }
+p { margin: 8px 0; }
+
+nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 6px; }
+nav a { display: inline-flex; align-items: center; min-height: 40px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 6px 13px; text-decoration: none; color: var(--ink); font-size: 14px; font-weight: 500; }
+nav a:hover { border-color: var(--green); background: var(--green-soft); }
+section { scroll-margin-top: 16px; }
+
+.panel, .week { background: var(--surface); border: 1px solid var(--line); border-radius: 15px; box-shadow: var(--shadow); }
+.panel { padding: 15px 19px; }
+.panel p + p { margin-top: 11px; }
+.muted, small { color: var(--soft); }
+small { font-size: 13px; }
+.callout { margin: 12px 0; padding: 11px 14px; border-radius: 11px; background: var(--surface-2); border-left: 3px solid var(--accent); font-size: 14.5px; }
+.callout.warn { background: var(--red-soft); border-left-color: var(--red); }
+.no-js-tip { margin: 10px 0 12px; padding: 9px 13px; border-radius: 10px; background: var(--surface-2); color: var(--soft); font-size: 13px; }
+ol.tight { margin: 6px 0; padding-left: 22px; }
+ol.tight li { margin: 3px 0; }
+
+/* Toolbar / progress / alert */
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 12px; }
+button.btn { font: 14px var(--font-sans); min-height: 38px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 9px; padding: 5px 12px; cursor: pointer; }
+button.btn:hover { background: var(--surface-2); }
+button.btn-primary { background: var(--btn-bg); color: var(--btn-fg); border-color: var(--btn-bg); font-weight: 600; }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.foot-alert { border-radius: 12px; padding: 11px 14px; margin: 10px 0 12px; font-size: 14px; font-weight: 500; }
+.foot-alert.red { background: var(--red-soft); border: 1px solid var(--red); color: var(--red); }
+.foot-alert.amber { background: var(--amber-soft); border: 1px solid var(--amber); color: var(--amber); }
+.progress-card { background: var(--surface); border: 1px solid var(--line); border-radius: 13px; padding: 11px 15px; margin: 8px 0 12px; }
+.progress-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; font-size: 14px; }
+.progress-bar { height: 7px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin-top: 7px; }
+.progress-fill { height: 100%; background: var(--green); width: 0%; transition: width .25s ease; }
+
+/* Week cards */
+.week { margin: 10px 0; overflow: hidden; }
+.week.is-current { border: 1.5px solid var(--accent); }
+.week.is-all-done summary { background: var(--green-soft); }
+summary { display: flex; justify-content: space-between; align-items: center; gap: 10px; list-style: none; cursor: pointer; padding: 13px 15px; min-height: 58px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: '＋'; color: var(--soft); font-size: 15px; flex-shrink: 0; margin-left: 4px; }
+details[open] > summary::after { content: '−'; }
+.wk-head { min-width: 0; }
+.wk-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 2px; }
+summary strong { display: block; font-size: 16.5px; color: var(--ink); font-family: var(--font-serif); }
+.wk-right { margin-left: auto; text-align: right; flex-shrink: 0; }
+.km { display: block; font-size: 15.5px; font-weight: 700; color: var(--green); }
+.km-sub, .wk-done { display: block; font-size: 12px; color: var(--soft); }
+.badge { display: inline-block; font-size: 11.5px; font-weight: 600; padding: 1px 7px; border-radius: 999px; line-height: 1.5; }
+.b-base { background: var(--blue-soft); color: var(--blue); }
+.b-down, .b-taper { background: var(--green-soft); color: var(--green); }
+.b-build { background: var(--amber-soft); color: var(--amber); }
+.b-cny { background: var(--red-soft); color: var(--red); }
+.b-peak { background: var(--accent-soft); color: var(--accent); }
+.b-race { background: #123a4a; color: #f6f8f4; }
+.b-now { background: var(--accent); color: #fff; }
+.wk-body { padding: 0 15px 12px; border-top: 1px solid var(--line); }
+.easy-note { font-size: 13.5px; color: var(--soft); background: var(--surface-2); border-radius: 9px; padding: 7px 11px; margin: 10px 0 6px; }
+
+.sess-list { list-style: none; margin: 0; padding: 0; }
+.sess { display: grid; grid-template-columns: minmax(88px, 108px) 1fr; gap: 10px; padding: 11px 0 11px 10px; border-top: 1px dashed var(--line); border-left: 3px solid transparent; }
+.sess:first-child { border-top: none; }
+.sess.k-key { border-left-color: var(--accent); }
+.sess.k-test { border-left-color: var(--violet); }
+.sess.k-race { border-left-color: var(--ink); }
+.sess.k-easy { border-left-color: var(--line); }
+.sess.is-done .sess-title { text-decoration: line-through; opacity: .7; }
+.sess-time { font-size: 13px; color: var(--soft); padding-top: 2px; }
+.kind { display: block; width: max-content; margin-top: 3px; font-size: 11px; font-weight: 600; padding: 0 6px; border-radius: 999px; }
+.kind.k-key { background: var(--accent-soft); color: var(--accent); }
+.kind.k-test { background: var(--violet-soft); color: var(--violet); }
+.kind.k-easy { background: var(--surface-2); color: var(--soft); }
+.kind.k-race { background: #123a4a; color: #f6f8f4; }
+.sess-title { font-weight: 650; color: var(--ink); font-size: 15.5px; }
+.sess-desc { font-size: 14.5px; margin: 4px 0 8px; }
+.k-easy .sess-title { font-weight: 550; }
+
+.log-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; }
+.check-wrap { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; user-select: none; color: var(--ink); font-weight: 500; }
+.check-wrap input { width: 17px; height: 17px; accent-color: var(--green); cursor: pointer; }
+.foot-group { display: inline-flex; align-items: center; gap: 4px; }
+.foot-label { color: var(--soft); font-size: 12.5px; }
+.pill { border: 1px solid var(--line); background: var(--surface); color: var(--soft); border-radius: 999px; padding: 2px 8px; font-size: 12px; cursor: pointer; min-height: 26px; }
+.pill[data-active="ok"] { background: var(--green-soft); border-color: var(--green); color: var(--green); font-weight: 600; }
+.pill[data-active="mild"] { background: var(--amber-soft); border-color: var(--amber); color: var(--amber); font-weight: 600; }
+.pill[data-active="stop"] { background: var(--red-soft); border-color: var(--red); color: var(--red); font-weight: 600; }
+.note-input { width: 100%; margin-top: 7px; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); font: 13.5px/1.5 var(--font-sans); }
+.note-input::placeholder { color: var(--soft); opacity: .75; }
+.print-log, .print-vol { display: none; font-size: 12px; color: #333; margin-top: 3px; }
+.wk-vol { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 13px; color: var(--soft); }
+.vol-input { width: 86px; padding: 4px 7px; margin: 0 4px; border-radius: 7px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); font: 13.5px var(--font-sans); }
+
+/* Chart */
+.chart-wrap { overflow-x: auto; }
+#volChart { width: 100%; min-width: 520px; height: auto; display: block; }
+#volChart .grid { stroke: var(--line); stroke-width: 1; }
+#volChart .ax { fill: var(--soft); font-size: 11px; font-family: var(--font-sans); }
+#volChart .val { fill: var(--soft); font-size: 10.5px; font-family: var(--font-sans); }
+#volChart .plan { opacity: .35; }
+#volChart .bar-base { fill: var(--blue); } #volChart .bar-build { fill: var(--amber); } #volChart .bar-peak { fill: var(--accent); }
+#volChart .bar-down, #volChart .bar-taper { fill: var(--green); } #volChart .bar-cny { fill: var(--red); } #volChart .bar-race { fill: var(--ink); }
+#volChart .actual { fill: var(--ink); transition: height .25s ease, y .25s ease; }
+#volChart .actual.over { fill: var(--red); }
+.legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12.5px; color: var(--soft); margin-top: 6px; }
+.legend i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 4px; vertical-align: -1px; }
+
+/* Tables & cards */
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+td, th { text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); padding: 9px 6px; }
+td:first-child { white-space: nowrap; font-weight: 600; color: var(--ink); width: 24%; }
+th { font-size: 13px; color: var(--soft); font-weight: 600; }
+tr:last-child td { border-bottom: none; }
+.split-table td:first-child { width: 30%; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 10px; }
+.mini-card { background: var(--surface-2); border-radius: 12px; padding: 12px 14px; }
+.mini-card h4 { margin: 0 0 6px; font-size: 15px; color: var(--ink); font-family: var(--font-serif); }
+.mini-card p { margin: 4px 0; font-size: 14px; }
+.calc { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 8px 0; font-size: 14px; }
+.calc input { width: 110px; padding: 6px 9px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); font: 15px var(--font-sans); }
+.calc-out { font-size: 14px; color: var(--soft); }
+.calc-out b { color: var(--ink); }
+.backup-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; font-size: 13px; color: var(--soft); }
+footer { padding-top: 24px; color: var(--soft); font-size: 13px; }
+
+@media (max-width: 620px) {
+  .grid-2 { grid-template-columns: 1fr; }
+  .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  td:first-child { white-space: normal; width: 30%; }
+}
+@media (max-width: 420px) {
+  header { padding: 20px 18px; }
+  main { padding-left: 10px; padding-right: 10px; }
+  .sess { grid-template-columns: 1fr; gap: 3px; }
+  .kind { display: inline-block; margin: 0 0 0 6px; }
+  summary { gap: 6px; padding: 12px; }
+}
+@media print {
+  :root, :root[data-theme="dark"], :root[data-theme="auto"] {
+    --bg: #fff; --surface: #fff; --surface-2: #f3f4f2; --ink: #102a33; --fg: #1d2623; --soft: #4e5a55; --line: #ccc;
+    --hero-bg: #fff; --hero-fg: #102a33; --hero-sub: #3c4b45;
+  }
+  body { background: #fff; font-size: 9.5pt; line-height: 1.5; }
+  main { max-width: none; padding: 0; }
+  nav, .toolbar, .theme-btn, .backup-bar, .log-bar, .note-input, .progress-bar, .wk-vol, .no-js-tip, .calc { display: none !important; }
+  header { border: 1px solid #bbb; border-radius: 8px; padding: 12px 14px; box-shadow: none; }
+  .stat { border-color: #ccc; }
+  .panel, .week, .progress-card { box-shadow: none; border-radius: 8px; }
+  .week { break-inside: avoid; page-break-inside: avoid; margin: 6px 0; }
+  summary { min-height: 0; padding: 7px 10px; }
+  summary::after { display: none; }
+  .wk-body { padding: 0 10px 8px; }
+  .sess { padding: 5px 0 5px 8px; }
+  .print-log, .print-vol { display: block; }
+  .print-log:empty, .print-vol:empty { display: none; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="hero-top">
+      <p class="hero-eyebrow">2026-11-30 — 2027-03-21 · 16 周 · 单文件离线版</p>
+      <button id="themeBtn" class="theme-btn js-only" type="button" aria-label="切换浅色或深色主题">主题：跟随系统</button>
+    </div>
+    <h1>无锡马拉松半程 · 破 2:20</h1>
+    <p class="hero-meta">每周两堂关键课，其余日子只跑轻松　｜　比赛日 3 月 21 日（拟定，以官宣为准）<span class="js-only">　｜　<span id="countdown"></span></span></p>
+    <div class="hero-stats">
+      <div class="stat"><b>6′38″</b><span>目标均速 /km</span></div>
+      <div class="stat"><b>2:25:12</b><span>当前半马 PB</span></div>
+      <div class="stat"><b>50 km</b><span>峰值周跑量</span></div>
+      <div class="stat"><b>2 + 2</b><span>测试 + 验收</span></div>
+    </div>
+  </header>
+
+  <nav aria-label="课表导航">
+    <a href="#calendar">每周课表</a>
+    <a href="#volume">跑量曲线</a>
+    <a href="#paces">配速与护栏</a>
+    <a href="#rules">进阶与回退</a>
+    <a href="#strength">力量与补给</a>
+    <a href="#race">比赛双轨</a>
+  </nav>
+
+  <section>
+    <h2>起点与设计思路</h2>
+    <div class="panel">
+      <p><b>现状</b>　半马 PB <b>2:25:12</b>（10/22），10 km PB <b>1:02:44</b>（11/7）。11/20 的 12 km 比赛均速 6′14″、平均心率 174，后 5 km 比前 5 km 快，配速控制不错。用 Riegel 公式（指数 1.06）按 10 km 成绩推算，半马大约能跑 <b>2:18</b>，比现在的 PB 快 7 分钟。</p>
+      <p><b>结论</b>　跑 2:20 的速度已经有了，缺的是 15 km 以后还能守住配速。所以周期重点放在：<b>阈值巡航</b>（把能长时间维持的配速往上抬），<b>长距离从 12 km 拉到 20 km</b>，以及<b>半马配速段从 2 km 加到 10 km</b>。间歇只作为辅助，每 3～4 周安排一次。</p>
+      <p><b>相比参考模板改了这些</b>　① 每天都排上，不只列关键课；轻松日也写明公里数，周跑量自动汇总。② 安排两次测试（W5 的 5 km、W12 的 10 km）加两次验收（W12 测试、W14 彩排），用结果决定比赛按 A 轨还是 B 轨跑。③ 春节那周（W10）主动减量，节后的长段配速课按回升节奏排。④ 耐力峰（W13 跑 20 km，以轻松为主）和专项峰（W14 跑 10 km 半马配速）分开两周，不连着顶高负荷。⑤ 打卡时可以标记左脚前掌状态，连续异常会自动提醒。⑥ 实际跑量填进去后会画进跑量曲线。⑦ 附带目标配速计算器，可以随时换目标时间重算公里牌。</p>
+      <div class="callout warn"><b>左脚前掌</b>（第 4 趾根部，11 月出现过两次跑到后程才疼）：前两周照常训练，但别穿碳板鞋，每次跑都在打卡里标一下状态。跑中开始疼就按「进阶与回退」里的红线处理。如果<b>走路也疼、按压有明确痛点，或者出现肿、淤青</b>，先停跑去查跖骨应力损伤。</div>
+    </div>
+  </section>
+
+  <section id="calendar">
+    <h2>周二专项 · 周六长距离</h2>
+    <p>每周两堂关键课（左侧橙色竖线），比赛周的关键课在周二和周日。标称公里数已经包含热身、组间慢跑和放松。卡片右侧显示周总跑量和其中关键课的里程。</p>
+    <div class="no-js-tip">现在是离线静态预览，课表可以直接展开看。想用打卡、左脚预警、跑量曲线和配速计算器，请用 Safari 或系统浏览器打开。</div>
+
+    <div class="toolbar js-only">
+      <button id="btnToday" class="btn btn-primary" type="button">跳到本周</button>
+      <button id="btnToggleAll" class="btn" type="button">全部展开</button>
+      <button id="btnPrint" class="btn" type="button">打印 / 存 PDF</button>
+    </div>
+    <div id="footAlert" class="foot-alert js-only" hidden></div>
+    <div class="progress-card js-only">
+      <div class="progress-head">
+        <span class="muted">打卡进度（共 71 次课）</span>
+        <strong id="progressText">已完成 0 / 0 次</strong>
+      </div>
+      <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+    </div>
+
+    <div id="weeks">
+      <details class="week" data-week="0" data-wid="w1" open>
+        <summary>
+          <div class="wk-head">
+            <div class="wk-meta">
+              <small>第 1 周　11/30–12/6</small>
+              <span class="badge b-base">基础期</span>
+              <span class="badge b-now now-tag" hidden>本周</span>
+            </div>
+            <strong>找回节奏</strong>
+          </div>
+          <div class="wk-right">
+            <span class="km">32 km</span>
+            <span class="km-sub">关键课 20 km</span>
+            <span class="wk-done js-only"></span>
+          </div>
+        </summary>
+        <div class="wk-body">
+          <div class="easy-note">周一力量（基础期），周五、周日休息。本周别穿碳板鞋；左脚前掌如果在跑中开始疼，记下是第几公里。</div>
+          <ul class="sess-list">
+          <li class="sess k-key" data-uid="w1-1">
+            <time class="sess-time">12/1 周二<span class="kind k-key">关键课</span></time>
+            <div>
+              <div class="sess-title">稳态 · 8 km</div>
+              <p class="sess-desc">2 km 热身＋3×1.5 km 稳态 <b>6′25″～6′30″</b>（组间 400 m 慢跑）＋1.5 km 放松。跑完应明显还有余力。</p>
+              <div class="log-bar js-only">
+                <label class="check-wrap"><input type="checkbox" data-log-check="w1-1"><span>完成</span></label>
+                <span class="foot-group"><span class="foot-label">左脚前掌：</span><button type="button" class="pill" data-log="w1-1" data-foot="ok">无感</button><button type="button" class="pill" data-log="w1-1" data-foot="mild">微痛</button><button type="button" class="pill" data-log="w1-1" data-foot="stop">需停</button></span>
+              </div>
+              <input class="note-input js-only" type="text" data-log-note="w1-1" placeholder="实际配速 / 心率 / 疼痛起始公里数 / 次晨体感…">
+              <div class="print-log" data-print-log="w1-1"></div>
+            </div>
+          </li>
+          <li class="sess k-easy" data-uid="w1-2">
+            <time class="sess-time">12/2 周三<span class="kind k-easy">轻松</span></time>
+            <div>
+              <div class="sess-title">轻松跑 · 6 km</div>
+              <p class="sess-desc">7′10″～7′40″，心率 ≤150，能完整说话。</p>
+              <div class="log-bar js-only">
+                <label class="check-wrap"><input type="checkbox" data-log-check="w1-2"><span>完成</span></label>
+                <span class="foot-group"><span class="foot-label">左脚前掌：</span><button type="button" class="pill" data-log="w1-2" data-foot="ok">无感</button><button type="button" class="pill" data-log="w1-2" data-foot="mild">微痛</button><button type="button" class="pill" data-log="w1-2" data-foot="stop">需停</button></span>
+              </div>
+              <input class="note-input js-only" type="text" data-log-note="w1-2" placeholder="实际配速 / 心率 / 疼痛起始公里数 / 次晨体感…">
+              <div class="print-log" data-print-log="w1-2"></div>
+            </div>
+          </li>
+          <li class="sess k-easy" data-uid="w1-3">
+            <time class="sess-time">12/3 周四<span class="kind k-easy">轻松</span></time>
+            <div>
+              <div class="sess-title">轻松跑＋加速跑 · 6 km</div>
+              <p class="sess-desc">轻松 6 km 后做 6×20 秒加速跑（走回完全恢复）。</p>
+              <div class="log-bar js-only">
+                <label class="check-wrap"><input type="checkbox" data-log-check="w1-3"><span>完成</span></label>
+                <span class="foot-group"><span class="foot-label">左脚前掌：</span><button type="button" class="pill" data-log="w1-3" data-foot="ok">无感</button><button type="button" class="pill" data-log="w1-3" data-foot="mild">微痛</button><button type="button" class="pill" data-log="w1-3" data-foot="stop">需停</button></span>
+              </div>
+              <input class="note-input js-only" type="text" data-log-note="w1-3" placeholder="实际配速 / 心率 / 疼痛起始公里数 / 次晨体感…">
+              <div class="print-log" data-print-log="w1-3"></div>
+            </div>
+          </li>
+          <li class="sess k-key" data-uid="w1-5">
+            <time class="sess-time">12/5 周六<span class="kind k-key">关键课</span></time>
+            <div>
+              <div class="sess-title">长距离 · 12 km</div>
+              <p class="sess-desc">前 9 km 轻松（7′10″～7′30″），第 10～11 km 稳态 6′45″，最后 1 km 放松。</p>
+              <div class="log-bar js-only">
+                <label class="check-wrap"><input type="checkbox" data-log-check="w1-5"><span>完成</span></label>
+                <span class="foot-group"><span class="foot-label">左脚前掌：</span><button type="button" class="pill" data-log="w1-5" data-foot="ok">无感</button><button type="button" class="pill" data-log="w1-5" data-foot="mild">微痛</button><button type="button" class="pill" data-log="w1-5" data-foot="stop">需停</button></span>
+              </div>
+              <input class="note-input js-only" type="text" data-log-note="w1-5" placeholder="实际配速 / 心率 / 疼痛起始公里数 / 次晨体感…">
+              <div class="print-log" data-print-log="w1-5"></div>
+            </div>
+          </li>
+          </ul>
+          <div class="wk-vol js-only">
+            <label>本周实际总跑量：<input type="number" step="0.1" min="0" max="150" class="vol-input" data-wk-vol="w1" placeholder="计划 32"> km</label>
+          </div>
+          <div class="print-vol" data-print-vol="w1"></div>
+        </div>
+      </details>
+      <details class="week" data-week="1" data-wid="w2">
+        <summary>
+          <div class="wk-head">
+            <div class="wk-meta">
+              <small>第 2 周　12/7–12/13</small>
+              <span class="badge b-base">基础期</span>
+              <span class="badge b-now now-tag" hidden>本周</span>
+            </div>
+            <strong>拉长连续段</strong>
+          </div>
+          <div class="wk-right">
+            <span class="km">35 km</span>
+            <span class="km-sub">关键课 22 km</span>
+            <span class="wk-done js-only"></span>
+          </div>
+        </summary>
+        <div class="wk-body">
+          <div class="easy-note">周一力量，周五、周日休息。</div>
+          <ul class="sess-list">
+          <li class="sess k-key" data-uid="w2-1">
+            <time class="sess-time">12/8 周二<span class="kind k-key">关键课</span></time>
+            <div>
+              <div class="sess-title">阈值下沿 · 9 km</div>
+              <p class="sess-desc">2 km 热身＋2×2.5 km <b>6′22″</b>（组间 3 分钟慢跑）＋1.5 km 放松。两组配速一致。</p>
+              <div class="log-bar js-only">
+                <label class="check-wrap"><input type="checkbox" data-log-check="w2-1"><span>完成</span></label>
+                <span class="foot-group"><span class="foot-label">左脚前掌：</span><button type="button" class="pill" data-log="w2-1" data-foot="ok">无感</button><button type="button" class="pill" data-log="w2-1" data-foot="mild">微痛</button><button type="button" class="pill" data-log="w2-1" data-foot="stop">需停</button></span>
+              </div>
+              <input class="note-input js-only" type="text" data-log-note="w2-1" placeholder="实际配速 / 心率 / 疼痛起始公里数 / 次晨体感…">
+              <div class="print-log" data-print-log="w2-1"></div>
+            </div>
+          </li>
+          <li class="sess k-easy" data-uid="w2-2">
+            <time class="sess-time">12/9 周三<span class="kind k-easy">轻松</span></time>
+            <div>
+              <div class="sess-title">轻松跑 · 6 km</div>
+              <p class="sess-desc">7′10″～7′40″，心率 ≤150。</p>
+              <div class="log-bar js-only">
+                <label class="check-wrap"><input type="checkbox" data-log-check="w2-2"><span>完成</span></label>
+                <span class="foot-group"><span class="foot-label">左脚前掌：</span><button type="button" class="pill" data-log="w2-2" data-foot="ok">无感</button><button type="button" class="pill" data-log="w2-2" data-foot="mild">微痛</button><button type="button" class="pill" data-log="w2-2" data-foot="stop">需停</button></span>
+              </div>
+              <input class="note-input js-only" type="text" data-log-note="w2-2" placeholder="实际配速 / 心率 / 疼痛起始公里数 / 次晨体感…">
+              <div class="print-log" data-print-log="w2-2"></div>
+            </div>
+          </li>
+          <li class="sess k-easy" data-uid="w2-3">
+            <time class="sess-time">12/10 周四<span class="kind k-easy">轻松</span></time>
+            <div>
+              <div class="sess-title">轻松跑＋加速跑 · 7 km</div>
+              <p class="sess-desc">轻松 7 km 后做 6×20 秒加速跑。</p>
+              <div class="log-bar js-only">
+                <label class="check-wrap"><input type="checkbox" data-log-check="w2-3"><span>完成</span></label>
+                <span class="foot-group"><span class="foot-label">左脚前掌：</span><button type="button" class="pill" data-log="w2-3" data-foot="ok">无感</button><button type="button" class="pill" data-log="w2-3" data-foot="mild">微痛</button><button type="button" class="pill" data-log="w2-3" data-foot="stop">需停</button></span>
+              </div>
+              <input class="note-input js-only" type="text" data-log-note="w2-3" placeholder="实际配速 / 心率 / 疼痛起始公里数 / 次晨体感…">
+              <div class="print-log" data-print-log="w2-3"></div>
+            </div>
+          </li>
+          <li class="sess k-key" data-uid="w2-5">
+            <time class="sess-time">12/12 周六<span class="kind k-key">关键课</span></time>
+            <div>
+              <div class="sess-title">长距离 · 13 km</div>
+              <p class="sess-desc">前 10 km 轻松，第 11～12 km 跑<b>半马配速 6′38″</b>，最后 1 km 放松。先体验一下目标配速。</p>
+              <div class="log-bar js-only">
+                <label class="check-wrap"><input type="checkbox" data-log-check="w2-5"><span>完成</span></label>
+                <span class="foot-group"><span class="foot-label">左脚前掌：</span><button type="button" class="pill" data-log="w2-5" data-foot="ok">无感</button><button type="button" class="pill" data-log="w2-5" data-foot="mild">微痛</button><button type="button" class="pill" data-log="w2-5" data-foot="stop">需停</button></span>
+              </div>
+              <input class="note-input js-only" type="text" data-log-note="w2-5" placeholder="实际配速 / 心率 / 疼痛起始公里数 / 次晨体感…">
+              <div class="print-log" data-print-log="w2-5"></div>
+            </div>
+          </li>
+          </ul>
+          <div class="wk-vol js-only">
+            <label>本周实际总跑量：<input type="number" step="0.1" min="0" max="150" class="vol-input" data-wk-vol="w2" placeholder="计划 35"> km</label>
+          </div>
+          <div class="print-vol" data-print-vol="w2"></div>
+        </div>
+      </details>
+      <details class="week" data-week="2" data-wid="w3">
+        <summary>
+          <div class="wk-head">
+            <div class="wk-meta">
+              <small>第 3 周　12/14–12/20</small>
+              <span class="badge b-base">基础期</span>
+              <span class="badge b-now now-tag" hidden>本周</span>
+            </div>
+            <strong>阈值巡航</strong>
+          </div>
+          <div class="wk-right">
+            <span class="km">38 km</span>
+            <span class="km-sub">关键课 24 km</span>
+            <span class="wk-done js-only"></span>
+          </div>
+        </summary>
+        <div class="wk-body">
+          <div class="easy-note">周一力量，周五、周日休息。</div>
+          <ul class="sess-list">
+          <li class="sess k-key" data-uid="w3-1">
+            <time class="sess-time">12/15 周二<span class="kind k-key">关键课</span></time>
+            <div>
+              <div class="sess-title">阈值巡航 · 10 km</div>
+              <p class="sess-desc">2 km 热身＋4×1.5 km 阈值 <b>6′15″～6′20″</b>（组间只慢跑 90 秒）＋1.5 km 放松。</p>
+              <div class="log-bar js-only">
+                <label class="check-wrap"><input type="checkbox" data-log-check="w3-1"><span>完成</span></label>
+                <span class="foot-group"><span class="foot-label">左脚前掌：</span><button type="button" class="pill" data-log="w3-1" data-foot="ok">无感</button><button type="button" class="pill" data-log="w3-1" data-foot="mild">微痛</button><button type="button" class="pill" data-log="w3-1" data-foot="stop">需停</button></span>
+              </div>
+              <input class="note-input js-only" type="text" data-log-note="w3-1" placeholder="实际配速 / 心率 / 疼痛起始公里数 / 次晨体感…">
+              <div class="print-log" data-print-log="w3-1"></div>
+            </div>
+          </li>
+          <li class="sess k-easy" data-uid="w3-2">
+            <time class="sess-time">12/16 周三<span class="kind k-easy">轻松</span></time>
+            <div>
+              <div class="sess-title">轻松跑 · 7 km</div>
+              <p class="sess-desc">7′10″～7′40″，心率 ≤150。</p>
+              <div class="log-bar js-only">
+                <label class="check-wrap"><input type="checkbox" data-log-check="w3-2"><span>完成</span></label>
+                <span class="foot-group"><span class="foot-label">左脚前掌：</span><button type="button" class="pill" data-log="w3-2" data-foot="ok">无感</button><button type="button" class="pill" data-log="w3-2" data-foot="mild">微痛</button><button type="button" class="pill" data-log="w3-2" data-foot="stop">需停</button></span>
+              </div>
+              <input class="note-input js-only" type="text" data-log-note="w3-2" placeholder="实际配速 / 心率 / 疼痛起始公里数 / 次晨体感…">
+              <div class="print-log" data-print-log="w3-2"></div>
+            </div>
+          </li>
+          <li class="sess k-easy" data-uid="w3-3">
+            <time class="sess-time">12/17 周四<span class="kind k-easy">轻松</span></time>
+            <div>
+              <div class="sess-title">轻松跑＋加速跑 · 7 km</div>
+              <p class="sess-desc">轻松 7 km 后做 6×20 秒加速跑。</p>
+              <div class="log-bar js-only">
+                <label class="check-wrap"><input type="checkbox" data-log-check="w3-3"><span>完成</span></label>
+                <span class="foot-group"><span class="foot-label">左脚前掌：</span><button type="button" class="pill" data-log="w3-3" data-foot="ok">无感</button><button type="button" class="pill" data-log="w3-3" data-foot="mild">微痛</button><button type="button" class="pill" data-log="w3-3" data-foot="stop">需停</button></span>
+              </div>
+              <input class="note-input js-only" type="text" data-log-note="w3-3" placeholder="实际配速 / 心率 / 疼痛起始公里数 / 次晨体感…">
+              <div class="print-log" data-print-log="w3-3"></div>
+            </div>
+          </li>
+          <li class="sess k-key" data-uid="w3-5">
+            <time class="sess-time">12/19 周六<span class="kind k-key">关键课</span></time>
+            <div>
+              <div class="sess-title">长距离 · 14 km</div>
+              <p class="sess-desc">全程轻松，最后 2 km 稳态 6′50″。</p>
+              <div class="log-bar js-only">
+                <label class="check-wrap"><input type="checkbox" data-log-check="w3-5"><span>完成</span></label>
+                <span class="foot-group"><span class="foot-label">左脚前掌：</span><button type="button" class="pill" data-log="w3-5" data-foot="ok">无感</button><button type="button" class="pill" data-log="w3-5" data-foot="mild">微痛</button><button type="button" class="pill" data-log="w3-5" data-foot="stop">需停</button></span>
+              </div>
+              <input class="note-input js-only" type="text" data-log-note="w3-5" placeholder="实际配速 / 心率 / 疼痛起始公里数 / 次晨体感…">
+              <div class="print-log" data-print-log="w3-5"></div>
+            </div>
+          </li>
+          </ul>
+          <div class="wk-vol js-only">
+            <label>本周实际总跑量：<input type="number" step="0.1" min="0" max="150" class="vol-input" data-wk-vol="w3" placeholder="计划 38"> km</label>
+          </div>
+          <div class="print-vol" data-print-vol="w3"></div>
+        </div>
+      </details>
+      <details class="week" data-week="3" data-wid="w4">
+        <summary>
+          <div class="wk-head">
+            <div class="wk-meta">
+              <small>第 4 周　12/21–12/27</small>
+              <span class="badge b-base">基础期</span>
+              <span class="badge b-now now-tag" hidden>本周</span>
+            </div>
+            <strong>第一个小峰</strong>
+          </div>
+          <div class="wk-right">
+            <span class="km">40 km</span>
+            <span class="km-sub">关键课 26 km</span>
+            <span class="wk-done js-only"></span>
+          </div>
+        </summary>
+        <div class="wk-body">
+          <div class="easy-note">周一力量，周五、周日休息。</div>
+          <ul class="sess-list">
+          <li class="sess k-key" data-uid="w4-1">
+            <time class="sess-time">12/22 周二<span class="kind k-key">关键课</span></time>
+            <div>
+              <div class="sess-title">间歇 · 10 km</div>
+              <p class="sess-desc">2 km 热身＋5×1 km 间歇 <b>5′55″～6′05″</b>（组间 2 分钟慢跑）＋2 km 放松。不要快过 5′50″。</p>
+              <div class="log-bar js-only">
+                <label class="check-wrap"><input type="checkbox" data-log-check="w4-1"><span>完成</span></label>
+                <span class="foot-group"><span class="foot-label">左脚前掌：</span><button type="button" class="pill" data-log="w4-1" data-foot="ok">无感</button><button type="button" class="pill" data-log="w4-1" data-foot="mild">微痛</button><button type="button" class="pill" data-log="w4-1" data-foot="stop">需停</button></span>
+              </div>
+              <input class="note-input js-only" type="text" data-log-note="w4-1" placeholder="实际配速 / 心率 / 疼痛起始公里数 / 次晨体感…">
+              <div class="print-log" data-print-log="w4-1"></div>
+            </div>
+          </li>
+          <li class="sess k-easy" data-uid="w4-2">
+            <time class="sess-time">12/23 周三<span class="kind k-easy">轻松</span></time>
+            <div>
+              <div class="sess-title">轻松跑 · 7 km</div>
+              <p class="sess-desc">7′10″～7′40″，心率 ≤150。</p>
+              <div class="log-bar js-only">
+                <label class="check-wrap"><input type="checkbox" data-log-check="w4-2"><span>完成</span></label>
+                <span class="foot-group"><span class="foot-label">左脚前掌：</span><button type="button" class="pill" data-log="w4-2" data-foot="ok">无感</button><button type="button" class="pill" data-log="w4-2" data-foot="mild">微痛</button><button type="button" class="pill" data-log="w4-2" data-foot="stop">需停</button></span>
+              </div>
+              <input class="note-input js-only" type="text" data-log-note="w4-2" placeholder="实际配速 / 心率 / 疼痛起始公里数 / 次晨体感…">
+              <div class="print-log" data-print-log="w4-2"></div>
+            </div>
+          </li>
+          <li class="sess k-easy" data-uid="w4-3">
+            <time class="sess-time">12/24 周四<span class="kind k-easy">轻松</span></time>
+            <div>
+              <div class="sess-title">轻松跑＋加速跑 · 7 km</div>
+              <p class="sess-desc">轻松 7 km 后做 6×20 秒加速跑。</p>
+              <div class="log-bar js-only">
+                <label class="check-wrap"><input type="checkbox" data-log-check="w4-3"><span>完成</span></label>
+                <span class="foot-group"><span class="foot-label">左脚前掌：</span><button type="button" class="pill" data-log="w4-3" data-foot="ok">无感</button><button type="button" class="pill" data-log="w4-3" data-foot="mild">微痛</button><button type="button" class="pill" data-log="w4-3" data-foot="stop">需停</button></span>
+              </div>
+              <input class="note-input js-only" type="text" data-log-note="w4-3" placeholder="实际配速 / 心率 / 疼痛起始公里数 / 次晨体感…">
+              <div class="print-log" data-print-log="w4-3"></div>
+            </div>
+          </li>
+          <li class="sess k-key" data-uid="w4-5">
+            <time class="sess-time">12/26 周六<span class="kind k-key">关键课</span></time>
+            <div>
+              <div class="sess-title">长距离 · 16 km</div>
+              <p class="sess-desc">全程轻松（心率 ≤152），约 2 小时。第 60 分钟左右第一次试吃能量胶。</p>
+              <div class="log-bar js-only">
+                <label class="check-wrap"><input type="checkbox" data-log-check="w4-5"><span>完成</span></label>
+                <span class="foot-group"><span class="foot-label">左脚前掌：</span><button type="button" class="pill" data-log="w4-5" data-foot="ok">无感</button><button type="button" class="pill" data-log="w4-5" data-foot="mild">微痛</button><button type="button" class="pill" data-log="w4-5" data-foot="stop">需停</button></span>
+              </div>
+              <input class="note-input js-only" type="text" data-log-note="w4-5" placeholder="实际配速 / 心率 / 疼痛起始公里数 / 次晨体感…">
+              <div class="print-log" data-print-log="w4-5"></div>
+            </div>
+          </li>
+          </ul>
+          <div class="wk-vol js-only">
+            <label>本周实际总跑量：<input type="number" step="0.1" min="0" max="150" class="vol-input" data-wk-vol="w4" placeholder="计划 40"> km</label>
+          </div>
+          <div class="print-vol" data-print-vol="w4"></div>
+        </div>
+      </details>
+      <details class="week" data-week="4" data-wid="w5">
+        <summary>
+          <div class="wk-head">
+            <div class="wk-meta">
+              <small>第 5 周　12/28–1/3</small>
+              <span class="badge b-down">减量周</span>
+              <span class="badge b-now now-tag" hidden>本周</span>
+            </div>
+            <strong>减量 · 5 km 测试</strong>
+          </div>
+          <div class="wk-right">
+            <span class="km">32 km</span>
+            <span class="km-sub">关键课 9 km</span>
+            <span class="wk-done js-only"></span>
+          </div>
+        </summary>
+        <div class="wk-body">
+          <div class="easy-note">元旦这周自然减量，周一力量照常做。测试结果用来校准下方配速表。</div>
+          <ul class="sess-list">
+          <li class="sess k-easy" data-uid="w5-1">
+            <time class="sess-time">12/29 周二<span class="kind k-easy">轻松</span></time>
+            <div>
+              <div class="sess-title">轻松跑＋加速跑 · 7 km</div>
+              <p class="sess-desc">轻松 7 km 后做 6×20 秒加速跑。</p>
+              <div class="log-bar js-only">
+                <label class="check-wrap"><input type="checkbox" data-log-check="w5-1"><span>完成</span></label>
+                <span class="foot-group"><span class="foot-label">左脚前掌：</span><button type="button" class="pill" data-log="w5-1" data-foot="ok">无感</button><button type="button" class="pill" data-log="w5-1" data-foot="mild">微痛</button><button type="button" class="pill" data-log="w5-1" data-foot="stop">需停</button></span>
+              </div>
+              <input class="note-input js-only" type="text" data-log-note="w5-1" placeholder="实际配速 / 心率 / 疼痛起始公里数 / 次晨体感…">
+              <div class="print-log" data-print-log="w5-1"></div>
+            </div>
+          </li>
+          <li class="sess k-easy" data-uid="w5-3">
+            <time class="sess-time">12/31 周四<span class="kind k-easy">轻松</span></time>
+            <div>
+              <div class="sess-title">轻松跑 · 6 km</div>
+              <p class="sess-desc">7′10″～7′40″。</p>
+              <div class="log-bar js-only">
+                <label class="check-wrap"><input type="checkbox" data-log-check="w5-3"><span>完成</span></label>
+                <span class="foot-group"><span class="foot-label">左脚前掌：</span><button type="button" class="pill" data-log="w5-3" data-foot="ok">无感</button><button type="button" class="pill" data-log="w5-3" data-foot="mild">微痛</button><button type="button" class="pill" data-log="w5-3" data-foot="stop">需停</button></span>
+              </div>
+              <input class="note-input js-only" type="text" data-log-note="w5-3" placeholder="实际配速 / 心率 / 疼痛起始公里数 / 次晨体感…">
+              <div class="print-log" data-print-log="w5-3"></div>
+            </div>
+          </li>
+          <li class="sess k-test" data-uid="w5-5">
+            <time class="sess-time">1/2 周六<span class="kind k-test">测试</span></time>
+            <div>
+              <div class="sess-title">5 km 测试 · 9 km</div>
+              <p class="sess-desc">2.5 km 热身（含 3 次加速跑）＋<b>5 km 全力</b>（目标 ≤30:15，前 2 km 别冲）＋1.5 km 放松。</p>
+              <div class="log-bar js-only">
+                <label class="check-wrap"><input type="checkbox" data-log-check="w5-5"><span>完成</span></label>
+                <span class="foot-group"><span class="foot-label">左脚前掌：</span><button type="button" class="pill" data-log="w5-5" data-foot="ok">无感</button><button type="button" class="pill" data-log="w5-5" data-foot="mild">微痛</button><button type="button" class="pill" data-log="w5-5" data-foot="stop">需停</button></span>
+              </div>
+              <input class="note-input js-only" type="text" data-log-note="w5-5" placeholder="实际配速 / 心率 / 疼痛起始公里数 / 次晨体感…">
+              <div class="print-log" data-print-log="w5-5"></div>
+            </div>
+          </li>
+          <li class="sess k-easy" data-uid="w5-6">
+            <time class="sess-time">1/3 周日<span class="kind k-easy">轻松</span></time>
+            <div>
+              <div class="sess-title">轻松长跑 · 10 km</div>
+              <p class="sess-desc">全程轻松，心率 ≤148，把测试的疲劳跑掉。</p>
+              <div class="log-bar js-only">
+                <label class="check-wrap"><input type="checkbox" data-log-check="w5-6"><span>完成</span></label>
+                <span class="foot-group"><span class="foot-label">左脚前掌：</span><button type="button" class="pill" data-log="w5-6" data-foot="ok">无感</button><button type="button" class="pill" data-log="w5-6" data-foot="mild">微痛</button><button type="button" class="pill" data-log="w5-6" data-foot="stop">需停</button></span>
+              </div>
+              <input class="note-input js-only" type="text" data-log-note="w5-6" placeholder="实际配速 / 心率 / 疼痛起始公里数 / 次晨体感…">
+              <div class="print-log" data-print-log="w5-6"></div>
+            </div>
+          </li>
+          </ul>
+          <div class="wk-vol js-only">
+            <label>本周实际总跑量：<input type="number" step="0.1" min="0" max="150" class="vol-input" data-wk-vol="w5" placeholder="计划 32"> km</label>
+          </div>
+          <div class="print-vol" data-print-vol="w5"></div>
+        </div>
+      </details>
+      <details class="week" data-week="5" data-wid="w6">
+        <summary>
+          <div class="wk-head">
+            <div class="wk-meta">
+              <small>第 6 周　1/4–1/10</small>
+              <span class="badge b-build">强化期</span>
+              <span class="badge b-now now-tag" hidden>本周</span>
+            </div>
+            <strong>阈值加长</strong>
+          </div>
+          <div class="wk-right">
+            <span class="km">41 km</span>
+            <span class="km-sub">关键课 27 km</span>
+            <span class="wk-done js-only"></span>
+          </div>
+        </summary>
+        <div class="wk-body">
+          <div class="easy-note">周一力量（强化期），周五休息。</div>
+          <ul class="sess-list">
+          <li class="sess k-key" data-uid="w6-1">
+            <time class="sess-time">1/5 周二<span class="kind k-key">关键课</span></time>
+            <div>
+              <div class="sess-title">阈值 · 11 km</div>
+              <p class="sess-desc">2 km 热身＋3×2 km 阈值 <b>6′15″</b>（组间慢跑 90 秒）＋2 km 放松。</p>
+              <div class="log-bar js-only">
+                <label class="check-wrap"><input type="checkbox" data-log-check="w6-1"><span>完成</span></label>
+                <span class="foot-group"><span class="foot-label">左脚前掌：</span><button type="button" class="pill" data-log="w6-1" data-foot="ok">无感</button><button type="button" class="pill" data-log="w6-1" data-foot="mild">微痛</button><button type="button" class="pill" data-log="w6-1" data-foot="stop">需停</button></span>
+              </div>
+              <input class="note-input js-only" type="text" data-log-note="w6-1" placeholder="实际配速 / 心率 / 疼痛起始公里数 / 次晨体感…">
+              <div class="print-log" data-print-log="w6-1"></div>
+            </div>
+          </li>
+          <li class="sess k-easy" data-uid="w6-2">
+            <time class="sess-time">1/6 周三<span class="kind k-easy">轻松</span></time>
+            <div>
+              <div class="sess-title">轻松跑 · 7 km</div>
+              <p class="sess-desc">7′10″～7′40″，心率 ≤150。</p>
+              <div class="log-bar js-only">
+                <label class="check-wrap"><input type="checkbox" data-log-check="w6-2"><span>完成</span></label>
+                <span class="foot-group"><span class="foot-label">左脚前掌：</span><button type="button" class="pill" data-log="w6-2" data-foot="ok">无感</button><button type="button" class="pill" data-log="w6-2" data-foot="mild">微痛</button><button type="button" class="pill" data-log="w6-2" data-foot="stop">需停</button></span>
+              </div>
+              <input class="note-input js-only" type="text" data-log-note="w6-2" placeholder="实际配速 / 心率 / 疼痛起始公里数 / 次晨体感…">
+              <div class="print-log" data-print-log="w6-2"></div>
+            </div>
+          </li>
+          <li class="sess k-easy" data-uid="w6-3">
+            <time class="sess-time">1/7 周四<span class="kind k-easy">轻松</span></time>
+            <div>
+              <div class="sess-title">轻松跑＋加速跑 · 7 km</div>
+              <p class="sess-desc">轻松 7 km 后做 6×20 秒加速跑。</p>
+              <div class="log-bar js-only">
+                <label class="check-wrap"><input type="checkbox" data-log-check="w6-3"><span>完成</span></label>
+                <span class="foot-group"><span class="foot-label">左脚前掌：</span><button type="button" class="pill" data-log="w6-3" data-foot="ok">无感</button><button type="button" class="pill" data-log="w6-3" data-foot="mild">微痛</button><button type="button" class="pill" data-log="w6-3" data-foot="stop">需停</button></span>
+              </div>
+              <input class="note-input js-only" type="text" data-log-note="w6-3" placeholder="实际配速 / 心率 / 疼痛起始公里数 / 次晨体感…">
+              <div class="print-log" data-print-log="w6-3"></div>
+            </div>
+          </li>
+          <li class="sess k-key" data-uid="w6-5">
+            <time class="sess-time">1/9 周六<span class="kind k-key">关键课</span></time>
+            <div>
+              <div class="sess-title">长距离 · 16 km</div>
+              <p class="sess-desc">前 13 km 轻松，最后 3 km 跑<b>半马配速 6′38″</b>。</p>
+              <div class="log-bar js-only">
+                <label class="check-wrap"><input type="checkbox" data-log-check="w6-5"><span>完成</span></label>
+                <span class="foot-group"><span class="foot-label">左脚前掌：</span><button type="button" class="pill" data-log="w6-5" data-foot="ok">无感</button><button type="button" class="pill" data-log="w6-5" data-foot="mild">微痛</button><button type="button" class="pill" data-log="w6-5" data-foot="stop">需停</button></span>
+              </div>
+              <input class="note-input js-only" type="text" data-log-note="w6-5" placeholder="实际配速 / 心率 / 疼痛起始公里数 / 次晨体感…">
+              <div class="print-log" data-print-log="w6-5"></div>
+            </div>
+          </li>
+          </ul>
+          <div class="wk-vol js-only">
+            <label>本周实际总跑量：<input type="number" step="0.1" min="0" max="150" class="vol-input" data-wk-vol="w6" placeholder="计划 41"> km</label>
+          </div>
+          <div class="print-vol" data-print-vol="w6"></div>
+        </div>
+      </details>
+      <details class="week" data-week="6" data-wid="w7">
+        <summary>
+          <div class="wk-head">
+            <div class="wk-meta">
+              <small>第 7 周　1/11–1/17</small>
+              <span class="badge b-build">强化期</span>
+              <span class="badge b-now now-tag" hidden>本周</span>
+            </div>
+            <strong>长距离推进</strong>
+          </div>
+          <div class="wk-right">
+            <span class="km">46 km</span>
+            <span class="km-sub">关键课 28 km</span>
+            <span class="wk-done js-only"></span>
+          </div>
+        </summary>
+        <div class="wk-body">
+          <div class="easy-note">周一力量，周五休息。本周开始，周日加一次短的恢复跑。</div>
+          <ul class="sess-list">
+          <li class="sess k-key" data-uid="w7-1">
+            <time class="sess-time">1/12 周二<span class="kind k-key">关键课</span></time>
+            <div>
+              <div class="sess-title">阈值 · 11 km</div>
+              <p class="sess-desc">2 km 热身＋2×3 km 阈值 <b>6′15″～6′18″</b>（组间 3 分钟慢跑）＋2 km 放松。</p>
+              <div class="log-bar js-only">
+                <label class="check-wrap"><input type="checkbox" data-log-check="w7-1"><span>完成</span></label>
+                <span class="foot-group"><span class="foot-label">左脚前掌：</span><button type="button" class="pill" data-log="w7-1" data-foot="ok">无感</button><button type="button" class="pill" data-log="w7-1" data-foot="mild">微痛</button><button type="button" class="pill" data-log="w7-1" data-foot="stop">需停</button></span>
+              </div>
+              <input class="note-input js-only" type="text" data-log-note="w7-1" placeholder="实际配速 / 心率 / 疼痛起始公里数 / 次晨体感…">
+              <div class="print-log" data-print-log="w7-1"></div>
+            </div>
+          </li>
+          <li class="sess k-easy" data-uid="w7-2">
+            <time class="sess-time">1/13 周三<span class="kind k-easy">轻松</span></time>
+            <div>
+              <div class="sess-title">轻松跑 · 7 km</div>
+              <p class="sess-desc">7′10″～7′40″，心率 ≤150。</p>
+              <div class="log-bar js-only">
+                <label class="check-wrap"><input type="checkbox" data-log-check="w7-2"><span>完成</span></label>
+                <span class="foot-group"><span class="foot-label">左脚前掌：</span><button type="button" class="pill" data-log="w7-2" data-foot="ok">无感</button><button type="button" class="pill" data-log="w7-2" data-foot="mild">微痛</button><button type="button" class="pill" data-log="w7-2" data-foot="stop">需停</button></span>
+              </div>
+              <input class="note-input js-only" type="text" data-log-note="w7-2" placeholder="实际配速 / 心率 / 疼痛起始公里数 / 次晨体感…">
+              <div class="print-log" data-print-log="w7-2"></div>
+            </div>
+          </li>
+          <li class="sess k-easy" data-uid="w7-3">
+            <time class="sess-time">1/14 周四<span class="kind k-easy">轻松</span></time>
+            <div>
+              <div class="sess-title">轻松跑＋加速跑 · 7 km</div>
+              <p class="sess-desc">轻松 7 km 后做 6×20 秒加速跑。</p>
+              <div class="log-bar js-only">
+                <label class="check-wrap"><input type="checkbox" data-log-check="w7-3"><span>完成</span></label>
+                <span class="foot-group"><span class="foot-label">左脚前掌：</span><button type="button" class="pill" data-log="w7-3" data-foot="ok">无感</button><button type="button" class="pill" data-log="w7-3" data-foot="mild">微痛</button><button type="button" class="pill" data-log="w7-3" data-foot="stop">需停</button></span>
+              </div>
+              <input class="note-input js-only" type="text" data-log-note="w7-3" placeholder="实际配速 / 心率 / 疼痛起始公里数 / 次晨体感…">
+              <div class="print-log" data-print-log="w7-3"></div>
+            </div>
+          </li>
+          <li class="sess k-key" data-uid="w7-5">
+            <time class="sess-time">1/16 周六<span class="kind k-key">关键课</span></time>
+            <div>
+              <div class="sess-title">长距离 · 17 km</div>
+              <p class="sess-desc">全程轻松，最后 3 km 稳态 6′50″。第 50 分钟左右吃 1 支胶。</p>
+              <div class="log-bar js-only">
+                <label class="check-wrap"><input type="checkbox" data-log-check="w7-5"><span>完成</span></label>
+                <span class="foot-group"><span class="foot-label">左脚前掌：</span><button type="button" class="pill" data-log="w7-5" data-foot="ok">无感</button><button type="button" class="pill" data-log="w7-5" data-foot="mild">微痛</button><button type="button" class="pill" data-log="w7-5" data-foot="stop">需停</button></span>
+              </div>
+              <input class="note-input js-only" type="text" data-log-note="w7-5" placeholder="实际配速 / 心率 / 疼痛起始公里数 / 次晨体感…">
+              <div class="print-log" data-print-log="w7-5"></div>
+            </div>
+          </li>
+          <li class="sess k-easy" data-uid="w7-6">
+            <time class="sess-time">1/17 周日<span class="kind k-easy">轻松</span></time>
+            <div>
+              <div class="sess-title">恢复跑 · 4 km</div>
+              <p class="sess-desc">很慢地跑，心率 ≤145；腿沉就直接休息。</p>
+              <div class="log-bar js-only">
+                <label class="check-wrap"><input type="checkbox" data-log-check="w7-6"><span>完成</span></label>
+                <span class="foot-group"><span class="foot-label">左脚前掌：</span><button type="button" class="pill" data-log="w7-6" data-foot="ok">无感</button><button type="button" class="pill" data-log="w7-6" data-foot="mild">微痛</button><button type="button" class="pill" data-log="w7-6" data-foot="stop">需停</button></span>
+              </div>
+              <input class="note-input js-only" type="text" data-log-note="w7-6" placeholder="实际配速 / 心率 / 疼痛起始公里数 / 次晨体感…">
+              <div class="print-log" data-print-log="w7-6"></div>
+            </div>
+          </li>
+          </ul>
+          <div class="wk-vol js-only">
+            <label>本周实际总跑量：<input type="number" step="0.1" min="0" max="150" class="vol-input" data-wk-vol="w7" placeholder="计划 46"> km</label>
+          </div>
+          <div class="print-vol" data-print-vol="w7"></div>
+        </div>
+      </details>
+      <details class="week" data-week="7" data-wid="w8">
+        <summary>
+          <div class="wk-head">
+            <div class="wk-meta">
+              <small>第 8 周　1/18–1/24</small>
+              <span class="badge b-build">强化期</span>
+              <span class="badge b-now now-tag" hidden>本周</span>
+            </div>
+            <strong>半马配速入门</strong>
+          </div>
+          <div class="wk-right">
+            <span class="km">47 km</span>
+            <span class="km-sub">关键课 28 km</span>
+            <span class="wk-done js-only"></span>
+          </div>
+        </summary>
+        <div class="wk-body">
+          <div class="easy-note">周一力量，周五休息。</div>
+          <ul class="sess-list">
+          <li class="sess k-key" data-uid="w8-1">
+            <time class="sess-time">1/19 周二<span class="kind k-key">关键课</span></time>
+            <div>
+              <div class="sess-title">间歇 · 10 km</div>
+              <p class="sess-desc">2 km 热身＋6×1 km 间歇 <b>5′55″～6′00″</b>（组间 2 分钟慢跑）＋1.5 km 放松。</p>
+              <div class="log-bar js-only">
+                <label class="check-wrap"><input type="checkbox" data-log-check="w8-1"><span>完成</span></label>
+                <span class="foot-group"><span class="foot-label">左脚前掌：</span><button type="button" class="pill" data-log="w8-1" data-foot="ok">无感</button><button type="button" class="pill" data-log="w8-1" data-foot="mild">微痛</button><button type="button" class="pill" data-log="w8-1" data-foot="stop">需停</button></span>
+              </div>
+              <input class="note-input js-only" type="text" data-log-note="w8-1" placeholder="实际配速 / 心率 / 疼痛起始公里数 / 次晨体感…">
+              <div class="print-log" data-print-log="w8-1"></div>
+            </div>
+          </li>
+          <li class="sess k-easy" data-uid="w8-2">
+            <time class="sess-time">1/20 周三<span class="kind k-easy">轻松</span></time>
+            <div>
+              <div class="sess-title">轻松跑 · 7 km</div>
+              <p class="sess-desc">7′10″～7′40″，心率 ≤150。</p>
+              <div class="log-bar js-only">
+                <label class="check-wrap"><input type="checkbox" data-log-check="w8-2"><span>完成</span></label>
+                <span class="foot-group"><span class="foot-label">左脚前掌：</span><button type="button" class="pill" data-log="w8-2" data-foot="ok">无感</button><button type="button" class="pill" data-log="w8-2" data-foot="mild">微痛</button><button type="button" class="pill" data-log="w8-2" data-foot="stop">需停</button></span>
+              </div>
+              <input class="note-input js-only" type="text" data-log-note="w8-2" placeholder="实际配速 / 心率 / 疼痛起始公里数 / 次晨体感…">
+              <div class="print-log" data-print-log="w8-2"></div>
+            </div>
+          </li>
+          <li class="sess k-easy" data-uid="w8-3">
+            <time class="sess-time">1/21 周四<span class="kind k-easy">轻松</span></time>
+            <div>
+              <div class="sess-title">轻松跑＋加速跑 · 7 km</div>
+              <p class="sess-desc">轻松 7 km 后做 6×20 秒加速跑。</p>
+              <div class="log-bar js-only">
+                <label class="check-wrap"><input type="checkbox" data-log-check="w8-3"><span>完成</span></label>
+                <span class="foot-group"><span class="foot-label">左脚前掌：</span><button type="button" class="pill" data-log="w8-3" data-foot="ok">无感</button><button type="button" class="pill" data-log="w8-3" data-foot="mild">微痛</button><button type="button" class="pill" data-log="w8-3" data-foot="stop">需停</button></span>
+              </div>
+              <input class="note-input js-only" type="text" data-log-note="w8-3" placeholder="实际配速 / 心率 / 疼痛起始公里数 / 次晨体感…">
+              <div class="print-log" data-print-log="w8-3"></div>
+            </div>
+          </li>
+          <li class="sess k-key" data-uid="w8-5">
+            <time class="sess-time">1/23 周六<span class="kind k-key">关键课</span></time>
+            <div>
+              <div class="sess-title">长距离 · 18 km</div>
+              <p class="sess-desc">10 km 轻松＋<b>2×3 km 半马配速 6′38″</b>（中间轻松跑 1 km）＋1 km 放松。</p>
+              <div class="log-bar js-only">
+                <label class="check-wrap"><input type="checkbox" data-log-check="w8-5"><span>完成</span></label>
+                <span class="foot-group"><span class="foot-label">左脚前掌：</span><button type="button" class="pill" data-log="w8-5" data-foot="ok">无感</button><button type="button" class="pill" data-log="w8-5" data-foot="mild">微痛</button><button type="button" class="pill" data-log="w8-5" data-foot="stop">需停</button></span>
+              </div>
+              <input class="note-input js-only" type="text" data-log-note="w8-5" placeholder="实际配速 / 心率 / 疼痛起始公里数 / 次晨体感…">
+              <div class="print-log" data-print-log="w8-5"></div>
+            </div>
+          </li>
+          <li class="sess k-easy" data-uid="w8-6">
+            <time class="sess-time">1/24 周日<span class="kind k-easy">轻松</span></time>
+            <div>
+              <div class="sess-title">恢复跑 · 5 km</div>
+              <p class="sess-desc">心率 ≤145。</p>
+              <div class="log-bar js-only">
+                <label class="check-wrap"><input type="checkbox" data-log-check="w8-6"><span>完成</span></label>
+                <span class="foot-group"><span class="foot-label">左脚前掌：</span><button type="button" class="pill" data-log="w8-6" data-foot="ok">无感</button><button type="button" class="pill" data-log="w8-6" data-foot="mild">微痛</button><button type="button" class="pill" data-log="w8-6" data-foot="stop">需停</button></span>
+              </div>
+              <input class="note-input js-only" type="text" data-log-note="w8-6" placeholder="实际配速 / 心率 / 疼痛起始公里数 / 次晨体感…">
+              <div class="print-log" data-print-log="w8-6"></div>
+            </div>
+          </li>
+          </ul>
+          <div class="wk-vol js-only">
+            <label>本周实际总跑量：<input type="number" step="0.1" min="0" max="150" class="vol-input" data-wk-vol="w8" placeholder="计划 47"> km</label>
+          </div>
+          <div class="print-vol" data-print-vol="w8"></div>
+        </div>
+      </details>
+      <details class="week" data-week="8" data-wid="w9">
+        <summary>
+          <div class="wk-head">
+            <div class="wk-meta">
+              <small>第 9 周　1/25–1/31</small>
+              <span class="badge b-build">强化期</span>
+              <span class="badge b-now now-tag" hidden>本周</span>
+            </div>
+            <strong>强化峰</strong>
+          </div>
+          <div class="wk-right">
+            <span class="km">49 km</span>
+            <span class="km-sub">关键课 29 km</span>
+            <span class="wk-done js-only"></span>
+          </div>
+        </summary>
+        <div class="wk-body">
+          <div class="easy-note">周一力量，周五休息。这周是春节前跑量最高的一周。</div>
+          <ul class="sess-list">
+          <li class="sess k-key" data-uid="w9-1">
+            <time class="sess-time">1/26 周二<span class="kind k-key">关键课</span></time>
+            <div>
+              <div class="sess-title">渐进阈值 · 10 km</div>
+              <p class="sess-desc">2 km 热身＋<b>6 km 连续渐进</b>（6′22″ → 6′12″，每 2 km 提一档）＋2 km 放松。</p>
+              <div class="log-bar js-only">
+                <label class="check-wrap"><input type="checkbox" data-log-check="w9-1"><span>完成</span></label>
+                <span class="foot-group"><span class="foot-label">左脚前掌：</span><button type="button" class="pill" data-log="w9-1" data-foot="ok">无感</button><button type="button" class="pill" data-log="w9-1" data-foot="mild">微痛</button><button type="button" class="pill" data-log="w9-1" data-foot="stop">需停</button></span>
+              </div>
+              <input class="note-input js-only" type="text" data-log-note="w9-1" placeholder="实际配速 / 心率 / 疼痛起始公里数 / 次晨体感…">
+              <div class="print-log" data-print-log="w9-1"></div>
+            </div>
+          </li>
+          <li class="sess k-easy" data-uid="w9-2">
+            <time class="sess-time">1/27 周三<span class="kind k-easy">轻松</span></time>
+            <div>
+              <div class="sess-title">轻松跑 · 8 km</div>
+              <p class="sess-desc">7′10″～7′40″，心率 ≤150。</p>
+              <div class="log-bar js-only">
+                <label class="check-wrap"><input type="checkbox" data-log-check="w9-2"><span>完成</span></label>
+                <span class="foot-group"><span class="foot-label">左脚前掌：</span><button type="button" class="pill" data-log="w9-2" data-foot="ok">无感</button><button type="button" class="pill" data-log="w9-2" data-foot="mild">微痛</button><button type="button" class="pill" data-log="w9-2" data-foot="stop">需停</button></span>
+              </div>
+              <input class="note-input js-only" type="text" data-log-note="w9-2" placeholder="实际配速 / 心率 / 疼痛起始公里数 / 次晨体感…">
+              <div class="print-log" data-print-log="w9-2"></div>
+            </div>
+          </li>
+          <li class="sess k-easy" data-uid="w9-3">
+            <time class="sess-time">1/28 周四<span class="kind k-easy">轻松</span></time>
+            <div>
+              <div class="sess-title">轻松跑＋加速跑 · 7 km</div>
+              <p class="sess-desc">轻松 7 km 后做 6×20 秒加速跑。</p>
+              <div class="log-bar js-only">
+                <label class="check-wrap"><input type="checkbox" data-log-check="w9-3"><span>完成</span></label>
+                <span class="foot-group"><span class="foot-label">左脚前掌：</span><button type="button" class="pill" data-log="w9-3" data-foot="ok">无感</button><button type="button" class="pill" data-log="w9-3" data-foot="mild">微痛</button><button type="button" class="pill" data-log="w9-3" data-foot="stop">需停</button></span>
+              </div>
+              <input class="note-input js-only" type="text" data-log-note="w9-3" placeholder="实际配速 / 心率 / 疼痛起始公里数 / 次晨体感…">
+              <div class="print-log" data-print-log="w9-3"></div>
+            </div>
+          </li>
+          <li class="sess k-key" data-uid="w9-5">
+            <time class="sess-time">1/30 周六<span class="kind k-key">关键课</span></time>
+            <div>
+              <div class="sess-title">长距离 · 19 km</div>
+              <p class="sess-desc">全程轻松，跑满约 2 小时 20 分钟（差不多就是比赛时长）。第 45 分钟、第 90 分钟各吃 1 支胶。</p>
+              <div class="log-bar js-only">
+                <label class="check-wrap"><input type="checkbox" data-log-check="w9-5"><span>完成</span></label>
+                <span class="foot-group"><span class="foot-label">左脚前掌：</span><button type="button" class="pill" data-log="w9-5" data-foot="ok">无感</button><button type="button" class="pill" data-log="w9-5" data-foot="mild">微痛</button><button type="button" class="pill" data-log="w9-5" data-foot="stop">需停</button></span>
+              </div>
+              <input class="note-input js-only" type="text" data-log-note="w9-5" placeholder="实际配速 / 心率 / 疼痛起始公里数 / 次晨体感…">
+              <div class="print-log" data-print-log="w9-5"></div>
+            </div>
+          </li>
+          <li class="sess k-easy" data-uid="w9-6">
+            <time class="sess-time">1/31 周日<span class="kind k-easy">轻松</span></time>
+            <div>
+              <div class="sess-title">恢复跑 · 5 km</div>
+              <p class="sess-desc">心率 ≤145。</p>
+              <div class="log-bar js-only">
+                <label class="check-wrap"><input type="checkbox" data-log-check="w9-6"><span>完成</span></label>
+                <span class="foot-group"><span class="foot-label">左脚前掌：</span><button type="button" class="pill" data-log="w9-6" data-foot="ok">无感</button><button type="button" class="pill" data-log="w9-6" data-foot="mild">微痛</button><button type="button" class="pill" data-log="w9-6" data-foot="stop">需停</button></span>
+              </div>
+              <input class="note-input js-only" type="text" data-log-note="w9-6" placeholder="实际配速 / 心率 / 疼痛起始公里数 / 次晨体感…">
+              <div class="print-log" data-print-log="w9-6"></div>
+            </div>
+          </li>
+          </ul>
+          <div class="wk-vol js-only">
+            <label>本周实际总跑量：<input type="number" step="0.1" min="0" max="150" class="vol-input" data-wk-vol="w9" placeholder="计划 49"> km</label>
+          </div>
+          <div class="print-vol" data-print-vol="w9"></div>
+        </div>
+      </details>
+      <details class="week" data-week="9" data-wid="w10">
+        <summary>
+          <div class="wk-head">
+            <div class="wk-meta">
+              <small>第 10 周　2/1–2/7</small>
+              <span class="badge b-cny">春节</span>
+              <span class="badge b-now now-tag" hidden>本周</span>
+            </div>
+            <strong>春节减量</strong>
+          </div>
+          <div class="wk-right">
+            <span class="km">33 km</span>
+            <span class="km-sub">关键课 21 km</span>
+            <span class="wk-done js-only"></span>
+          </div>
+        </summary>
+        <div class="wk-body">
+          <div class="easy-note">除夕（2/5 周五）、初一（2/6 周六）休息。如果作息、饮食乱了，轻松跑可以都缩到 5 km。</div>
+          <ul class="sess-list">
+          <li class="sess k-key" data-uid="w10-1">
+            <time class="sess-time">2/2 周二<span class="kind k-key">关键课</span></time>
+            <div>
+              <div class="sess-title">阈值 · 9 km</div>
+              <p class="sess-desc">2 km 热身＋4×1.5 km 阈值 6′15″（组间 90 秒）＋1 km 放松。年前最后一堂强度课。</p>
+              <div class="log-bar js-only">
+                <label class="check-wrap"><input type="checkbox" data-log-check="w10-1"><span>完成</span></label>
+                <span class="foot-group"><span class="foot-label">左脚前掌：</span><button type="button" class="pill" data-log="w10-1" data-foot="ok">无感</button><button type="button" class="pill" data-log="w10-1" data-foot="mild">微痛</button><button type="button" class="pill" data-log="w10-1" data-foot="stop">需停</button></span>
+              </div>
+              <input class="note-input js-only" type="text" data-log-note="w10-1" placeholder="实际配速 / 心率 / 疼痛起始公里数 / 次晨体感…">
+              <div class="print-log" data-print-log="w10-1"></div>
+            </div>
+          </li>
+          <li class="sess k-easy" data-uid="w10-2">
+            <time class="sess-time">2/3 周三<span class="kind k-easy">轻松</span></time>
+            <div>
+              <div class="sess-title">轻松跑 · 6 km</div>
+              <p class="sess-desc">7′10″～7′40″。</p>
+              <div class="log-bar js-only">
+                <label class="check-wrap"><input type="checkbox" data-log-check="w10-2"><span>完成</span></label>
+                <span class="foot-group"><span class="foot-label">左脚前掌：</span><button type="button" class="pill" data-log="w10-2" data-foot="ok">无感</button><button type="button" class="pill" data-log="w10-2" data-foot="mild">微痛</button><button type="button" class="pill" data-log="w10-2" data-foot="stop">需停</button></span>
+              </div>
+              <input class="note-input js-only" type="text" data-log-note="w10-2" placeholder="实际配速 / 心率 / 疼痛起始公里数 / 次晨体感…">
+              <div class="print-log" data-print-log="w10-2"></div>
+            </div>
+          </li>
+          <li class="sess k-easy" data-uid="w10-3">
+            <time class="sess-time">2/4 周四<span class="kind k-easy">轻松</span></time>
+            <div>
+              <div class="sess-title">轻松跑＋加速跑 · 6 km</div>
+              <p class="sess-desc">轻松 6 km 后做 4×20 秒加速跑。</p>
+              <div class="log-bar js-only">
+                <label class="check-wrap"><input type="checkbox" data-log-check="w10-3"><span>完成</span></label>
+                <span class="foot-group"><span class="foot-label">左脚前掌：</span><button type="button" class="pill" data-log="w10-3" data-foot="ok">无感</button><button type="button" class="pill" data-log="w10-3" data-foot="mild">微痛</button><button type="button" class="pill" data-log="w10-3" data-foot="stop">需停</button></span>
+              </div>
+              <input class="note-input js-only" type="text" data-log-note="w10-3" placeholder="实际配速 / 心率 / 疼痛起始公里数 / 次晨体感…">
+              <div class="print-log" data-print-log="w10-3"></div>
+            </div>
+          </li>
+          <li class="sess k-key" data-uid="w10-6">
+            <time class="sess-time">2/7 周日<span class="kind k-key">关键课</span></time>
+            <div>
+              <div class="sess-title">弹性长跑 · 12 km</div>
+              <p class="sess-desc">初二早上跑，全程轻松。走亲访友排不开就缩到 8～10 km，不补。</p>
+              <div class="log-bar js-only">
+                <label class="check-wrap"><input type="checkbox" data-log-check="w10-6"><span>完成</span></label>
+                <span class="foot-group"><span class="foot-label">左脚前掌：</span><button type="button" class="pill" data-log="w10-6" data-foot="ok">无感</button><button type="button" class="pill" data-log="w10-6" data-foot="mild">微痛</button><button type="button" class="pill" data-log="w10-6" data-foot="stop">需停</button></span>
+              </div>
+              <input class="note-input js-only" type="text" data-log-note="w10-6" placeholder="实际配速 / 心率 / 疼痛起始公里数 / 次晨体感…">
+              <div class="print-log" data-print-log="w10-6"></div>
+            </div>
+          </li>
+          </ul>
+          <div class="wk-vol js-only">
+            <label>本周实际总跑量：<input type="number" step="0.1" min="0" max="150" class="vol-input" data-wk-vol="w10" placeholder="计划 33"> km</label>
+          </div>
+          <div class="print-vol" data-print-vol="w10"></div>
+        </div>
+      </details>
+      <details class="week" data-week="10" data-wid="w11">
+        <summary>
+          <div class="wk-head">
+            <div class="wk-meta">
+              <small>第 11 周　2/8–2/14</small>
+              <span class="badge b-peak">专项期</span>
+              <span class="badge b-now now-tag" hidden>本周</span>
+            </div>
+            <strong>节后重启 · 长段配速</strong>
+          </div>
+          <div class="wk-right">
+            <span class="km">47 km</span>
+            <span class="km-sub">关键课 29 km</span>
+            <span class="wk-done js-only"></span>
+          </div>
+        </summary>
+        <div class="wk-body">
+          <div class="easy-note">周一力量，周五休息。节后第一周，腿沉就先按稳态跑。</div>
+          <ul class="sess-list">
+          <li class="sess k-key" data-uid="w11-1">
+            <time class="sess-time">2/9 周二<span class="kind k-key">关键课</span></time>
+            <div>
+              <div class="sess-title">阈值 · 11 km</div>
+              <p class="sess-desc">2 km 热身＋3×2 km 阈值 6′15″（组间 90 秒）＋2 km 放松。节后腿沉就改成 3×2 km 稳态 6′30″。</p>
+              <div class="log-bar js-only">
+                <label class="check-wrap"><input type="checkbox" data-log-check="w11-1"><span>完成</span></label>
+                <span class="foot-group"><span class="foot-label">左脚前掌：</span><button type="button" class="pill" data-log="w11-1" data-foot="ok">无感</button><button type="button" class="pill" data-log="w11-1" data-foot="mild">微痛</button><button type="button" class="pill" data-log="w11-1" data-foot="stop">需停</button></span>
+              </div>
+              <input class="note-input js-only" type="text" data-log-note="w11-1" placeholder="实际配速 / 心率 / 疼痛起始公里数 / 次晨体感…">
+              <div class="print-log" data-print-log="w11-1"></div>
+            </div>
+          </li>
+          <li class="sess k-easy" data-uid="w11-2">
+            <time class="sess-time">2/10 周三<span class="kind k-easy">轻松</span></time>
+            <div>
+              <div class="sess-title">轻松跑 · 7 km</div>
+              <p class="sess-desc">7′10″～7′40″，心率 ≤150。</p>
+              <div class="log-bar js-only">
+                <label class="check-wrap"><input type="checkbox" data-log-check="w11-2"><span>完成</span></label>
+                <span class="foot-group"><span class="foot-label">左脚前掌：</span><button type="button" class="pill" data-log="w11-2" data-foot="ok">无感</button><button type="button" class="pill" data-log="w11-2" data-foot="mild">微痛</button><button type="button" class="pill" data-log="w11-2" data-foot="stop">需停</button></span>
+              </div>
+              <input class="note-input js-only" type="text" data-log-note="w11-2" placeholder="实际配速 / 心率 / 疼痛起始公里数 / 次晨体感…">
+              <div class="print-log" data-print-log="w11-2"></div>
+            </div>
+          </li>
+          <li class="sess k-easy" data-uid="w11-3">
+            <time class="sess-time">2/11 周四<span class="kind k-easy">轻松</span></time>
+            <div>
+              <div class="sess-title">轻松跑＋加速跑 · 7 km</div>
+              <p class="sess-desc">轻松 7 km 后做 6×20 秒加速跑。</p>
+              <div class="log-bar js-only">
+                <label class="check-wrap"><input type="checkbox" data-log-check="w11-3"><span>完成</span></label>
+                <span class="foot-group"><span class="foot-label">左脚前掌：</span><button type="button" class="pill" data-log="w11-3" data-foot="ok">无感</button><button type="button" class="pill" data-log="w11-3" data-foot="mild">微痛</button><button type="button" class="pill" data-log="w11-3" data-foot="stop">需停</button></span>
+              </div>
+              <input class="note-input js-only" type="text" data-log-note="w11-3" placeholder="实际配速 / 心率 / 疼痛起始公里数 / 次晨体感…">
+              <div class="print-log" data-print-log="w11-3"></div>
+            </div>
+          </li>
+          <li class="sess k-key" data-uid="w11-5">
+            <time class="sess-time">2/13 周六<span class="kind k-key">关键课</span></time>
+            <div>
+              <div class="sess-title">长距离 · 18 km</div>
+              <p class="sess-desc">8 km 轻松＋<b>8 km 连续半马配速 6′38″</b>＋2 km 放松。第一次长段跑目标配速，带 1 支胶。</p>
+              <div class="log-bar js-only">
+                <label class="check-wrap"><input type="checkbox" data-log-check="w11-5"><span>完成</span></label>
+                <span class="foot-group"><span class="foot-label">左脚前掌：</span><button type="button" class="pill" data-log="w11-5" data-foot="ok">无感</button><button type="button" class="pill" data-log="w11-5" data-foot="mild">微痛</button><button type="button" class="pill" data-log="w11-5" data-foot="stop">需停</button></span>
+              </div>
+              <input class="note-input js-only" type="text" data-log-note="w11-5" placeholder="实际配速 / 心率 / 疼痛起始公里数 / 次晨体感…">
+              <div class="print-log" data-print-log="w11-5"></div>
+            </div>
+          </li>
+          <li class="sess k-easy" data-uid="w11-6">
+            <time class="sess-time">2/14 周日<span class="kind k-easy">轻松</span></time>
+            <div>
+              <div class="sess-title">恢复跑 · 4 km</div>
+              <p class="sess-desc">心率 ≤145。</p>
+              <div class="log-bar js-only">
+                <label class="check-wrap"><input type="checkbox" data-log-check="w11-6"><span>完成</span></label>
+                <span class="foot-group"><span class="foot-label">左脚前掌：</span><button type="button" class="pill" data-log="w11-6" data-foot="ok">无感</button><button type="button" class="pill" data-log="w11-6" data-foot="mild">微痛</button><button type="button" class="pill" data-log="w11-6" data-foot="stop">需停</button></span>
+              </div>
+              <input class="note-input js-only" type="text" data-log-note="w11-6" placeholder="实际配速 / 心率 / 疼痛起始公里数 / 次晨体感…">
+              <div class="print-log" data-print-log="w11-6"></div>
+            </div>
+          </li>
+          </ul>
+          <div class="wk-vol js-only">
+            <label>本周实际总跑量：<input type="number" step="0.1" min="0" max="150" class="vol-input" data-wk-vol="w11" placeholder="计划 47"> km</label>
+          </div>
+          <div class="print-vol" data-print-vol="w11"></div>
+        </div>
+      </details>
+      <details class="week" data-week="11" data-wid="w12">
+        <summary>
+          <div class="wk-head">
+            <div class="wk-meta">
+              <small>第 12 周　2/15–2/21</small>
+              <span class="badge b-peak">专项期</span>
+              <span class="badge b-now now-tag" hidden>本周</span>
+            </div>
+            <strong>10 km 测试（验收 ①）</strong>
+          </div>
+          <div class="wk-right">
+            <span class="km">42 km</span>
+            <span class="km-sub">关键课 23 km</span>
+            <span class="wk-done js-only"></span>
+          </div>
+        </summary>
+        <div class="wk-body">
+          <div class="easy-note">周一力量，周五休息。周二的量压小，把腿留给周六的测试。</div>
+          <ul class="sess-list">
+          <li class="sess k-key" data-uid="w12-1">
+            <time class="sess-time">2/16 周二<span class="kind k-key">关键课</span></time>
+            <div>
+              <div class="sess-title">间歇 · 9 km</div>
+              <p class="sess-desc">2 km 热身＋4×1 km 间歇 5′55″（组间 2 分钟慢跑）＋2 km 放松。</p>
+              <div class="log-bar js-only">
+                <label class="check-wrap"><input type="checkbox" data-log-check="w12-1"><span>完成</span></label>
+                <span class="foot-group"><span class="foot-label">左脚前掌：</span><button type="button" class="pill" data-log="w12-1" data-foot="ok">无感</button><button type="button" class="pill" data-log="w12-1" data-foot="mild">微痛</button><button type="button" class="pill" data-log="w12-1" data-foot="stop">需停</button></span>
+              </div>
+              <input class="note-input js-only" type="text" data-log-note="w12-1" placeholder="实际配速 / 心率 / 疼痛起始公里数 / 次晨体感…">
+              <div class="print-log" data-print-log="w12-1"></div>
+            </div>
+          </li>
+          <li class="sess k-easy" data-uid="w12-2">
+            <time class="sess-time">2/17 周三<span class="kind k-easy">轻松</span></time>
+            <div>
+              <div class="sess-title">轻松跑 · 7 km</div>
+              <p class="sess-desc">7′10″～7′40″。</p>
+              <div class="log-bar js-only">
+                <label class="check-wrap"><input type="checkbox" data-log-check="w12-2"><span>完成</span></label>
+                <span class="foot-group"><span class="foot-label">左脚前掌：</span><button type="button" class="pill" data-log="w12-2" data-foot="ok">无感</button><button type="button" class="pill" data-log="w12-2" data-foot="mild">微痛</button><button type="button" class="pill" data-log="w12-2" data-foot="stop">需停</button></span>
+              </div>
+              <input class="note-input js-only" type="text" data-log-note="w12-2" placeholder="实际配速 / 心率 / 疼痛起始公里数 / 次晨体感…">
+              <div class="print-log" data-print-log="w12-2"></div>
+            </div>
+          </li>
+          <li class="sess k-easy" data-uid="w12-3">
+            <time class="sess-time">2/18 周四<span class="kind k-easy">轻松</span></time>
+            <div>
+              <div class="sess-title">轻松跑＋加速跑 · 6 km</div>
+              <p class="sess-desc">轻松 6 km 后做 4×20 秒加速跑。</p>
+              <div class="log-bar js-only">
+                <label class="check-wrap"><input type="checkbox" data-log-check="w12-3"><span>完成</span></label>
+                <span class="foot-group"><span class="foot-label">左脚前掌：</span><button type="button" class="pill" data-log="w12-3" data-foot="ok">无感</button><button type="button" class="pill" data-log="w12-3" data-foot="mild">微痛</button><button type="button" class="pill" data-log="w12-3" data-foot="stop">需停</button></span>
+              </div>
+              <input class="note-input js-only" type="text" data-log-note="w12-3" placeholder="实际配速 / 心率 / 疼痛起始公里数 / 次晨体感…">
+              <div class="print-log" data-print-log="w12-3"></div>
+            </div>
+          </li>
+          <li class="sess k-test" data-uid="w12-5">
+            <time class="sess-time">2/20 周六<span class="kind k-test">测试</span></time>
+            <div>
+              <div class="sess-title">10 km 测试 · 14 km</div>
+              <p class="sess-desc">2.5 km 热身＋<b>10 km 全力</b>（目标 ≤61:30；前 5 km 6′12″～6′15″，后程放开）＋1.5 km 放松。</p>
+              <div class="log-bar js-only">
+                <label class="check-wrap"><input type="checkbox" data-log-check="w12-5"><span>完成</span></label>
+                <span class="foot-group"><span class="foot-label">左脚前掌：</span><button type="button" class="pill" data-log="w12-5" data-foot="ok">无感</button><button type="button" class="pill" data-log="w12-5" data-foot="mild">微痛</button><button type="button" class="pill" data-log="w12-5" data-foot="stop">需停</button></span>
+              </div>
+              <input class="note-input js-only" type="text" data-log-note="w12-5" placeholder="实际配速 / 心率 / 疼痛起始公里数 / 次晨体感…">
+              <div class="print-log" data-print-log="w12-5"></div>
+            </div>
+          </li>
+          <li class="sess k-easy" data-uid="w12-6">
+            <time class="sess-time">2/21 周日<span class="kind k-easy">轻松</span></time>
+            <div>
+              <div class="sess-title">恢复跑 · 6 km</div>
+              <p class="sess-desc">心率 ≤145。</p>
+              <div class="log-bar js-only">
+                <label class="check-wrap"><input type="checkbox" data-log-check="w12-6"><span>完成</span></label>
+                <span class="foot-group"><span class="foot-label">左脚前掌：</span><button type="button" class="pill" data-log="w12-6" data-foot="ok">无感</button><button type="button" class="pill" data-log="w12-6" data-foot="mild">微痛</button><button type="button" class="pill" data-log="w12-6" data-foot="stop">需停</button></span>
+              </div>
+              <input class="note-input js-only" type="text" data-log-note="w12-6" placeholder="实际配速 / 心率 / 疼痛起始公里数 / 次晨体感…">
+              <div class="print-log" data-print-log="w12-6"></div>
+            </div>
+          </li>
+          </ul>
+          <div class="wk-vol js-only">
+            <label>本周实际总跑量：<input type="number" step="0.1" min="0" max="150" class="vol-input" data-wk-vol="w12" placeholder="计划 42"> km</label>
+          </div>
+          <div class="print-vol" data-print-vol="w12"></div>
+        </div>
+      </details>
+      <details class="week" data-week="12" data-wid="w13">
+        <summary>
+          <div class="wk-head">
+            <div class="wk-meta">
+              <small>第 13 周　2/22–2/28</small>
+              <span class="badge b-peak">专项期</span>
+              <span class="badge b-now now-tag" hidden>本周</span>
+            </div>
+            <strong>耐力峰（全周期最长）</strong>
+          </div>
+          <div class="wk-right">
+            <span class="km">50 km</span>
+            <span class="km-sub">关键课 31 km</span>
+            <span class="wk-done js-only"></span>
+          </div>
+        </summary>
+        <div class="wk-body">
+          <div class="easy-note">周一力量（只做 1 次），周五休息。本周练的是能跑多久，跟下周的专项峰分开，避免连着两周都顶高负荷。</div>
+          <ul class="sess-list">
+          <li class="sess k-key" data-uid="w13-1">
+            <time class="sess-time">2/23 周二<span class="kind k-key">关键课</span></time>
+            <div>
+              <div class="sess-title">半马配速 · 11 km</div>
+              <p class="sess-desc">2 km 热身＋<b>2×4 km 半马配速</b> 6′38″ → 6′33″（第二组略快，组间 3 分钟慢跑）＋1.5 km 放松。</p>
+              <div class="log-bar js-only">
+                <label class="check-wrap"><input type="checkbox" data-log-check="w13-1"><span>完成</span></label>
+                <span class="foot-group"><span class="foot-label">左脚前掌：</span><button type="button" class="pill" data-log="w13-1" data-foot="ok">无感</button><button type="button" class="pill" data-log="w13-1" data-foot="mild">微痛</button><button type="button" class="pill" data-log="w13-1" data-foot="stop">需停</button></span>
+              </div>
+              <input class="note-input js-only" type="text" data-log-note="w13-1" placeholder="实际配速 / 心率 / 疼痛起始公里数 / 次晨体感…">
+              <div class="print-log" data-print-log="w13-1"></div>
+            </div>
+          </li>
+          <li class="sess k-easy" data-uid="w13-2">
+            <time class="sess-time">2/24 周三<span class="kind k-easy">轻松</span></time>
+            <div>
+              <div class="sess-title">轻松跑 · 7 km</div>
+              <p class="sess-desc">7′10″～7′40″，心率 ≤150。</p>
+              <div class="log-bar js-only">
+                <label class="check-wrap"><input type="checkbox" data-log-check="w13-2"><span>完成</span></label>
+                <span class="foot-group"><span class="foot-label">左脚前掌：</span><button type="button" class="pill" data-log="w13-2" data-foot="ok">无感</button><button type="button" class="pill" data-log="w13-2" data-foot="mild">微痛</button><button type="button" class="pill" data-log="w13-2" data-foot="stop">需停</button></span>
+              </div>
+              <input class="note-input js-only" type="text" data-log-note="w13-2" placeholder="实际配速 / 心率 / 疼痛起始公里数 / 次晨体感…">
+              <div class="print-log" data-print-log="w13-2"></div>
+            </div>
+          </li>
+          <li class="sess k-easy" data-uid="w13-3">
+            <time class="sess-time">2/25 周四<span class="kind k-easy">轻松</span></time>
+            <div>
+              <div class="sess-title">轻松跑＋加速跑 · 7 km</div>
+              <p class="sess-desc">轻松 7 km 后做 6×20 秒加速跑。</p>
+              <div class="log-bar js-only">
+                <label class="check-wrap"><input type="checkbox" data-log-check="w13-3"><span>完成</span></label>
+                <span class="foot-group"><span class="foot-label">左脚前掌：</span><button type="button" class="pill" data-log="w13-3" data-foot="ok">无感</button><button type="button" class="pill" data-log="w13-3" data-foot="mild">微痛</button><button type="button" class="pill" data-log="w13-3" data-foot="stop">需停</button></span>
+              </div>
+              <input class="note-input js-only" type="text" data-log-note="w13-3" placeholder="实际配速 / 心率 / 疼痛起始公里数 / 次晨体感…">
+              <div class="print-log" data-print-log="w13-3"></div>
+            </div>
+          </li>
+          <li class="sess k-key" data-uid="w13-5">
+            <time class="sess-time">2/27 周六<span class="kind k-key">关键课</span></time>
+            <div>
+              <div class="sess-title">长距离 · 20 km</div>
+              <p class="sess-desc"><b>全周期最长的一次</b>：全程轻松，最后 2 km 稳态 6′50″。练耐力，不追配速；按比赛日的补给节奏吃 2 支胶。</p>
+              <div class="log-bar js-only">
+                <label class="check-wrap"><input type="checkbox" data-log-check="w13-5"><span>完成</span></label>
+                <span class="foot-group"><span class="foot-label">左脚前掌：</span><button type="button" class="pill" data-log="w13-5" data-foot="ok">无感</button><button type="button" class="pill" data-log="w13-5" data-foot="mild">微痛</button><button type="button" class="pill" data-log="w13-5" data-foot="stop">需停</button></span>
+              </div>
+              <input class="note-input js-only" type="text" data-log-note="w13-5" placeholder="实际配速 / 心率 / 疼痛起始公里数 / 次晨体感…">
+              <div class="print-log" data-print-log="w13-5"></div>
+            </div>
+          </li>
+          <li class="sess k-easy" data-uid="w13-6">
+            <time class="sess-time">2/28 周日<span class="kind k-easy">轻松</span></time>
+            <div>
+              <div class="sess-title">恢复跑 · 5 km</div>
+              <p class="sess-desc">心率 ≤145。</p>
+              <div class="log-bar js-only">
+                <label class="check-wrap"><input type="checkbox" data-log-check="w13-6"><span>完成</span></label>
+                <span class="foot-group"><span class="foot-label">左脚前掌：</span><button type="button" class="pill" data-log="w13-6" data-foot="ok">无感</button><button type="button" class="pill" data-log="w13-6" data-foot="mild">微痛</button><button type="button" class="pill" data-log="w13-6" data-foot="stop">需停</button></span>
+              </div>
+              <input class="note-input js-only" type="text" data-log-note="w13-6" placeholder="实际配速 / 心率 / 疼痛起始公里数 / 次晨体感…">
+              <div class="print-log" data-print-log="w13-6"></div>
+            </div>
+          </li>
+          </ul>
+          <div class="wk-vol js-only">
+            <label>本周实际总跑量：<input type="number" step="0.1" min="0" max="150" class="vol-input" data-wk-vol="w13" placeholder="计划 50"> km</label>
+          </div>
+          <div class="print-vol" data-print-vol="w13"></div>
+        </div>
+      </details>
+      <details class="week" data-week="13" data-wid="w14">
+        <summary>
+          <div class="wk-head">
+            <div class="wk-meta">
+              <small>第 14 周　3/1–3/7</small>
+              <span class="badge b-peak">专项期</span>
+              <span class="badge b-now now-tag" hidden>本周</span>
+            </div>
+            <strong>专项峰 · 赛前彩排（验收 ②）</strong>
+          </div>
+          <div class="wk-right">
+            <span class="km">42 km</span>
+            <span class="km-sub">关键课 25 km</span>
+            <span class="wk-done js-only"></span>
+          </div>
+        </summary>
+        <div class="wk-body">
+          <div class="easy-note">周一力量（只做 1 次），周五休息。</div>
+          <ul class="sess-list">
+          <li class="sess k-key" data-uid="w14-1">
+            <time class="sess-time">3/2 周二<span class="kind k-key">关键课</span></time>
+            <div>
+              <div class="sess-title">阈值 · 10 km</div>
+              <p class="sess-desc">2 km 热身＋3×2 km 阈值 6′15″（组间 90 秒）＋1.5 km 放松。</p>
+              <div class="log-bar js-only">
+                <label class="check-wrap"><input type="checkbox" data-log-check="w14-1"><span>完成</span></label>
+                <span class="foot-group"><span class="foot-label">左脚前掌：</span><button type="button" class="pill" data-log="w14-1" data-foot="ok">无感</button><button type="button" class="pill" data-log="w14-1" data-foot="mild">微痛</button><button type="button" class="pill" data-log="w14-1" data-foot="stop">需停</button></span>
+              </div>
+              <input class="note-input js-only" type="text" data-log-note="w14-1" placeholder="实际配速 / 心率 / 疼痛起始公里数 / 次晨体感…">
+              <div class="print-log" data-print-log="w14-1"></div>
+            </div>
+          </li>
+          <li class="sess k-easy" data-uid="w14-2">
+            <time class="sess-time">3/3 周三<span class="kind k-easy">轻松</span></time>
+            <div>
+              <div class="sess-title">轻松跑 · 7 km</div>
+              <p class="sess-desc">7′10″～7′40″。</p>
+              <div class="log-bar js-only">
+                <label class="check-wrap"><input type="checkbox" data-log-check="w14-2"><span>完成</span></label>
+                <span class="foot-group"><span class="foot-label">左脚前掌：</span><button type="button" class="pill" data-log="w14-2" data-foot="ok">无感</button><button type="button" class="pill" data-log="w14-2" data-foot="mild">微痛</button><button type="button" class="pill" data-log="w14-2" data-foot="stop">需停</button></span>
+              </div>
+              <input class="note-input js-only" type="text" data-log-note="w14-2" placeholder="实际配速 / 心率 / 疼痛起始公里数 / 次晨体感…">
+              <div class="print-log" data-print-log="w14-2"></div>
+            </div>
+          </li>
+          <li class="sess k-easy" data-uid="w14-3">
+            <time class="sess-time">3/4 周四<span class="kind k-easy">轻松</span></time>
+            <div>
+              <div class="sess-title">轻松跑＋加速跑 · 6 km</div>
+              <p class="sess-desc">轻松 6 km 后做 4×20 秒加速跑。</p>
+              <div class="log-bar js-only">
+                <label class="check-wrap"><input type="checkbox" data-log-check="w14-3"><span>完成</span></label>
+                <span class="foot-group"><span class="foot-label">左脚前掌：</span><button type="button" class="pill" data-log="w14-3" data-foot="ok">无感</button><button type="button" class="pill" data-log="w14-3" data-foot="mild">微痛</button><button type="button" class="pill" data-log="w14-3" data-foot="stop">需停</button></span>
+              </div>
+              <input class="note-input js-only" type="text" data-log-note="w14-3" placeholder="实际配速 / 心率 / 疼痛起始公里数 / 次晨体感…">
+              <div class="print-log" data-print-log="w14-3"></div>
+            </div>
+          </li>
+          <li class="sess k-key" data-uid="w14-5">
+            <time class="sess-time">3/6 周六<span class="kind k-key">关键课</span></time>
+            <div>
+              <div class="sess-title">比赛彩排 · 15 km</div>
+              <p class="sess-desc">按比赛时间起床、吃早饭：3 km 轻松＋<b>10 km 半马配速 6′36″～6′38″</b>＋2 km 放松。穿比赛鞋和比赛服，按比赛日的方案吃胶。</p>
+              <div class="log-bar js-only">
+                <label class="check-wrap"><input type="checkbox" data-log-check="w14-5"><span>完成</span></label>
+                <span class="foot-group"><span class="foot-label">左脚前掌：</span><button type="button" class="pill" data-log="w14-5" data-foot="ok">无感</button><button type="button" class="pill" data-log="w14-5" data-foot="mild">微痛</button><button type="button" class="pill" data-log="w14-5" data-foot="stop">需停</button></span>
+              </div>
+              <input class="note-input js-only" type="text" data-log-note="w14-5" placeholder="实际配速 / 心率 / 疼痛起始公里数 / 次晨体感…">
+              <div class="print-log" data-print-log="w14-5"></div>
+            </div>
+          </li>
+          <li class="sess k-easy" data-uid="w14-6">
+            <time class="sess-time">3/7 周日<span class="kind k-easy">轻松</span></time>
+            <div>
+              <div class="sess-title">恢复跑 · 4 km</div>
+              <p class="sess-desc">心率 ≤145。</p>
+              <div class="log-bar js-only">
+                <label class="check-wrap"><input type="checkbox" data-log-check="w14-6"><span>完成</span></label>
+                <span class="foot-group"><span class="foot-label">左脚前掌：</span><button type="button" class="pill" data-log="w14-6" data-foot="ok">无感</button><button type="button" class="pill" data-log="w14-6" data-foot="mild">微痛</button><button type="button" class="pill" data-log="w14-6" data-foot="stop">需停</button></span>
+              </div>
+              <input class="note-input js-only" type="text" data-log-note="w14-6" placeholder="实际配速 / 心率 / 疼痛起始公里数 / 次晨体感…">
+              <div class="print-log" data-print-log="w14-6"></div>
+            </div>
+          </li>
+          </ul>
+          <div class="wk-vol js-only">
+            <label>本周实际总跑量：<input type="number" step="0.1" min="0" max="150" class="vol-input" data-wk-vol="w14" placeholder="计划 42"> km</label>
+          </div>
+          <div class="print-vol" data-print-vol="w14"></div>
+        </div>
+      </details>
+      <details class="week" data-week="14" data-wid="w15">
+        <summary>
+          <div class="wk-head">
+            <div class="wk-meta">
+              <small>第 15 周　3/8–3/14</small>
+              <span class="badge b-taper">减量期</span>
+              <span class="badge b-now now-tag" hidden>本周</span>
+            </div>
+            <strong>减量 · 保持锋利</strong>
+          </div>
+          <div class="wk-right">
+            <span class="km">32 km</span>
+            <span class="km-sub">关键课 21 km</span>
+            <span class="wk-done js-only"></span>
+          </div>
+        </summary>
+        <div class="wk-body">
+          <div class="easy-note">力量组数减半，周五、周日休息。总量减下来，强度保留。</div>
+          <ul class="sess-list">
+          <li class="sess k-key" data-uid="w15-1">
+            <time class="sess-time">3/9 周二<span class="kind k-key">关键课</span></time>
+            <div>
+              <div class="sess-title">半马配速 · 9 km</div>
+              <p class="sess-desc">2 km 热身＋2×3 km 半马配速（组间 2 分钟）＋1 km 放松。</p>
+              <div class="log-bar js-only">
+                <label class="check-wrap"><input type="checkbox" data-log-check="w15-1"><span>完成</span></label>
+                <span class="foot-group"><span class="foot-label">左脚前掌：</span><button type="button" class="pill" data-log="w15-1" data-foot="ok">无感</button><button type="button" class="pill" data-log="w15-1" data-foot="mild">微痛</button><button type="button" class="pill" data-log="w15-1" data-foot="stop">需停</button></span>
+              </div>
+              <input class="note-input js-only" type="text" data-log-note="w15-1" placeholder="实际配速 / 心率 / 疼痛起始公里数 / 次晨体感…">
+              <div class="print-log" data-print-log="w15-1"></div>
+            </div>
+          </li>
+          <li class="sess k-easy" data-uid="w15-2">
+            <time class="sess-time">3/10 周三<span class="kind k-easy">轻松</span></time>
+            <div>
+              <div class="sess-title">轻松跑 · 6 km</div>
+              <p class="sess-desc">7′10″～7′40″。</p>
+              <div class="log-bar js-only">
+                <label class="check-wrap"><input type="checkbox" data-log-check="w15-2"><span>完成</span></label>
+                <span class="foot-group"><span class="foot-label">左脚前掌：</span><button type="button" class="pill" data-log="w15-2" data-foot="ok">无感</button><button type="button" class="pill" data-log="w15-2" data-foot="mild">微痛</button><button type="button" class="pill" data-log="w15-2" data-foot="stop">需停</button></span>
+              </div>
+              <input class="note-input js-only" type="text" data-log-note="w15-2" placeholder="实际配速 / 心率 / 疼痛起始公里数 / 次晨体感…">
+              <div class="print-log" data-print-log="w15-2"></div>
+            </div>
+          </li>
+          <li class="sess k-easy" data-uid="w15-3">
+            <time class="sess-time">3/11 周四<span class="kind k-easy">轻松</span></time>
+            <div>
+              <div class="sess-title">轻松跑＋加速跑 · 5 km</div>
+              <p class="sess-desc">轻松 5 km 后做 4×20 秒加速跑。</p>
+              <div class="log-bar js-only">
+                <label class="check-wrap"><input type="checkbox" data-log-check="w15-3"><span>完成</span></label>
+                <span class="foot-group"><span class="foot-label">左脚前掌：</span><button type="button" class="pill" data-log="w15-3" data-foot="ok">无感</button><button type="button" class="pill" data-log="w15-3" data-foot="mild">微痛</button><button type="button" class="pill" data-log="w15-3" data-foot="stop">需停</button></span>
+              </div>
+              <input class="note-input js-only" type="text" data-log-note="w15-3" placeholder="实际配速 / 心率 / 疼痛起始公里数 / 次晨体感…">
+              <div class="print-log" data-print-log="w15-3"></div>
+            </div>
+          </li>
+          <li class="sess k-key" data-uid="w15-5">
+            <time class="sess-time">3/13 周六<span class="kind k-key">关键课</span></time>
+            <div>
+              <div class="sess-title">长距离 · 12 km</div>
+              <p class="sess-desc">轻松跑 10 km，最后 2 km 跑半马配速。</p>
+              <div class="log-bar js-only">
+                <label class="check-wrap"><input type="checkbox" data-log-check="w15-5"><span>完成</span></label>
+                <span class="foot-group"><span class="foot-label">左脚前掌：</span><button type="button" class="pill" data-log="w15-5" data-foot="ok">无感</button><button type="button" class="pill" data-log="w15-5" data-foot="mild">微痛</button><button type="button" class="pill" data-log="w15-5" data-foot="stop">需停</button></span>
+              </div>
+              <input class="note-input js-only" type="text" data-log-note="w15-5" placeholder="实际配速 / 心率 / 疼痛起始公里数 / 次晨体感…">
+              <div class="print-log" data-print-log="w15-5"></div>
+            </div>
+          </li>
+          </ul>
+          <div class="wk-vol js-only">
+            <label>本周实际总跑量：<input type="number" step="0.1" min="0" max="150" class="vol-input" data-wk-vol="w15" placeholder="计划 32"> km</label>
+          </div>
+          <div class="print-vol" data-print-vol="w15"></div>
+        </div>
+      </details>
+      <details class="week" data-week="15" data-wid="w16">
+        <summary>
+          <div class="wk-head">
+            <div class="wk-meta">
+              <small>第 16 周　3/15–3/21</small>
+              <span class="badge b-race">比赛周</span>
+              <span class="badge b-now now-tag" hidden>本周</span>
+            </div>
+            <strong>比赛周</strong>
+          </div>
+          <div class="wk-right">
+            <span class="km">36.1 km</span>
+            <span class="km-sub">关键课 28.1 km</span>
+            <span class="wk-done js-only"></span>
+          </div>
+        </summary>
+        <div class="wk-body">
+          <div class="easy-note">不做力量；周一、周三、周五休息。赛前 1～2 天碳水多吃一些，别尝试新食物。</div>
+          <ul class="sess-list">
+          <li class="sess k-key" data-uid="w16-1">
+            <time class="sess-time">3/16 周二<span class="kind k-key">关键课</span></time>
+            <div>
+              <div class="sess-title">配速感 · 7 km</div>
+              <p class="sess-desc">2 km 热身＋3×1 km 半马配速（组间 2 分钟）＋2 km 放松。只找配速感，不加量。</p>
+              <div class="log-bar js-only">
+                <label class="check-wrap"><input type="checkbox" data-log-check="w16-1"><span>完成</span></label>
+                <span class="foot-group"><span class="foot-label">左脚前掌：</span><button type="button" class="pill" data-log="w16-1" data-foot="ok">无感</button><button type="button" class="pill" data-log="w16-1" data-foot="mild">微痛</button><button type="button" class="pill" data-log="w16-1" data-foot="stop">需停</button></span>
+              </div>
+              <input class="note-input js-only" type="text" data-log-note="w16-1" placeholder="实际配速 / 心率 / 疼痛起始公里数 / 次晨体感…">
+              <div class="print-log" data-print-log="w16-1"></div>
+            </div>
+          </li>
+          <li class="sess k-easy" data-uid="w16-3">
+            <time class="sess-time">3/18 周四<span class="kind k-easy">轻松</span></time>
+            <div>
+              <div class="sess-title">轻松跑＋加速跑 · 5 km</div>
+              <p class="sess-desc">轻松 5 km 后做 4×20 秒加速跑。</p>
+              <div class="log-bar js-only">
+                <label class="check-wrap"><input type="checkbox" data-log-check="w16-3"><span>完成</span></label>
+                <span class="foot-group"><span class="foot-label">左脚前掌：</span><button type="button" class="pill" data-log="w16-3" data-foot="ok">无感</button><button type="button" class="pill" data-log="w16-3" data-foot="mild">微痛</button><button type="button" class="pill" data-log="w16-3" data-foot="stop">需停</button></span>
+              </div>
+              <input class="note-input js-only" type="text" data-log-note="w16-3" placeholder="实际配速 / 心率 / 疼痛起始公里数 / 次晨体感…">
+              <div class="print-log" data-print-log="w16-3"></div>
+            </div>
+          </li>
+          <li class="sess k-easy" data-uid="w16-5">
+            <time class="sess-time">3/20 周六<span class="kind k-easy">轻松</span></time>
+            <div>
+              <div class="sess-title">抖腿跑 · 3 km</div>
+              <p class="sess-desc">慢跑 3 km 加 4 次加速跑，下午领物，早点睡。</p>
+              <div class="log-bar js-only">
+                <label class="check-wrap"><input type="checkbox" data-log-check="w16-5"><span>完成</span></label>
+                <span class="foot-group"><span class="foot-label">左脚前掌：</span><button type="button" class="pill" data-log="w16-5" data-foot="ok">无感</button><button type="button" class="pill" data-log="w16-5" data-foot="mild">微痛</button><button type="button" class="pill" data-log="w16-5" data-foot="stop">需停</button></span>
+              </div>
+              <input class="note-input js-only" type="text" data-log-note="w16-5" placeholder="实际配速 / 心率 / 疼痛起始公里数 / 次晨体感…">
+              <div class="print-log" data-print-log="w16-5"></div>
+            </div>
+          </li>
+          <li class="sess k-race" data-uid="w16-6">
+            <time class="sess-time">3/21 周日<span class="kind k-race">比赛</span></time>
+            <div>
+              <div class="sess-title">无锡马拉松半程 · 21.1 km</div>
+              <p class="sess-desc">按下方 <b>A / B 轨</b>和公里牌时间执行。</p>
+              <div class="log-bar js-only">
+                <label class="check-wrap"><input type="checkbox" data-log-check="w16-6"><span>完成</span></label>
+                <span class="foot-group"><span class="foot-label">左脚前掌：</span><button type="button" class="pill" data-log="w16-6" data-foot="ok">无感</button><button type="button" class="pill" data-log="w16-6" data-foot="mild">微痛</button><button type="button" class="pill" data-log="w16-6" data-foot="stop">需停</button></span>
+              </div>
+              <input class="note-input js-only" type="text" data-log-note="w16-6" placeholder="实际配速 / 心率 / 疼痛起始公里数 / 次晨体感…">
+              <div class="print-log" data-print-log="w16-6"></div>
+            </div>
+          </li>
+          </ul>
+          <div class="wk-vol js-only">
+            <label>本周实际总跑量：<input type="number" step="0.1" min="0" max="150" class="vol-input" data-wk-vol="w16" placeholder="计划 36.1"> km</label>
+          </div>
+          <div class="print-vol" data-print-vol="w16"></div>
+        </div>
+      </details>
+    </div>
+
+    <div class="backup-bar js-only">
+      <span>打卡、跑量和备注只保存在这台设备的浏览器里：</span>
+      <button id="btnExport" class="btn" type="button">导出备份 (JSON)</button>
+      <button id="btnImport" class="btn" type="button">导入恢复</button>
+      <input id="fileImport" type="file" accept="application/json" hidden>
+    </div>
+  </section>
+
+  <section id="volume">
+    <h2>跑量曲线</h2>
+    <div class="panel">
+      <div class="chart-wrap"><svg id="volChart" viewBox="0 0 680 220" role="img" aria-label="每周计划跑量与实际跑量"><line x1="30" x2="674" y1="159.5" y2="159.5" class="grid"/><text x="24" y="163.5" class="ax" text-anchor="end">10</text><line x1="30" x2="674" y1="128.9" y2="128.9" class="grid"/><text x="24" y="132.9" class="ax" text-anchor="end">20</text><line x1="30" x2="674" y1="98.4" y2="98.4" class="grid"/><text x="24" y="102.4" class="ax" text-anchor="end">30</text><line x1="30" x2="674" y1="67.8" y2="67.8" class="grid"/><text x="24" y="71.8" class="ax" text-anchor="end">40</text><line x1="30" x2="674" y1="37.3" y2="37.3" class="grid"/><text x="24" y="41.3" class="ax" text-anchor="end">50</text><rect x="37.6" y="92.3" width="24.8" height="97.7" rx="3" class="plan bar-base"/><rect x="43.1" y="190.0" width="13.9" height="0" rx="2" class="actual" data-actual="w1"/><text x="50.0" y="87.3" class="val" text-anchor="middle">32</text><text x="50.0" y="210" class="ax" text-anchor="middle">W1</text><rect x="77.6" y="83.1" width="24.8" height="106.9" rx="3" class="plan bar-base"/><rect x="83.1" y="190.0" width="13.9" height="0" rx="2" class="actual" data-actual="w2"/><text x="90.0" y="78.1" class="val" text-anchor="middle">35</text><text x="90.0" y="210" class="ax" text-anchor="middle">W2</text><rect x="117.6" y="73.9" width="24.8" height="116.1" rx="3" class="plan bar-base"/><rect x="123.1" y="190.0" width="13.9" height="0" rx="2" class="actual" data-actual="w3"/><text x="130.0" y="68.9" class="val" text-anchor="middle">38</text><text x="130.0" y="210" class="ax" text-anchor="middle">W3</text><rect x="157.6" y="67.8" width="24.8" height="122.2" rx="3" class="plan bar-base"/><rect x="163.1" y="190.0" width="13.9" height="0" rx="2" class="actual" data-actual="w4"/><text x="170.0" y="62.8" class="val" text-anchor="middle">40</text><text x="170.0" y="210" class="ax" text-anchor="middle">W4</text><rect x="197.6" y="92.3" width="24.8" height="97.7" rx="3" class="plan bar-down"/><rect x="203.1" y="190.0" width="13.9" height="0" rx="2" class="actual" data-actual="w5"/><text x="210.0" y="87.3" class="val" text-anchor="middle">32</text><text x="210.0" y="210" class="ax" text-anchor="middle">W5</text><rect x="237.6" y="64.8" width="24.8" height="125.2" rx="3" class="plan bar-build"/><rect x="243.1" y="190.0" width="13.9" height="0" rx="2" class="actual" data-actual="w6"/><text x="250.0" y="59.8" class="val" text-anchor="middle">41</text><text x="250.0" y="210" class="ax" text-anchor="middle">W6</text><rect x="277.6" y="49.5" width="24.8" height="140.5" rx="3" class="plan bar-build"/><rect x="283.1" y="190.0" width="13.9" height="0" rx="2" class="actual" data-actual="w7"/><text x="290.0" y="44.5" class="val" text-anchor="middle">46</text><text x="290.0" y="210" class="ax" text-anchor="middle">W7</text><rect x="317.6" y="46.4" width="24.8" height="143.6" rx="3" class="plan bar-build"/><rect x="323.1" y="190.0" width="13.9" height="0" rx="2" class="actual" data-actual="w8"/><text x="330.0" y="41.4" class="val" text-anchor="middle">47</text><text x="330.0" y="210" class="ax" text-anchor="middle">W8</text><rect x="357.6" y="40.3" width="24.8" height="149.7" rx="3" class="plan bar-build"/><rect x="363.1" y="190.0" width="13.9" height="0" rx="2" class="actual" data-actual="w9"/><text x="370.0" y="35.3" class="val" text-anchor="middle">49</text><text x="370.0" y="210" class="ax" text-anchor="middle">W9</text><rect x="397.6" y="89.2" width="24.8" height="100.8" rx="3" class="plan bar-cny"/><rect x="403.1" y="190.0" width="13.9" height="0" rx="2" class="actual" data-actual="w10"/><text x="410.0" y="84.2" class="val" text-anchor="middle">33</text><text x="410.0" y="210" class="ax" text-anchor="middle">W10</text><rect x="437.6" y="46.4" width="24.8" height="143.6" rx="3" class="plan bar-peak"/><rect x="443.1" y="190.0" width="13.9" height="0" rx="2" class="actual" data-actual="w11"/><text x="450.0" y="41.4" class="val" text-anchor="middle">47</text><text x="450.0" y="210" class="ax" text-anchor="middle">W11</text><rect x="477.6" y="61.7" width="24.8" height="128.3" rx="3" class="plan bar-peak"/><rect x="483.1" y="190.0" width="13.9" height="0" rx="2" class="actual" data-actual="w12"/><text x="490.0" y="56.7" class="val" text-anchor="middle">42</text><text x="490.0" y="210" class="ax" text-anchor="middle">W12</text><rect x="517.6" y="37.3" width="24.8" height="152.7" rx="3" class="plan bar-peak"/><rect x="523.1" y="190.0" width="13.9" height="0" rx="2" class="actual" data-actual="w13"/><text x="530.0" y="32.3" class="val" text-anchor="middle">50</text><text x="530.0" y="210" class="ax" text-anchor="middle">W13</text><rect x="557.6" y="61.7" width="24.8" height="128.3" rx="3" class="plan bar-peak"/><rect x="563.1" y="190.0" width="13.9" height="0" rx="2" class="actual" data-actual="w14"/><text x="570.0" y="56.7" class="val" text-anchor="middle">42</text><text x="570.0" y="210" class="ax" text-anchor="middle">W14</text><rect x="597.6" y="92.3" width="24.8" height="97.7" rx="3" class="plan bar-taper"/><rect x="603.1" y="190.0" width="13.9" height="0" rx="2" class="actual" data-actual="w15"/><text x="610.0" y="87.3" class="val" text-anchor="middle">32</text><text x="610.0" y="210" class="ax" text-anchor="middle">W15</text><rect x="637.6" y="79.7" width="24.8" height="110.3" rx="3" class="plan bar-race"/><rect x="643.1" y="190.0" width="13.9" height="0" rx="2" class="actual" data-actual="w16"/><text x="650.0" y="74.7" class="val" text-anchor="middle">36</text><text x="650.0" y="210" class="ax" text-anchor="middle">W16</text></svg></div>
+      <div class="legend">
+        <span><i style="background:var(--blue);opacity:.45"></i>基础</span>
+        <span><i style="background:var(--amber);opacity:.45"></i>强化</span>
+        <span><i style="background:var(--accent);opacity:.45"></i>专项</span>
+        <span><i style="background:var(--green);opacity:.45"></i>减量</span>
+        <span><i style="background:var(--red);opacity:.45"></i>春节</span>
+        <span class="js-only"><i style="background:var(--ink)"></i>实际（超过计划 10% 显示为红色）</span>
+      </div>
+      <p class="muted" style="font-size:13.5px">每周增量控制在 10% 左右，每 4～5 周安排一次减量周（W5、W10），赛前三周逐步减量。在周卡片底部填上实际跑量，曲线会实时更新。</p>
+    </div>
+  </section>
+
+  <section id="paces">
+    <h2>训练配速与心率护栏</h2>
+    <div class="panel">
+      <table>
+        <thead><tr><th>训练类型</th><th>配速（平路，每公里）与执行标准</th></tr></thead>
+        <tbody>
+          <tr><td>轻松跑 E</td><td><b>7′10″～7′40″</b>，心率 ≤150，能连着说长句。所有护栏日和热身、放松都按这个跑，<b>别快过 6′55″</b>。你平时 6′20″ 的 12 km 已经是强度跑了。</td></tr>
+          <tr><td>加速跑 ST</td><td>20 秒或 80～100 m，逐渐加速到约 90% 发力（不是冲刺），走回来完全恢复后再跑下一组。练跑步经济性。</td></tr>
+          <tr><td>稳态 SS</td><td><b>6′45″～6′55″</b>，心率约 155～163。介于轻松跑和半马配速之间，用在长距离最后几公里。</td></tr>
+          <tr><td>半马配速 HMP</td><td><b>6′35″～6′40″</b>，中心 6′38″，心率约 165～172。从慢的一端开始跑，后半程守住配速比前面跑快更重要。</td></tr>
+          <tr><td>阈值 T</td><td><b>6′12″～6′22″</b>，心率约 170～178，只能说几个词。<b>组间休息要短</b>（1.5～2 km 一组只歇 90 秒，3 km 一组歇 3 分钟）。</td></tr>
+          <tr><td>间歇 I</td><td><b>5′55″～6′05″</b>，组间慢跑 2 分钟。<b>别快过 5′50″</b>，跑太快会拖累周六的长距离。</td></tr>
+        </tbody>
+      </table>
+      <div class="callout"><b>校准</b>：心率区间先按 11/20 实测的最高心率 193 估算。W5 的 5 km 测试如果 ≤29:45，所有配速快 5 秒；如果 ≥30:45，所有配速慢 5 秒。W12 的 10 km 测试后再校一次。</div>
+      <div class="callout"><b>一周节奏</b>：周一休息或力量 ｜ <b>周二关键课</b> ｜ 周三轻松跑 ｜ 周四轻松跑＋加速跑 ｜ 周五休息或力量 ｜ <b>周六长距离</b> ｜ 周日休息或恢复跑（W7 起）。晚上 19 点后跑周中的课，周六的长距离尽量早上跑，提前适应比赛时间。</div>
+    </div>
+  </section>
+
+  <section id="rules">
+    <h2>什么时候进阶，什么时候回退</h2>
+    <div class="panel">
+      <p><b>进阶门槛</b>　W1～W2 的稳态课跑完有余力、第二天早上左脚和小腿都没有紧痛，再进入 W3 的正式阈值课；否则 W2 再重复一周。</p>
+      <p><b>左脚前掌红线</b>　跑中第 4 趾根部开始疼 → <b>当天剩下的快段全部取消</b>，改成慢跑或走回去，在备注里写下开始疼的公里数。连续两次课标「微痛」→ 下一堂关键课换成轻松跑，观察 48 小时。标了「需停」，或者走路也疼、按压有明确痛点、出现肿或淤青 → <b>停跑就医</b>，期间可以游泳或骑车代替。</p>
+      <p><b>疲劳与漏课</b>　同样的配速连续两次明显变吃力、早上起来腿沉、睡眠变差 → 取消本周的快段，周六长距离缩短 20%～30%。漏掉的课<b>不补</b>；停跑超过 7 天，就从最近一个顺利完成的周的 70%～80% 跑量重新开始，但赛前三周的减量结构不动。</p>
+      <p><b>两个验收点</b>　① W12 的 10 km 测试 ≤61:30；② W14 彩排里的 10 km 半马配速跑得稳、心率不超过 172、48 小时内恢复正常。两个都达标就锁定 A 轨冲 2:20；有一个明显吃力就按 B 轨跑，先稳稳刷新 PB。</p>
+    </div>
+  </section>
+
+  <section id="strength">
+    <h2>力量与补给</h2>
+    <div class="panel">
+      <h3>小腿与足部力量（每周 1～2 次，每次 15～20 分钟）</h3>
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>基础期 W1–W8 · 周一（＋周五）</h4>
+          <p>• 直膝提踵 3×15 ＋ 屈膝提踵 3×15（屈膝练比目鱼肌，针对 11 月的小腿酸胀）</p>
+          <p>• 单腿离心提踵：每侧 2×12，用 3 秒慢慢放下</p>
+          <p>• 短足练习或毛巾抓趾：3×30 秒（练足底内在肌，给前掌减负）</p>
+          <p>• 单腿臀桥每侧 3×10，侧桥 2×30 秒</p>
+        </div>
+        <div class="mini-card">
+          <h4>强化期 W9–W14 · 周一为主</h4>
+          <p>• 背包负重提踵 3×12</p>
+          <p>• 保加利亚分腿蹲：每侧 3×8</p>
+          <p>• 单腿罗马尼亚硬拉（RDL）：每侧 3×8</p>
+          <p>• W13、W14 只练 1 次；减量期组数减半；比赛周不练</p>
+        </div>
+      </div>
+      <h3>补给</h3>
+      <p><b>训练</b>　超过 90 分钟的长距离（W4 起）每 45～50 分钟吃 1 支胶，把比赛要用的胶和吃的时间点提前练熟，<b>比赛日不吃没试过的东西</b>。</p>
+      <p><b>比赛日</b>　完赛约 2 小时 20 分钟，按 30～60 g/h 碳水准备：赛前 2.5～3 小时吃以碳水为主、纤维少的早饭；起跑前 15 分钟吃 1 支胶，<b>第 8 km、第 15 km 各吃 1 支</b>，水站小口喝水。如果天热，每个水站都往头上、脖子上淋水降温。</p>
+    </div>
+  </section>
+
+  <section id="race">
+    <h2>比赛怎么跑（双轨与公里牌速查）</h2>
+    <div class="panel">
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>A 轨 · 凉爽（&lt;15°C，风小）· 两个验收都达标</h4>
+          <p>前 3 km 稳在 <b>6′40″</b>，别被人群带快；之后匀速 <b>6′37″</b>。10 km 约 <b>1:06:19</b>，终点约 <b>2:19:45</b>。16 km 后还有余力再加速。</p>
+        </div>
+        <div class="mini-card">
+          <h4>B 轨 · 偏暖（≥18°C）或验收没完全达标</h4>
+          <p>前 5 km <b>6′45″</b>，之后 <b>6′40″</b>。10 km 约 <b>1:07:05</b>，终点约 <b>2:21:04</b>。15 km 后状态好再逐步提速，照样能刷新 PB。</p>
+        </div>
+      </div>
+
+      <h3>官方公里牌累计时间</h3>
+      <p class="muted" style="font-size:13.5px">手表测的距离通常比实际偏长一些，过官方公里牌时按这张表核对，不要只看手表显示的配速。</p>
+      <table class="split-table">
+        <thead><tr><th>官方公里牌</th><th>A 轨（破 2:20）</th><th>B 轨（稳控 6′40″）</th></tr></thead>
+        <tbody><tr><td>5 km</td><td><b>33:14</b></td><td>33:45</td></tr><tr><td>10 km</td><td><b>1:06:19</b></td><td>1:07:05</td></tr><tr><td>15 km</td><td><b>1:39:24</b></td><td>1:40:25</td></tr><tr><td>20 km</td><td><b>2:12:29</b></td><td>2:13:45</td></tr><tr><td>终点 21.1 km</td><td><b>2:19:45</b></td><td>2:21:04</td></tr></tbody>
+      </table>
+
+      <div class="js-only">
+        <h3>目标配速计算器</h3>
+        <div class="calc">
+          <label>目标完赛时间 <input id="goalInput" type="text" value="2:20:00" inputmode="numeric" aria-label="目标完赛时间 h:mm:ss"></label>
+          <span class="calc-out" id="calcOut"></span>
+        </div>
+        <table class="split-table">
+          <thead><tr><th>官方公里牌</th><th>匀速累计时间</th><th>手表显示约（多测 0.7%）</th></tr></thead>
+          <tbody id="calcRows"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>依据：个人跑步档案（截至 2026-11-24）、Riegel 成绩换算公式、常规的周期化训练原则（逐步加量、定期减量、赛前减量）。课表由 build_hm220.py 生成，要改课表就改脚本里的 PLAN，再重新生成。</p>
+  </footer>
+</main>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js-on');
+
+  var STORE = { theme: 'wuxi27-hm220-theme', logs: 'wuxi27-hm220-logs', vols: 'wuxi27-hm220-vols' };
+  var START = new Date(2026, 10, 30);
+  var RACE = new Date(START.getTime()); RACE.setDate(RACE.getDate() + 7 * 16 - 1);
+  var DAY = 86400000, HM = 21.0975;
+
+  function $(id) { return document.getElementById(id); }
+  function loadJSON(k, fb) { try { var r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; } catch (e) { return fb; } }
+  function saveJSON(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  var logs = loadJSON(STORE.logs, {});
+  var vols = loadJSON(STORE.vols, {});
+
+  /* ---------- theme ---------- */
+  var THEMES = ['auto', 'dark', 'light'];
+  var TL = { auto: '主题：跟随系统', dark: '主题：深色', light: '主题：浅色' };
+  var mq = window.matchMedia('(prefers-color-scheme: dark)');
+  var theme = 'auto';
+  try { var st = localStorage.getItem(STORE.theme); if (THEMES.indexOf(st) >= 0) theme = st; } catch (e) {}
+  function syncMeta() {
+    var dark = theme === 'dark' || (theme === 'auto' && mq.matches);
+    $('metaTheme').setAttribute('content', dark ? '#11171a' : '#123a4a');
+  }
+  function applyTheme(t) {
+    theme = t; document.documentElement.setAttribute('data-theme', t);
+    $('themeBtn').textContent = TL[t]; syncMeta();
+    try { localStorage.setItem(STORE.theme, t); } catch (e) {}
+  }
+  applyTheme(theme);
+  if (mq.addEventListener) mq.addEventListener('change', syncMeta);
+  $('themeBtn').addEventListener('click', function () { applyTheme(THEMES[(THEMES.indexOf(theme) + 1) % 3]); });
+
+  /* ---------- dates ---------- */
+  function today0() { var n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
+  var weeks = Array.prototype.slice.call(document.querySelectorAll('.week'));
+  function currentWeek() {
+    var d = Math.floor((today0() - START) / (7 * DAY));
+    return (d < 0 || d >= weeks.length) ? -1 : d;
+  }
+  (function countdown() {
+    var days = Math.round((RACE - today0()) / DAY);
+    $('countdown').textContent = days > 0 ? ('距比赛 ' + days + ' 天') : (days === 0 ? '今天比赛，加油！' : '比赛已结束');
+  })();
+
+  /* ---------- logs ---------- */
+  var FOOT = { ok: '左脚：无感', mild: '左脚：微痛', stop: '左脚：需停' };
+  function printLine(e) {
+    if (!e) return '';
+    var p = [];
+    if (e.done) p.push('✓ 已完成');
+    if (e.foot && FOOT[e.foot]) p.push(FOOT[e.foot]);
+    if (e.note && e.note.trim()) p.push('记录：' + e.note.trim());
+    return p.join(' ｜ ');
+  }
+  function syncUid(uid) {
+    var e = logs[uid] || {};
+    var li = document.querySelector('.sess[data-uid="' + uid + '"]');
+    if (!li) return;
+    li.classList.toggle('is-done', !!e.done);
+    var cb = li.querySelector('input[data-log-check]'); if (cb) cb.checked = !!e.done;
+    li.querySelectorAll('.pill').forEach(function (b) {
+      if (b.dataset.foot === e.foot) b.setAttribute('data-active', e.foot); else b.removeAttribute('data-active');
+    });
+    var inp = li.querySelector('input[data-log-note]');
+    if (inp && document.activeElement !== inp) inp.value = e.note || '';
+    var pl = li.querySelector('.print-log'); if (pl) pl.textContent = printLine(e);
+  }
+  function syncVol(wid) {
+    var v = vols[wid] == null ? '' : String(vols[wid]);
+    var inp = document.querySelector('input[data-wk-vol="' + wid + '"]');
+    if (inp && document.activeElement !== inp) inp.value = v;
+    var pv = document.querySelector('[data-print-vol="' + wid + '"]');
+    if (pv) pv.textContent = v.trim() ? ('本周实际总跑量：' + v.trim() + ' km') : '';
+    drawActual(wid);
+  }
+
+  /* ---------- chart ---------- */
+  function drawActual(wid) {
+    var r = document.querySelector('#volChart rect[data-actual="' + wid + '"]');
+    if (!r) return;
+    var plan = r.previousElementSibling;
+    var base = parseFloat(plan.getAttribute('y')) + parseFloat(plan.getAttribute('height'));
+    var planH = parseFloat(plan.getAttribute('height'));
+    var wk = document.querySelector('.week[data-wid="' + wid + '"] .km');
+    var planKm = wk ? parseFloat(wk.textContent) : 0;
+    var v = parseFloat(vols[wid]);
+    if (!(v > 0) || !(planKm > 0)) { r.setAttribute('height', 0); r.setAttribute('y', base); return; }
+    var h = Math.min(planH * v / planKm, base - 4);
+    r.setAttribute('height', h.toFixed(1)); r.setAttribute('y', (base - h).toFixed(1));
+    r.classList.toggle('over', v > planKm * 1.1);
+  }
+
+  /* ---------- summary / alert ---------- */
+  function updateSummary() {
+    var cur = currentWeek(), total = 0, done = 0, feet = [];
+    weeks.forEach(function (wk, wi) {
+      var isCur = wi === cur;
+      wk.classList.toggle('is-current', isCur);
+      wk.querySelector('.now-tag').hidden = !isCur;
+      var items = wk.querySelectorAll('.sess'), wd = 0;
+      items.forEach(function (li) {
+        total++;
+        var e = logs[li.dataset.uid];
+        if (e && e.done) { done++; wd++; }
+        if (e && e.foot) feet.push({ w: wi + 1, f: e.foot, t: li.querySelector('.sess-time').firstChild.textContent });
+      });
+      wk.classList.toggle('is-all-done', items.length > 0 && wd === items.length);
+      wk.querySelector('.wk-done').textContent = wd ? ('已打卡 ' + wd + '/' + items.length) : '';
+    });
+    var pct = total ? Math.round(done / total * 100) : 0;
+    $('progressText').textContent = '已完成 ' + done + ' / ' + total + ' 次（' + pct + '%）';
+    $('progressFill').style.width = pct + '%';
+
+    var a = $('footAlert'), last = feet[feet.length - 1], prev = feet[feet.length - 2];
+    a.className = 'foot-alert js-only';
+    if (last && last.f === 'stop') {
+      a.hidden = false; a.classList.add('red');
+      a.textContent = '⚠ 左脚红线（' + last.t + ' 标了「需停」）：停跑。走路也疼、按压有痛点、出现肿或淤青就去就医，排查跖骨应力损伤；期间可以用游泳或骑车代替。';
+    } else if (last && prev && last.f === 'mild' && prev.f === 'mild') {
+      a.hidden = false; a.classList.add('amber');
+      a.textContent = '⚠ 连续两次标了「微痛」（最近一次 ' + last.t + '）：下一堂关键课换成轻松跑，观察 48 小时；再复发就停跑检查。';
+    } else { a.hidden = true; a.textContent = ''; }
+    syncToggle();
+  }
+  function syncToggle() {
+    $('btnToggleAll').textContent = weeks.every(function (w) { return w.open; }) ? '全部折叠' : '全部展开';
+  }
+
+  /* ---------- events ---------- */
+  var box = $('weeks');
+  box.addEventListener('change', function (e) {
+    var cb = e.target.closest('input[data-log-check]');
+    if (!cb) return;
+    var uid = cb.dataset.logCheck;
+    logs[uid] = Object.assign({}, logs[uid], { done: cb.checked });
+    saveJSON(STORE.logs, logs); syncUid(uid); updateSummary();
+  });
+  box.addEventListener('click', function (e) {
+    var p = e.target.closest('.pill');
+    if (!p) return;
+    var uid = p.dataset.log, f = p.dataset.foot;
+    var nf = (logs[uid] && logs[uid].foot === f) ? '' : f;
+    logs[uid] = Object.assign({}, logs[uid], { foot: nf });
+    saveJSON(STORE.logs, logs); syncUid(uid); updateSummary();
+  });
+  box.addEventListener('input', function (e) {
+    var n = e.target.closest('input[data-log-note]');
+    if (n) {
+      var uid = n.dataset.logNote;
+      logs[uid] = Object.assign({}, logs[uid], { note: n.value });
+      saveJSON(STORE.logs, logs); syncUid(uid); return;
+    }
+    var v = e.target.closest('input[data-wk-vol]');
+    if (v) { vols[v.dataset.wkVol] = v.value; saveJSON(STORE.vols, vols); syncVol(v.dataset.wkVol); }
+  });
+  box.addEventListener('toggle', syncToggle, true);
+
+  $('btnToday').addEventListener('click', function () {
+    var c = currentWeek();
+    var idx = c !== -1 ? c : (today0() < START ? 0 : weeks.length - 1);
+    weeks.forEach(function (w, i) { w.open = i === idx; });
+    weeks[idx].scrollIntoView({ behavior: 'smooth', block: 'start' });
+    syncToggle();
+  });
+  $('btnToggleAll').addEventListener('click', function () {
+    var all = weeks.every(function (w) { return w.open; });
+    weeks.forEach(function (w) { w.open = !all; }); syncToggle();
+  });
+
+  var saved = null;
+  function expand() { if (saved === null) saved = weeks.map(function (w) { return w.open; }); weeks.forEach(function (w) { w.open = true; }); }
+  function restore() { if (saved === null) return; weeks.forEach(function (w, i) { w.open = saved[i]; }); saved = null; syncToggle(); }
+  window.addEventListener('beforeprint', expand);
+  window.addEventListener('afterprint', restore);
+  $('btnPrint').addEventListener('click', function () { expand(); window.print(); });
+
+  $('btnExport').addEventListener('click', function () {
+    var blob = new Blob([JSON.stringify({ version: 1, plan: 'wuxi27-hm220', logs: logs, vols: vols }, null, 2)], { type: 'application/json' });
+    var url = URL.createObjectURL(blob), a = document.createElement('a');
+    a.href = url; a.download = '无锡半马220_训练记录_' + new Date().toISOString().slice(0, 10) + '.json'; a.click();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  });
+  $('btnImport').addEventListener('click', function () { $('fileImport').click(); });
+  $('fileImport').addEventListener('change', function (e) {
+    var f = e.target.files && e.target.files[0];
+    if (!f) return;
+    var rd = new FileReader();
+    rd.onload = function () {
+      try {
+        var d = JSON.parse(rd.result);
+        if (d.logs && typeof d.logs === 'object') { logs = Object.assign({}, logs, d.logs); saveJSON(STORE.logs, logs); }
+        if (d.vols && typeof d.vols === 'object') { vols = Object.assign({}, vols, d.vols); saveJSON(STORE.vols, vols); }
+        hydrate(); updateSummary(); alert('训练记录已恢复。');
+      } catch (err) { alert('文件格式不对，请选择本课表导出的 JSON 备份。'); }
+      $('fileImport').value = '';
+    };
+    rd.readAsText(f, 'utf-8');
+  });
+
+  /* ---------- pace calculator ---------- */
+  function hms(s) {
+    s = Math.round(s);
+    var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60;
+    return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(x).padStart(2, '0');
+  }
+  function pace(s) { s = Math.round(s); return Math.floor(s / 60) + '′' + String(s % 60).padStart(2, '0') + '″'; }
+  function parseGoal(t) {
+    var p = String(t).trim().split(/[:：]/).map(Number);
+    if (p.some(isNaN)) return NaN;
+    if (p.length === 3) return p[0] * 3600 + p[1] * 60 + p[2];
+    if (p.length === 2) return p[0] * 3600 + p[1] * 60;
+    return NaN;
+  }
+  function calc() {
+    var T = parseGoal($('goalInput').value), out = $('calcOut'), rows = $('calcRows');
+    if (!(T > 3600 && T < 4 * 3600)) { out.textContent = '格式示例：2:20:00 或 2:18'; rows.innerHTML = ''; return; }
+    var p = T / HM, gps = 1.007;
+    out.innerHTML = '均速 <b>' + pace(p) + '</b>/km　｜　手表显示约 <b>' + pace(p / gps) + '</b>/km';
+    rows.innerHTML = [5, 10, 15, 20, HM].map(function (k) {
+      return '<tr><td>' + (k === HM ? '终点 21.1 km' : k + ' km') + '</td><td><b>' + hms(p * k) + '</b></td><td>手表 ' + (k * gps).toFixed(2) + ' km</td></tr>';
+    }).join('');
+  }
+  $('goalInput').addEventListener('input', calc);
+
+  /* ---------- init ---------- */
+  function hydrate() {
+    document.querySelectorAll('.sess[data-uid]').forEach(function (li) { syncUid(li.dataset.uid); });
+    weeks.forEach(function (w) { syncVol(w.dataset.wid); });
+  }
+  hydrate();
+  var c0 = currentWeek();
+  if (c0 !== -1) weeks.forEach(function (w, i) { w.open = i === c0; });
+  else weeks[0].open = true;
+  updateSummary();
+  calc();
+})();
+</script>
+</body>
+</html>
