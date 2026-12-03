@@ -2255,7 +2255,7 @@ function renderL6(dt) {
   const key = Kc + '|' + tv;
   if (key !== l6Key) { l6Cache = simIdealHyd(Kc, tv); l6Key = key; }
   if (l6.running) { l6.t = Math.min(l6.maxT, l6.t + dt * 2.0); }
-  const idx = Math.min(l6Cache.T.length - 1, Math.floor((l6.t / l6.maxT) * (l6Cache.T.length - 1)));
+  const idx = Math.max(0, Math.min(l6Cache.T.length - 1, Math.floor((l6.t / l6.maxT) * (l6Cache.T.length - 1))));
   const xNow = l6Cache.X[idx], vNow = l6Cache.V[idx];
   const peak = Math.max(...l6Cache.X);
   const zeta = 1 / (2 * Math.sqrt(tv * Kc * 0.02));
@@ -2485,7 +2485,7 @@ renderStatics();
 
 let lastTs = performance.now();
 function tick(now) {
-  const dt = Math.min(0.05, (now - lastTs) / 1000);
+  const dt = Math.max(0, Math.min(0.05, (now - lastTs) / 1000));
   lastTs = now;
   renderL0(dt);
   renderL1(dt);
