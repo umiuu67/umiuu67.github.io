@@ -177,13 +177,23 @@ h3{
 }
 
 /* Color-coded Equation Mapping */
+/* Standard MathML & Subscript Typography */
+.m{font-family:"Cambria Math","STIX Two Math","Times New Roman",serif;font-size:1.05em;white-space:nowrap}
+.m i{font-style:italic}
+.m sub,.m sup{font-size:.72em;line-height:0;font-style:normal}
+.m sub{vertical-align:-.22em}
+.m sup{vertical-align:.42em}
+math{font-family:"Cambria Math","STIX Two Math","Latin Modern Math","Times New Roman",serif;font-size:1.08em}
 .eq-box{
   background:var(--surface);border:1px solid var(--line);border-radius:8px;
-  padding:16px 20px;margin:14px 0;text-align:center;
-  font-size:19px;font-family:"Cambria Math","Times New Roman",serif;
-  line-height:1.95;
+  padding:18px 22px;margin:14px 0;text-align:center;
+  font-size:18px;font-family:"Cambria Math","STIX Two Math","Times New Roman",serif;
+  line-height:2.1;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 10px;
 }
-.tok{padding:2px 7px;border-radius:5px;font-weight:700;display:inline-block}
+.eq-box.eq-stack{display:flex;flex-direction:column;align-items:flex-start;gap:12px;text-align:left;padding:18px 24px}
+.eq-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;line-height:2.0}
+.tok{padding:4px 10px;border-radius:6px;font-weight:400;display:inline-flex;align-items:center;gap:4px;vertical-align:middle}
+.tok math{font-size:1.06em}
 .tok-in{background:#e3f3ee;color:#145c4e;border:1px solid #b8dfd4}
 .tok-fb{background:#fdebe4;color:#a53d1b;border:1px solid #f2c8b8}
 .tok-gain{background:#fef5e1;color:#8e5807;border:1px solid #eed69f}
@@ -382,7 +392,7 @@ footer{
           </thead>
           <tbody>
             <tr><td><b>第 0 课</b></td><td>不漏水的水箱</td><td>Simulink 的信号线和 <code>Integrator (1/s)</code> 到底在算什么？</td><td><code>run_lesson(0)</code></td></tr>
-            <tr><td><b>第 1 课</b></td><td>带底孔的一阶水箱</td><td>先手搭“进水 − 漏水 = 蓄水”，再认清 <code>K/(τs+1)</code> 是它的缩写</td><td><code>run_lesson(1)</code></td></tr>
+            <tr><td><b>第 1 课</b></td><td>带底孔的一阶水箱</td><td>先手搭“进水 − 漏水 = 蓄水”，再认清 <span class="m"><i>K</i> / (<i>τs</i> + 1)</span> 是它的缩写</td><td><code>run_lesson(1)</code></td></tr>
             <tr><td><b>第 2 课</b></td><td>二阶质量—弹簧—阻尼</td><td>用双积分器看懂“为什么会冲过头（超调）”和阻尼比 ζ</td><td><code>run_lesson(2)</code></td></tr>
             <tr><td><b>第 3 课</b></td><td>水箱闭环（纯 P）</td><td>为什么只用比例反馈永远差一截（稳态误差）？</td><td><code>run_lesson(3)</code></td></tr>
             <tr><td><b>第 4 课</b></td><td>直流电机调速</td><td>拆成 3 步：加扰动 → 加 I 消静差 → 加 D 压超调与 ±12 V 限幅</td><td><code>run_lesson(4)</code></td></tr>
@@ -410,7 +420,7 @@ footer{
         </div>
 
         <h3><span class="step-num">1</span>先玩 30 秒：拖动滑块看水箱与曲线同步变化</h3>
-        <p>想象一个底部封死、<b>不漏水</b>的水箱，截面积为 <code>A</code>（m²），水龙头以恒定流量 <code>q_in</code>（m³/s）往里注水。每一秒水位上升的高度就是 <code>q_in / A</code>。</p>
+        <p>想象一个底部封死、<b>不漏水</b>的水箱，截面积为 <code>A</code>（m²），水龙头以恒定流量 <span class="m"><i>q</i><sub>in</sub></span>（m³/s）往里注水。每一秒水位上升的高度就是 <span class="m"><i>q</i><sub>in</sub> / <i>A</i></span>。</p>
 
         <div class="sandbox">
           <div class="sandbox-bar">
@@ -424,7 +434,7 @@ footer{
             </div>
             <div class="ctrl-panel">
               <div class="ctrl-row">
-                <label><span>进水流量 q_in</span><span id="l0qVal">0.5 m³/s</span></label>
+                <label><span>进水流量 <span class="m"><i>q</i><sub>in</sub></span></span><span id="l0qVal">0.5 m³/s</span></label>
                 <input id="l0q" type="range" min="0.2" max="1.2" step="0.1" value="0.5">
               </div>
               <div class="ctrl-row">
@@ -442,12 +452,14 @@ footer{
 
         <h3><span class="step-num">2</span>方程 → Simulink 框图“逐项翻译”</h3>
         <div class="eq-box">
-          水位高度
-          <span class="tok tok-int">h(t) = ∫ (dh/dt) dt</span>，
-          其中上升速度
-          <span class="tok tok-int">dh/dt</span> =
-          <span class="tok tok-gain">(1 / A)</span> ×
-          <span class="tok tok-in">q_in</span>
+          <span>水位高度</span>
+          <span class="tok tok-int"><math display="inline"><mi>h</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>t</mi></msubsup><mfrac><mrow><mi mathvariant="normal">d</mi><mi>h</mi></mrow><mrow><mi mathvariant="normal">d</mi><mi>t</mi></mrow></mfrac><mspace width="0.16em"/><mi mathvariant="normal">d</mi><mi>t</mi></math></span>
+          <span>，其中上升速度</span>
+          <span class="tok tok-int"><math display="inline"><mfrac><mrow><mi mathvariant="normal">d</mi><mi>h</mi></mrow><mrow><mi mathvariant="normal">d</mi><mi>t</mi></mrow></mfrac></math></span>
+          <math display="inline"><mo>=</mo></math>
+          <span class="tok tok-gain"><math display="inline"><mfrac><mn>1</mn><mi>A</mi></mfrac></math></span>
+          <math display="inline"><mo>⋅</mo></math>
+          <span class="tok tok-in"><math display="inline"><msub><mi>q</mi><mi mathvariant="normal">in</mi></msub></math></span>
         </div>
 
         <div class="svg-wrap">
@@ -459,10 +471,10 @@ footer{
             </defs>
             <rect x="20" y="42" width="118" height="58" rx="7" fill="#e3f3ee" stroke="#1d7867" stroke-width="2"/>
             <text x="79" y="67" text-anchor="middle" font-size="14" font-weight="700" fill="#145c4e">Constant</text>
-            <text x="79" y="87" text-anchor="middle" font-size="12" font-family="monospace" fill="#145c4e">q_in = 0.5</text>
+            <text x="79" y="87" text-anchor="middle" font-size="12" font-family="monospace" fill="#145c4e"><tspan font-style="italic">q</tspan><tspan dy="3.5" font-size="78%">in</tspan><tspan dy="-3.5">&#8203;</tspan> = 0.5</text>
 
             <line x1="138" y1="71" x2="218" y2="71" stroke="#1c2b3f" stroke-width="2" marker-end="url(#arr0)"/>
-            <text x="178" y="61" text-anchor="middle" font-size="12" font-family="monospace" fill="#5a697d">q_in (m³/s)</text>
+            <text x="178" y="61" text-anchor="middle" font-size="12" font-family="monospace" fill="#5a697d"><tspan font-style="italic">q</tspan><tspan dy="3.5" font-size="78%">in</tspan><tspan dy="-3.5">&#8203;</tspan> (m³/s)</text>
 
             <polygon points="222,38 320,71 222,104" fill="#fef5e1" stroke="#b87614" stroke-width="2"/>
             <text x="255" y="76" text-anchor="middle" font-size="14" font-weight="700" fill="#8e5807">1/A</text>
@@ -534,7 +546,7 @@ footer{
         <p class="lesson-lead">给水箱底部开一个小孔：<b>水位越高、水压越大、漏得越快</b>。看它为什么会自己“爬着爬着就停住了”。</p>
 
         <div class="goal-bar">
-          <b>本课唯一目标：</b>亲眼验证两件事完全等价——① 用 <code>Sum + Gain + Integrator</code> 手搭的物理水箱；② 打包后的黑盒 <code>Transfer Fcn = K / (τs + 1)</code>。
+          <b>本课唯一目标：</b>亲眼验证两件事完全等价——① 用 <code>Sum + Gain + Integrator</code> 手搭的物理水箱；② 打包后的黑盒 <code>Transfer Fcn</code> <span class="m"><i>K</i> / (<i>τs</i> + 1)</span>。
         </div>
 
         <h3><span class="step-num">1</span>先玩 30 秒：看清“进水”和“漏水”怎么打成平手</h3>
@@ -569,13 +581,14 @@ footer{
 
         <h3><span class="step-num">2</span>把“进水 − 漏水 = 蓄水”拆成积木，再打包成传递函数</h3>
         <div class="eq-box">
-          <span class="tok tok-int">dh/dt</span> =
-          <span class="tok tok-gain">(1 / A)</span> ×
-          <span style="font-size:1.25em">(</span>
-            <span class="tok tok-in">q_in</span>
-            −
-            <span class="tok tok-fb">h / R</span>
-          <span style="font-size:1.25em">)</span>
+          <span class="tok tok-int"><math display="inline"><mfrac><mrow><mi mathvariant="normal">d</mi><mi>h</mi></mrow><mrow><mi mathvariant="normal">d</mi><mi>t</mi></mrow></mfrac></math></span>
+          <math display="inline"><mo>=</mo></math>
+          <span class="tok tok-gain"><math display="inline"><mfrac><mn>1</mn><mi>A</mi></mfrac></math></span>
+          <math display="inline"><mo>(</mo></math>
+          <span class="tok tok-in"><math display="inline"><msub><mi>q</mi><mi mathvariant="normal">in</mi></msub></math></span>
+          <math display="inline"><mo>−</mo></math>
+          <span class="tok tok-fb"><math display="inline"><mfrac><mi>h</mi><mi>R</mi></mfrac></math></span>
+          <math display="inline"><mo>)</mo><mspace width="1.1em"/><mo>⇒</mo><mspace width="1.1em"/><mi>G</mi><mo>(</mo><mi>s</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>H</mi><mo>(</mo><mi>s</mi><mo>)</mo></mrow><mrow><msub><mi>Q</mi><mi mathvariant="normal">in</mi></msub><mo>(</mo><mi>s</mi><mo>)</mo></mrow></mfrac><mo>=</mo><mfrac><mi>R</mi><mrow><mi>R</mi><mi>A</mi><mi>s</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mo>=</mo><mfrac><mi>K</mi><mrow><mi>τ</mi><mi>s</mi><mo>+</mo><mn>1</mn></mrow></mfrac></math>
         </div>
 
         <div class="svg-wrap">
@@ -607,7 +620,7 @@ footer{
             <text x="176" y="90" text-anchor="middle" font-size="16" font-weight="700" fill="#c4532b">−</text>
 
             <line x1="195" y1="74" x2="252" y2="74" stroke="#1c2b3f" stroke-width="2" marker-end="url(#arr1)"/>
-            <text x="223" y="65" text-anchor="middle" font-size="11" font-family="monospace" fill="#5a697d">q_net</text>
+            <text x="223" y="65" text-anchor="middle" font-size="11" font-family="monospace" fill="#5a697d"><tspan font-style="italic">q</tspan><tspan dy="3.5" font-size="78%">net</tspan><tspan dy="-3.5">&#8203;</tspan></text>
 
             <polygon points="256,48 332,74 256,100" fill="#fef5e1" stroke="#b87614" stroke-width="2"/>
             <text x="282" y="79" text-anchor="middle" font-size="13" font-weight="700" fill="#8e5807">1/A</text>
@@ -620,21 +633,21 @@ footer{
             <text x="452" y="90" text-anchor="middle" font-size="11" fill="#1d3557">Integrator</text>
 
             <path d="M 496 74 L 606 74 L 606 138 L 626 138" fill="none" stroke="#1c2b3f" stroke-width="2" marker-end="url(#arr1)"/>
-            <text x="556" y="65" text-anchor="middle" font-size="11.5" font-family="monospace" fill="#1c2b3f">h_blocks</text>
+            <text x="556" y="65" text-anchor="middle" font-size="11.5" font-family="monospace" fill="#1c2b3f"><tspan font-style="italic">h</tspan><tspan dy="3.5" font-size="78%">blocks</tspan><tspan dy="-3.5">&#8203;</tspan></text>
 
             <circle cx="526" cy="74" r="3.5" fill="#c4532b"/>
             <path d="M 526 74 L 526 144 L 386 144" fill="none" stroke="#c4532b" stroke-width="2" marker-end="url(#arr1r)"/>
             <polygon points="382,122 308,144 382,166" fill="#fdebe4" stroke="#c4532b" stroke-width="2"/>
             <text x="356" y="149" text-anchor="middle" font-size="13" font-weight="700" fill="#a53d1b">1/R</text>
             <path d="M 308 144 L 176 144 L 176 96" fill="none" stroke="#c4532b" stroke-width="2" marker-end="url(#arr1r)"/>
-            <text x="242" y="136" text-anchor="middle" font-size="11" font-family="monospace" fill="#a53d1b">漏水 q_out = h/R</text>
+            <text x="242" y="136" text-anchor="middle" font-size="11" font-family="monospace" fill="#a53d1b">漏水 <tspan font-style="italic">q</tspan><tspan dy="3.5" font-size="78%">out</tspan><tspan dy="-3.5">&#8203;</tspan> = h/R</text>
 
             <rect x="256" y="210" width="218" height="50" rx="7" fill="#e7eef8" stroke="#1d3557" stroke-width="2"/>
             <text x="365" y="232" text-anchor="middle" font-size="13" font-weight="700" fill="#1d3557">Transfer Fcn</text>
             <text x="365" y="250" text-anchor="middle" font-size="12" font-family="monospace" fill="#1d3557">Num: [R]  Den: [R*A  1]</text>
 
             <path d="M 474 235 L 606 235 L 606 168 L 626 168" fill="none" stroke="#1d3557" stroke-width="2" marker-end="url(#arr1)"/>
-            <text x="546" y="226" text-anchor="middle" font-size="11.5" font-family="monospace" fill="#1d3557">h_tf</text>
+            <text x="546" y="226" text-anchor="middle" font-size="11.5" font-family="monospace" fill="#1d3557"><tspan font-style="italic">h</tspan><tspan dy="3.5" font-size="78%">tf</tspan><tspan dy="-3.5">&#8203;</tspan></text>
 
             <rect x="630" y="122" width="12" height="62" rx="2" fill="#1c2b3f"/>
             <line x1="642" y1="153" x2="678" y2="153" stroke="#1c2b3f" stroke-width="2" marker-end="url(#arr1)"/>
@@ -647,7 +660,7 @@ footer{
         </div>
 
         <div class="callout info">
-          <b>记住传递函数 <code>K / (τs + 1)</code> 的两个物理身份：</b><br>
+          <b>记住传递函数 <span class="m"><i>K</i> / (<i>τs</i> + 1)</span> 的两个物理身份：</b><br>
           • <b>分子 K = R</b>：决定最后停多高（底孔越细，水位要越高才能把漏水逼到等于进水）。<br>
           • <b>分母 τ = R·A</b>：决定爬多慢，<b>t = τ 时刚好完成 63.2%</b>，3τ 达 95%，5τ 达 99.3%。
         </div>
@@ -692,7 +705,7 @@ footer{
     <section class="card" id="lesson2">
       <div class="card-head">
         <span>LESSON 02 · SECOND-ORDER &amp; OVERSHOOT</span>
-        <span>建议用时：25 分钟 · 新概念：双积分器、超调、ωn、ζ</span>
+        <span>建议用时：25 分钟 · 新概念：双积分器、超调、<span class="m"><i>ω</i><sub>n</sub></span>、<span class="m"><i>ζ</i></span></span>
       </div>
       <div class="card-body">
         <h2>第 2 课：二阶弹簧—阻尼——为什么会“冲过头”？</h2>
@@ -738,14 +751,17 @@ footer{
 
         <h3><span class="step-num">2</span>万能铁律：把最高阶导数放左边，其余移到右边</h3>
         <div class="eq-box">
-          m·a + c·v + k·x = F &nbsp;⇒&nbsp;
-          <span class="tok tok-int">a = d²x/dt²</span> =
-          <span class="tok tok-gain">(1 / m)</span> ×
-          <span style="font-size:1.25em">(</span>
-            <span class="tok tok-in">F</span> −
-            <span class="tok tok-fb">c·v</span> −
-            <span class="tok tok-fb">k·x</span>
-          <span style="font-size:1.25em">)</span>
+          <math display="inline"><mi>m</mi><mover><mi>x</mi><mo>¨</mo></mover><mo>+</mo><mi>c</mi><mover><mi>x</mi><mo>˙</mo></mover><mo>+</mo><mi>k</mi><mi>x</mi><mo>=</mo><mi>F</mi><mspace width="0.9em"/><mo>⇒</mo><mspace width="0.9em"/></math>
+          <span class="tok tok-int"><math display="inline"><mi>a</mi><mo>=</mo><mfrac><mrow><msup><mi mathvariant="normal">d</mi><mn>2</mn></msup><mi>x</mi></mrow><mrow><mi mathvariant="normal">d</mi><msup><mi>t</mi><mn>2</mn></msup></mrow></mfrac></math></span>
+          <math display="inline"><mo>=</mo></math>
+          <span class="tok tok-gain"><math display="inline"><mfrac><mn>1</mn><mi>m</mi></mfrac></math></span>
+          <math display="inline"><mo>(</mo></math>
+          <span class="tok tok-in"><math display="inline"><mi>F</mi></math></span>
+          <math display="inline"><mo>−</mo></math>
+          <span class="tok tok-fb"><math display="inline"><mi>c</mi><mi>v</mi></math></span>
+          <math display="inline"><mo>−</mo></math>
+          <span class="tok tok-fb"><math display="inline"><mi>k</mi><mi>x</mi></math></span>
+          <math display="inline"><mo>)</mo></math>
         </div>
 
         <div class="svg-wrap">
@@ -848,21 +864,21 @@ footer{
     <section class="card" id="lesson3">
       <div class="card-head">
         <span>LESSON 03 · PROPORTIONAL CLOSED LOOP</span>
-        <span>建议用时：15 分钟 · 新概念：负反馈、比例增益 Kp、稳态误差</span>
+        <span>建议用时：15 分钟 · 新概念：负反馈、比例增益 <span class="m"><i>K</i><sub>p</sub></span>、稳态误差</span>
       </div>
       <div class="card-body">
         <h2>第 3 课：水箱闭环——为什么纯 P 控制永远差一截？</h2>
         <p class="lesson-lead">第 1 课是“闭着眼开水龙头（开环）”。现在装一个水位传感器，盯着<b>目标水位 − 实际水位 = 误差</b>来自动拧水龙头，看看纯比例控制到底差在哪。</p>
 
         <div class="goal-bar">
-          <b>本课唯一目标：</b>彻底想通一个直觉问题——为什么只用比例控制 <code>q_c = Kp·(r − h)</code> 时，无论怎么加大 <code>Kp</code>，水箱水位永远差目标一点点？
+          <b>本课唯一目标：</b>彻底想通一个直觉问题——为什么只用比例控制 <span class="m"><i>q</i><sub>c</sub> = <i>K</i><sub>p</sub>(<i>r</i> − <i>h</i>)</span> 时，无论怎么加大 <code>Kp</code>，水箱水位永远差目标一点点？
         </div>
 
-        <h3><span class="step-num">1</span>先玩 30 秒：拖动 Kp，盯着那条消不掉的红色“误差缝隙”</h3>
+        <h3><span class="step-num">1</span>先玩 30 秒：拖动 <span class="m"><i>K</i><sub>p</sub></span>，盯着那条消不掉的红色“误差缝隙”</h3>
         <div class="sandbox">
           <div class="sandbox-bar">
             <span>交互沙盒 3 · 纯比例闭环的稳态误差</span>
-            <span style="font-weight:400;color:var(--muted)">目标永远是 1.0 m · 拖动 Kp 观察误差如何缩小却永不为零</span>
+            <span style="font-weight:400;color:var(--muted)">目标永远是 1.0 m · 拖动 <span class="m"><i>K</i><sub>p</sub></span> 观察误差如何缩小却永不为零</span>
           </div>
           <div class="sandbox-body">
             <div>
@@ -870,14 +886,14 @@ footer{
             </div>
             <div class="ctrl-panel">
               <div class="ctrl-row">
-                <label><span>比例增益 Kp</span><span id="l3kpVal">2.0 m²/s</span></label>
+                <label><span>比例增益 <span class="m"><i>K</i><sub>p</sub></span></span><span id="l3kpVal">2.0 m²/s</span></label>
                 <input id="l3kp" type="range" min="0.5" max="20" step="0.5" value="2.0">
               </div>
               <div class="btn-row">
-                <button class="ui-btn active" data-l3kp="2">Kp = 2</button>
-                <button class="ui-btn" data-l3kp="5">Kp = 5</button>
-                <button class="ui-btn" data-l3kp="9">Kp = 9</button>
-                <button class="ui-btn" data-l3kp="18">Kp = 18</button>
+                <button class="ui-btn active" data-l3kp="2"><span class="m"><i>K</i><sub>p</sub></span> = 2</button>
+                <button class="ui-btn" data-l3kp="5"><span class="m"><i>K</i><sub>p</sub></span> = 5</button>
+                <button class="ui-btn" data-l3kp="9"><span class="m"><i>K</i><sub>p</sub></span> = 9</button>
+                <button class="ui-btn" data-l3kp="18"><span class="m"><i>K</i><sub>p</sub></span> = 18</button>
               </div>
               <div class="readout" id="l3Readout"></div>
             </div>
@@ -886,16 +902,16 @@ footer{
 
         <div class="callout">
           <b>用一句话彻底搞懂“纯 P 静差”：</b><br>
-          水箱底孔一直在漏水。如果水位真的爬到了目标 <code>1.0 m</code>，那么误差 <code>e = 1.0 − 1.0 = 0</code>，纯比例控制器算出进水量 <code>q_c = Kp × 0 = 0</code>——<b>水龙头直接关死了</b>，水位立马往下掉！所以系统只能被迫“留着一点误差”，靠这点误差乘以 <code>Kp</code> 持续给水，刚好顶住底孔漏水。
+          水箱底孔一直在漏水。如果水位真的爬到了目标 <code>1.0 m</code>，那么误差 <code>e = 1.0 − 1.0 = 0</code>，纯比例控制器算出进水量 <span class="m"><i>q</i><sub>c</sub> = <i>K</i><sub>p</sub> × 0 = 0</span>——<b>水龙头直接关死了</b>，水位立马往下掉！所以系统只能被迫“留着一点误差”，靠这点误差乘以 <code>Kp</code> 持续给水，刚好顶住底孔漏水。
         </div>
 
         <h3><span class="step-num">2</span>闭环框图与稳态公式对照</h3>
         <div class="eq-box">
-          闭环传递函数：
-          <span class="tok tok-int">H(s) / R(s)</span> =
-          <span class="tok tok-gain">Kp</span> / ( s + 1 + <span class="tok tok-gain">Kp</span> )
-          &nbsp;⇒&nbsp;
-          稳态水位 <span class="tok tok-in">h(∞) = Kp / (1 + Kp)</span>
+          <span>闭环传递函数：</span>
+          <span class="tok tok-int"><math display="inline"><mfrac><mrow><mi>H</mi><mo>(</mo><mi>s</mi><mo>)</mo></mrow><mrow><mi>R</mi><mo>(</mo><mi>s</mi><mo>)</mo></mrow></mfrac></math></span>
+          <math display="inline"><mo>=</mo><mfrac><msub><mi>K</mi><mi>p</mi></msub><mrow><mi>s</mi><mo>+</mo><mn>1</mn><mo>+</mo><msub><mi>K</mi><mi>p</mi></msub></mrow></mfrac><mspace width="1.0em"/><mo>⇒</mo><mspace width="1.0em"/></math>
+          <span>稳态水位</span>
+          <span class="tok tok-in"><math display="inline"><mi>h</mi><mo>(</mo><mi>∞</mi><mo>)</mo><mo>=</mo><mfrac><msub><mi>K</mi><mi>p</mi></msub><mrow><mn>1</mn><mo>+</mo><msub><mi>K</mi><mi>p</mi></msub></mrow></mfrac></math></span>
         </div>
 
         <div class="svg-wrap">
@@ -921,10 +937,10 @@ footer{
             <text x="231" y="52" text-anchor="middle" font-size="11" font-family="monospace" fill="#5a697d">误差 e</text>
 
             <polygon points="266,35 344,61 266,87" fill="#fef5e1" stroke="#b87614" stroke-width="2"/>
-            <text x="292" y="66" text-anchor="middle" font-size="14" font-weight="700" fill="#8e5807">Kp</text>
+            <text x="292" y="66" text-anchor="middle" font-size="14" font-weight="700" fill="#8e5807"><tspan font-style="italic">K</tspan><tspan dy="3.5" font-size="78%">p</tspan><tspan dy="-3.5">&#8203;</tspan></text>
 
             <line x1="344" y1="61" x2="418" y2="61" stroke="#1c2b3f" stroke-width="2" marker-end="url(#arr3)"/>
-            <text x="381" y="52" text-anchor="middle" font-size="11" font-family="monospace" fill="#5a697d">q_c</text>
+            <text x="381" y="52" text-anchor="middle" font-size="11" font-family="monospace" fill="#5a697d"><tspan font-style="italic">q</tspan><tspan dy="3.5" font-size="78%">c</tspan><tspan dy="-3.5">&#8203;</tspan></text>
 
             <rect x="422" y="34" width="144" height="54" rx="7" fill="#e7eef8" stroke="#1d3557" stroke-width="2"/>
             <text x="494" y="57" text-anchor="middle" font-size="13" font-weight="700" fill="#1d3557">Tank (水箱)</text>
@@ -947,7 +963,7 @@ footer{
         <h3><span class="step-num">3</span>动手验证</h3>
         <div class="tabs">
           <div class="tab-head">
-            <button class="tab-btn active" data-tab="l3-fast">路线 A：一键跑通（Kp=2, 5, 9 同图）</button>
+            <button class="tab-btn active" data-tab="l3-fast">路线 A：一键跑通（<span class="m"><i>K</i><sub>p</sub></span>=2, 5, 9 同图）</button>
             <button class="tab-btn" data-tab="l3-build">路线 B：自己手搭步骤</button>
           </div>
           <div class="tab-pane active" id="l3-fast">
@@ -955,7 +971,7 @@ footer{
               <code>run_lesson(3)</code>
               <button type="button" data-copy="run_lesson(3)">复制命令</button>
             </div>
-            <p>自动画出 <b>Kp = 2, 5, 9</b> 三条曲线并打印稳态值：<b>0.667 m、0.833 m、0.900 m</b>，一眼看到增益越大误差越小，但仍未到 1.0 m。</p>
+            <p>自动画出 <b><span class="m"><i>K</i><sub>p</sub></span> = 2, 5, 9</b> 三条曲线并打印稳态值：<b>0.667 m、0.833 m、0.900 m</b>，一眼看到增益越大误差越小，但仍未到 1.0 m。</p>
           </div>
           <div class="tab-pane" id="l3-build">
             <ol>
@@ -967,9 +983,9 @@ footer{
         </div>
 
         <details class="quiz">
-          <summary>微检验：如果只用纯 P 控制，要求稳态水位至少到 0.90 m，Kp 至少要设多大？</summary>
+          <summary>微检验：如果只用纯 P 控制，要求稳态水位至少到 0.90 m，<span class="m"><i>K</i><sub>p</sub></span> 至少要设多大？</summary>
           <div class="quiz-ans">
-            <b>答案：Kp ≥ 9 m²/s。</b> 由 <code>Kp / (1 + Kp) = 0.9</code> 解得 <code>Kp = 9</code>。现实中无限调大 Kp 会让泵瞬间超负荷饱和、还把传感器噪声放大。下一课我们就用“积分 I 项”优雅解决！
+            <b>答案：<span class="m"><i>K</i><sub>p</sub></span> ≥ 9 m²/s。</b> 由 <math display="inline"><mfrac><msub><mi>K</mi><mi>p</mi></msub><mrow><mn>1</mn><mo>+</mo><msub><mi>K</mi><mi>p</mi></msub></mrow></mfrac><mo>=</mo><mn>0.9</mn></math> 解得 <code>Kp = 9</code>。现实中无限调大 <span class="m"><i>K</i><sub>p</sub></span> 会让泵瞬间超负荷饱和、还把传感器噪声放大。下一课我们就用“积分 I 项”优雅解决！
           </div>
         </details>
 
@@ -995,7 +1011,7 @@ footer{
         </div>
 
         <h3><span class="step-num">1</span>先玩 1 分钟：依次点下面 4 个按钮，看曲线逐级进化</h3>
-        <p>对象是一台直流电机 <code>G(s) = 20 / (0.5s + 1)</code>（每加 1 V 稳态转速 20 rad/s，时间常数 0.5 s），驱动器电压上限 <code>±12 V</code>。在 <b>t = 3 s</b> 时传送带突然加重（等效给电机叠加 −1.5 V 阻力扰动）。</p>
+        <p>对象是一台直流电机 <math display="inline"><mi>G</mi><mo>(</mo><mi>s</mi><mo>)</mo><mo>=</mo><mfrac><mn>20</mn><mrow><mn>0.5</mn><mi>s</mi><mo>+</mo><mn>1</mn></mrow></mfrac></math>（每加 1 V 稳态转速 20 rad/s，时间常数 0.5 s），驱动器电压上限 <code>±12 V</code>。在 <b>t = 3 s</b> 时传送带突然加重（等效给电机叠加 −1.5 V 阻力扰动）。</p>
 
         <div class="sandbox">
           <div class="sandbox-bar">
@@ -1015,15 +1031,15 @@ footer{
                 <button class="ui-btn rust" data-pid="sat">④ 目标30看限幅</button>
               </div>
               <div class="ctrl-row">
-                <label><span>比例 Kp</span><span id="l4kpVal">0.50</span></label>
+                <label><span>比例 <span class="m"><i>K</i><sub>p</sub></span></span><span id="l4kpVal">0.50</span></label>
                 <input id="l4kp" type="range" min="0.1" max="1.5" step="0.05" value="0.5">
               </div>
               <div class="ctrl-row">
-                <label><span>积分 Ki（消静差/抗扰）</span><span id="l4kiVal">8.0</span></label>
+                <label><span>积分 <span class="m"><i>K</i><sub>i</sub></span>（消静差/抗扰）</span><span id="l4kiVal">8.0</span></label>
                 <input id="l4ki" type="range" min="0" max="15" step="0.5" value="8">
               </div>
               <div class="ctrl-row">
-                <label><span>微分 Kd（提前刹车）</span><span id="l4kdVal">0.020</span></label>
+                <label><span>微分 <span class="m"><i>K</i><sub>d</sub></span>（提前刹车）</span><span id="l4kdVal">0.020</span></label>
                 <input id="l4kd" type="range" min="0" max="0.06" step="0.005" value="0.02">
               </div>
               <div class="ctrl-row">
@@ -1040,15 +1056,15 @@ footer{
 
         <div class="map-grid">
           <div class="map-item">
-            <div class="m-title"><span class="dot" style="background:#5a697d"></span>Step 4A · 仅 P (Kp=0.5)</div>
+            <div class="m-title"><span class="dot" style="background:#5a697d"></span>Step 4A · 仅 P (<span class="m"><i>K</i><sub>p</sub></span>=0.5)</div>
             启动停在 <b>9.09 rad/s</b>；3 s 加重负载后直接掉到 <b>6.36 rad/s</b> 爬不回去。
           </div>
           <div class="map-item">
-            <div class="m-title"><span class="dot" style="background:#c4532b"></span>Step 4B · 加 I (Ki=8)</div>
+            <div class="m-title"><span class="dot" style="background:#c4532b"></span>Step 4B · 加 I (<span class="m"><i>K</i><sub>i</sub></span>=8)</div>
             I 项不断累加误差，自动拉回 <b>10.0 rad/s 零静差</b>（3 s 掉速也能拉回）；代价是启动冲过头到 <b>~12.1 rad/s</b>。
           </div>
           <div class="map-item">
-            <div class="m-title"><span class="dot" style="background:#1d3557"></span>Step 4C · 加 D (Kd=0.02) + 限幅</div>
+            <div class="m-title"><span class="dot" style="background:#1d3557"></span>Step 4C · 加 D (<span class="m"><i>K</i><sub>d</sub></span>=0.02) + 限幅</div>
             D 见转速猛涨提前减压，峰值压回 <b>~11.0 rad/s</b>；目标升到 30 rad/s 时指令冲到 27 V，被 <code>Saturation</code> 截平在 <b>12 V</b>。
           </div>
         </div>
@@ -1079,7 +1095,7 @@ footer{
             <text x="254" y="103" text-anchor="middle" font-size="10.5" font-family="monospace" fill="#8e5807">P, I, D, N=20</text>
 
             <line x1="308" y1="89" x2="352" y2="89" stroke="#1c2b3f" stroke-width="2" marker-end="url(#arr4)"/>
-            <text x="330" y="80" text-anchor="middle" font-size="10.5" font-family="monospace" fill="#5a697d">u_cmd</text>
+            <text x="330" y="80" text-anchor="middle" font-size="10.5" font-family="monospace" fill="#5a697d"><tspan font-style="italic">u</tspan><tspan dy="3.5" font-size="78%">cmd</tspan><tspan dy="-3.5">&#8203;</tspan></text>
 
             <rect x="356" y="64" width="84" height="50" rx="7" fill="#fdebe4" stroke="#c4532b" stroke-width="2"/>
             <text x="398" y="86" text-anchor="middle" font-size="12" font-weight="700" fill="#a53d1b">Saturation</text>
@@ -1090,7 +1106,7 @@ footer{
 
             <!-- Disturbance step + Sum -->
             <rect x="454" y="8" width="90" height="36" rx="6" fill="#fdebe4" stroke="#c4532b" stroke-width="1.8"/>
-            <text x="499" y="25" text-anchor="middle" font-size="11" font-weight="700" fill="#a53d1b">扰动 Step d_u</text>
+            <text x="499" y="25" text-anchor="middle" font-size="11" font-weight="700" fill="#a53d1b">扰动 Step <tspan font-style="italic">d</tspan><tspan dy="3.5" font-size="78%">u</tspan><tspan dy="-3.5">&#8203;</tspan></text>
             <text x="499" y="38" text-anchor="middle" font-size="10" font-family="monospace" fill="#a53d1b">t=3s: -1.5V</text>
             <line x1="499" y1="44" x2="499" y2="69" stroke="#c4532b" stroke-width="2" marker-end="url(#arr4r)"/>
 
@@ -1212,7 +1228,7 @@ legend('Location', 'southeast'); hold off;</code></pre>
         <h3><span class="step-num">3</span>运行结果预览与动手验证</h3>
         <div class="sandbox">
           <div class="sandbox-bar">
-            <span>第 5 课标准扫描结果对照图（Kp = 1, 2, 5, 10）</span>
+            <span>第 5 课标准扫描结果对照图（<span class="m"><i>K</i><sub>p</sub></span> = 1, 2, 5, 10）</span>
             <span style="font-weight:400;color:var(--muted)">跑完 run_lesson(5) 应看到与下图完全一致的 4 条曲线</span>
           </div>
           <div style="padding:14px">
@@ -1282,16 +1298,16 @@ legend('Location', 'southeast'); hold off;</code></pre>
             </div>
             <div class="ctrl-panel">
               <div class="btn-row">
-                <button class="ui-btn active" data-l6="base">① 基准 Kc=20, τv=0.03s</button>
-                <button class="ui-btn" data-l6="fast">② 提增益 Kc=80, τv=0.03s</button>
-                <button class="ui-btn rust" data-l6="slow">③ 慢阀 Kc=80, τv=0.5s</button>
+                <button class="ui-btn active" data-l6="base">① 基准 <span class="m"><i>K</i><sub>c</sub></span>=20, <span class="m"><i>τ</i><sub>v</sub></span>=0.03s</button>
+                <button class="ui-btn" data-l6="fast">② 提增益 <span class="m"><i>K</i><sub>c</sub></span>=80, <span class="m"><i>τ</i><sub>v</sub></span>=0.03s</button>
+                <button class="ui-btn rust" data-l6="slow">③ 慢阀 <span class="m"><i>K</i><sub>c</sub></span>=80, <span class="m"><i>τ</i><sub>v</sub></span>=0.5s</button>
               </div>
               <div class="ctrl-row">
-                <label><span>比例增益 Kc</span><span id="l6kcVal">20 V/m</span></label>
+                <label><span>比例增益 <span class="m"><i>K</i><sub>c</sub></span></span><span id="l6kcVal">20 V/m</span></label>
                 <input id="l6kc" type="range" min="10" max="120" step="5" value="20">
               </div>
               <div class="ctrl-row">
-                <label><span>阀时间常数 τv</span><span id="l6tvVal">0.03 s</span></label>
+                <label><span>阀时间常数 <span class="m"><i>τ</i><sub>v</sub></span></span><span id="l6tvVal">0.03 s</span></label>
                 <input id="l6tv" type="range" min="0.01" max="0.60" step="0.01" value="0.03">
               </div>
               <div class="btn-row">
@@ -1305,16 +1321,19 @@ legend('Location', 'southeast'); hold off;</code></pre>
         <div class="callout info">
           <b>和水箱做一次灵魂对比：</b><br>
           • <b>漏水水箱</b>：想停在 1 m，必须一直补水抵消底孔漏水 → 控制器输出不能为 0 → 纯 P 必须留误差。<br>
-          • <b>理想无泄漏液压缸</b>：进油流量 <code>Q = Ap · v</code>，一旦活塞到达 50 mm，只要把阀口关回中位（<code>u = 0 V</code>，流量 = 0），油被封死在缸里，活塞就稳稳停在 50 mm 不动了！也就是说，<b>液压缸本身自带“积分记忆” <code>X(s)/Q(s) = 1/(Ap·s)</code></b>。
+          • <b>理想无泄漏液压缸</b>：进油流量 <span class="m"><i>Q</i> = <i>A</i><sub>p</sub>·<i>v</i></span>，一旦活塞到达 50 mm，只要把阀口关回中位（<code>u = 0 V</code>，流量 = 0），油被封死在缸里，活塞就稳稳停在 50 mm 不动了！也就是说，<b>液压缸本身自带“积分记忆” <math display="inline"><mfrac><mrow><mi>X</mi><mo>(</mo><mi>s</mi><mo>)</mo></mrow><mrow><mi>Q</mi><mo>(</mo><mi>s</mi><mo>)</mo></mrow></mfrac><mo>=</mo><mfrac><mn>1</mn><mrow><msub><mi>A</mi><mi>p</mi></msub><mi>s</mi></mrow></mfrac></math></b>。
         </div>
 
         <h3><span class="step-num">2</span>把“阀动态”和“缸积分”拆开画，速度位置一目了然</h3>
         <div class="eq-box">
-          阀口速度增益 <span class="tok tok-gain">Kv = Kq / Ap = 0.02 m/(s·V)</span>
-          &nbsp;⇒&nbsp;
-          <span class="tok tok-int">X(s) / U(s)</span> =
-          <span class="tok tok-in">Kv / (τv·s + 1)</span> ×
-          <span class="tok tok-int">(1 / s)</span>
+          <span>阀口速度增益</span>
+          <span class="tok tok-gain"><math display="inline"><msub><mi>K</mi><mi>v</mi></msub><mo>=</mo><mfrac><msub><mi>K</mi><mi>q</mi></msub><msub><mi>A</mi><mi>p</mi></msub></mfrac><mo>=</mo><mn>0.02</mn><mspace width="0.2em"/><mi mathvariant="normal">m/(s</mi><mo>⋅</mo><mi mathvariant="normal">V)</mi></math></span>
+          <math display="inline"><mo>⇒</mo></math>
+          <span class="tok tok-int"><math display="inline"><mfrac><mrow><mi>X</mi><mo>(</mo><mi>s</mi><mo>)</mo></mrow><mrow><mi>U</mi><mo>(</mo><mi>s</mi><mo>)</mo></mrow></mfrac></math></span>
+          <math display="inline"><mo>=</mo></math>
+          <span class="tok tok-in"><math display="inline"><mfrac><msub><mi>K</mi><mi>v</mi></msub><mrow><msub><mi>τ</mi><mi>v</mi></msub><mi>s</mi><mo>+</mo><mn>1</mn></mrow></mfrac></math></span>
+          <math display="inline"><mo>⋅</mo></math>
+          <span class="tok tok-int"><math display="inline"><mfrac><mn>1</mn><mi>s</mi></mfrac></math></span>
         </div>
 
         <div class="svg-wrap">
@@ -1338,7 +1357,7 @@ legend('Location', 'southeast'); hold off;</code></pre>
 
             <line x1="165" y1="68" x2="200" y2="68" stroke="#1c2b3f" stroke-width="2" marker-end="url(#arr6)"/>
             <polygon points="204,44 274,68 204,92" fill="#fef5e1" stroke="#b87614" stroke-width="2"/>
-            <text x="228" y="73" text-anchor="middle" font-size="13" font-weight="700" fill="#8e5807">Kc</text>
+            <text x="228" y="73" text-anchor="middle" font-size="13" font-weight="700" fill="#8e5807"><tspan font-style="italic">K</tspan><tspan dy="3.5" font-size="78%">c</tspan><tspan dy="-3.5">&#8203;</tspan></text>
 
             <line x1="274" y1="68" x2="310" y2="68" stroke="#1c2b3f" stroke-width="2" marker-end="url(#arr6)"/>
             <rect x="314" y="44" width="76" height="48" rx="7" fill="#fdebe4" stroke="#c4532b" stroke-width="2"/>
@@ -1350,7 +1369,7 @@ legend('Location', 'southeast'); hold off;</code></pre>
 
             <rect x="434" y="42" width="136" height="52" rx="7" fill="#e7eef8" stroke="#1d3557" stroke-width="2"/>
             <text x="502" y="63" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d3557">阀 + 流量转速度</text>
-            <text x="502" y="81" text-anchor="middle" font-size="11" font-family="monospace" fill="#1d3557">0.02 / (τv·s + 1)</text>
+            <text x="502" y="81" text-anchor="middle" font-size="11" font-family="monospace" fill="#1d3557">0.02 / (<tspan font-style="italic">τ</tspan><tspan dy="3.5" font-size="78%">v</tspan><tspan dy="-3.5">&#8203;</tspan>·s + 1)</text>
 
             <line x1="570" y1="68" x2="616" y2="68" stroke="#1c2b3f" stroke-width="2" marker-end="url(#arr6)"/>
             <text x="593" y="59" text-anchor="middle" font-size="11" font-family="monospace" fill="#1d7867">v (m/s)</text>
@@ -1364,9 +1383,9 @@ legend('Location', 'southeast'); hold off;</code></pre>
 
             <circle cx="722" cy="68" r="3.5" fill="#c4532b"/>
             <path d="M 722 68 L 722 146 L 148 146 L 148 88" fill="none" stroke="#c4532b" stroke-width="2" marker-end="url(#arr6r)"/>
-            <text x="435" y="138" text-anchor="middle" font-size="11.5" fill="#a53d1b">位移传感器反馈 x (m) —— 闭环特征多项式为 τv·s² + s + Kc·Kv（τv 越大，阻尼比越小！）</text>
+            <text x="435" y="138" text-anchor="middle" font-size="11.5" fill="#a53d1b">位移传感器反馈 x (m) —— 闭环特征多项式为 <tspan font-style="italic">τ</tspan><tspan dy="3.5" font-size="78%">v</tspan><tspan dy="-3.5">&#8203;</tspan>·s² + s + <tspan font-style="italic">K</tspan><tspan dy="3.5" font-size="78%">c</tspan><tspan dy="-3.5">&#8203;</tspan><tspan font-style="italic">K</tspan><tspan dy="3.5" font-size="78%">v</tspan><tspan dy="-3.5">&#8203;</tspan>（<tspan font-style="italic">τ</tspan><tspan dy="3.5" font-size="78%">v</tspan><tspan dy="-3.5">&#8203;</tspan> 越大，阻尼比越小！）</text>
           </svg>
-          <div class="svg-cap">图 6-1：拆成“阀一阶” + “缸积分器”，既等价于 <code>0.02/[s(τv·s+1)]</code>，又能单独监测速度 v</div>
+          <div class="svg-cap">图 6-1：拆成“阀一阶” + “缸积分器”，既等价于 <math display="inline"><mfrac><mn>0.02</mn><mrow><mi>s</mi><mo>(</mo><msub><mi>τ</mi><mi>v</mi></msub><mi>s</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></mfrac></math>，又能单独监测速度 v</div>
         </div>
 
         <div class="callout warn">
@@ -1384,7 +1403,7 @@ legend('Location', 'southeast'); hold off;</code></pre>
               <code>run_lesson(6)</code>
               <button type="button" data-copy="run_lesson(6)">复制命令</button>
             </div>
-            <p>自动输出位置与速度双图：<b>Kc=20</b> 时 6 s 约 45.5 mm、15 s 约 49.88 mm；<b>Kc=80</b> 快速零静差；把阀变慢到 <b>τv = 0.5 s</b> 后阻尼变小，冲到约 <b>56 mm</b> 再回到 50 mm。</p>
+            <p>自动输出位置与速度双图：<b><span class="m"><i>K</i><sub>c</sub></span> = 20</b> 时 6 s 约 45.5 mm、15 s 约 49.88 mm；<b><span class="m"><i>K</i><sub>c</sub></span> = 80</b> 快速零静差；把阀变慢到 <b><span class="m"><i>τ</i><sub>v</sub></span> = 0.5 s</b> 后阻尼变小，冲到约 <b>56 mm</b> 再回到 50 mm。</p>
           </div>
           <div class="tab-pane" id="l6-build">
             <ol>
@@ -1397,7 +1416,7 @@ legend('Location', 'southeast'); hold off;</code></pre>
         <details class="quiz">
           <summary>微检验：如果断开位置反馈，直接给阀一个恒定 1 V 电压（且阀已稳定），活塞每秒走多少毫米？把电压撤回 0 V 后活塞停在哪？</summary>
           <div class="quiz-ans">
-            <b>答案：每秒走 20 mm（Kv = 0.02 m/(s·V)）。</b> 电压归零后流量归零、速度归零，理想模型下活塞会死死停在当前走到的位置，不会退回原点。
+            <b>答案：每秒走 20 mm（<span class="m"><i>K</i><sub>v</sub></span> = 0.02 m/(s·V)）。</b> 电压归零后流量归零、速度归零，理想模型下活塞会死死停在当前走到的位置，不会退回原点。
           </div>
         </details>
 
@@ -1423,11 +1442,11 @@ legend('Location', 'southeast'); hold off;</code></pre>
         </div>
 
         <h3><span class="step-num">1</span>先玩 30 秒：拖动定步长 h，亲眼看 1 ms 快阀在 2.5 ms 步长下算炸</h3>
-        <p>继续沿用第 6 课的液压缸，只把阀换成一个高频响快阀：<b>τv = 1 ms（0.001 s）</b>。如果用定步长欧拉法（<code>ode1</code>），拖动下面步长滑块超过 2 ms，就像“每 2.5 秒才睁眼看一次路猛打方向盘”，每次都打过头，速度曲线瞬间正负锯齿发散！</p>
+        <p>继续沿用第 6 课的液压缸，只把阀换成一个高频响快阀：<b><span class="m"><i>τ</i><sub>v</sub></span> = 1 ms（0.001 s）</b>。如果用定步长欧拉法（<code>ode1</code>），拖动下面步长滑块超过 2 ms，就像“每 2.5 秒才睁眼看一次路猛打方向盘”，每次都打过头，速度曲线瞬间正负锯齿发散！</p>
 
         <div class="sandbox">
           <div class="sandbox-bar">
-            <span>交互沙盒 7 · 快阀（τv = 1 ms）在不同欧拉步长 h 下的真假波形</span>
+            <span>交互沙盒 7 · 快阀（<span class="m"><i>τ</i><sub>v</sub></span> = 1 ms）在不同欧拉步长 h 下的真假波形</span>
             <span style="font-weight:400;color:var(--muted)">深蓝平滑线 = 真实物理速度 · 陶土红折线 = 定步长 ode1 算出的结果</span>
           </div>
           <div class="sandbox-body">
@@ -1476,7 +1495,7 @@ legend('Location', 'southeast'); hold off;</code></pre>
 
             <line x1="164" y1="65" x2="208" y2="65" stroke="#1c2b3f" stroke-width="2" marker-end="url(#arr7)"/>
             <rect x="212" y="42" width="112" height="46" rx="6" fill="#fef5e1" stroke="#b87614" stroke-width="2"/>
-            <text x="268" y="69" text-anchor="middle" font-size="12" font-weight="700" fill="#8e5807">Kc + 限幅 ±10V</text>
+            <text x="268" y="69" text-anchor="middle" font-size="12" font-weight="700" fill="#8e5807"><tspan font-style="italic">K</tspan><tspan dy="3" font-size="78%">c</tspan><tspan dy="-3"> + 限幅 ±10V</tspan></text>
 
             <line x1="324" y1="65" x2="378" y2="65" stroke="#1c2b3f" stroke-width="2" marker-end="url(#arr7)"/>
             <text x="351" y="56" text-anchor="middle" font-size="10.5" font-family="monospace" fill="#5a697d">valve_cmd_V</text>
@@ -1568,15 +1587,15 @@ legend('Location', 'southeast'); hold off;</code></pre>
                 <button class="ui-btn rust" data-l8="sat">③ 强 PI（触发 10 V 饱和）</button>
               </div>
               <div class="ctrl-row">
-                <label><span>比例增益 Kp</span><span id="l8kpVal">100 V/m</span></label>
+                <label><span>比例增益 <span class="m"><i>K</i><sub>p</sub></span></span><span id="l8kpVal">100 V/m</span></label>
                 <input id="l8kp" type="range" min="40" max="350" step="10" value="100">
               </div>
               <div class="ctrl-row">
-                <label><span>积分增益 Ki</span><span id="l8kiVal">150 V/(m·s)</span></label>
+                <label><span>积分增益 <span class="m"><i>K</i><sub>i</sub></span></span><span id="l8kiVal">150 V/(m·s)</span></label>
                 <input id="l8ki" type="range" min="0" max="250" step="10" value="150">
               </div>
               <div class="ctrl-row">
-                <label><span>2 s 外负载力 FL</span><span id="l8flVal">1000 N</span></label>
+                <label><span>2 s 外负载力 <span class="m"><i>F</i><sub>L</sub></span></span><span id="l8flVal">1000 N</span></label>
                 <input id="l8fl" type="range" min="0" max="2000" step="100" value="1000">
               </div>
               <div class="readout" id="l8Readout"></div>
@@ -1585,26 +1604,38 @@ legend('Location', 'southeast'); hold off;</code></pre>
         </div>
 
         <h3><span class="step-num">2</span>拆成两半看，四阶方程一点都不吓人（8A 容腔建压 + 8B 牛顿推重物）</h3>
-        <div class="eq-box" style="text-align:left;font-size:17.5px;padding:16px 22px">
-          <div><b>① 阀一阶动态</b>：τv·ż + z = u &nbsp;（和第 6 课完全一样，τv = 0.03 s）</div>
-          <div><b>② 8A 流量连续性（第 1 课积木！）</b>：
-            <span class="tok tok-int">dpL/dt</span> =
-            <span class="tok tok-gain">(4βe / Vt)</span> ×
-            <span style="font-size:1.15em">(</span>
-              <span class="tok tok-in">Kq·z</span> −
-              <span class="tok tok-fb">Ap·v</span> −
-              <span class="tok tok-fb">C·pL</span>
-            <span style="font-size:1.15em">)</span>
+        <div class="eq-box eq-stack">
+          <div class="eq-row">
+            <b>① 阀一阶动态：</b>
+            <math display="inline"><msub><mi>τ</mi><mi>v</mi></msub><mover><mi>z</mi><mo>˙</mo></mover><mo>+</mo><mi>z</mi><mo>=</mo><mi>u</mi></math>
+            <span style="font-size:15px;color:var(--muted)">（和第 6 课完全一样，<span class="m"><i>τ</i><sub>v</sub> = 0.03 s</span>）</span>
           </div>
-          <div><b>③ 8B 负载力平衡（第 2 课积木！）</b>：
-            <span class="tok tok-int">dv/dt</span> =
-            <span class="tok tok-gain">(1 / m)</span> ×
-            <span style="font-size:1.15em">(</span>
-              <span class="tok tok-in">Ap·pL</span> −
-              <span class="tok tok-fb">b·v</span> −
-              <span class="tok tok-fb">FL</span>
-            <span style="font-size:1.15em">)</span>，
-            <span class="tok tok-int">dx/dt = v</span>
+          <div class="eq-row">
+            <b>② 8A 流量连续性（第 1 课积木）：</b>
+            <span class="tok tok-int"><math display="inline"><mfrac><mrow><mi mathvariant="normal">d</mi><msub><mi>p</mi><mi>L</mi></msub></mrow><mrow><mi mathvariant="normal">d</mi><mi>t</mi></mrow></mfrac></math></span>
+            <math display="inline"><mo>=</mo></math>
+            <span class="tok tok-gain"><math display="inline"><mfrac><mrow><mn>4</mn><msub><mi>β</mi><mi>e</mi></msub></mrow><msub><mi>V</mi><mi>t</mi></msub></mfrac></math></span>
+            <math display="inline"><mo>(</mo></math>
+            <span class="tok tok-in"><math display="inline"><msub><mi>K</mi><mi>q</mi></msub><mi>z</mi></math></span>
+            <math display="inline"><mo>−</mo></math>
+            <span class="tok tok-fb"><math display="inline"><msub><mi>A</mi><mi>p</mi></msub><mi>v</mi></math></span>
+            <math display="inline"><mo>−</mo></math>
+            <span class="tok tok-fb"><math display="inline"><mi>C</mi><msub><mi>p</mi><mi>L</mi></msub></math></span>
+            <math display="inline"><mo>)</mo></math>
+          </div>
+          <div class="eq-row">
+            <b>③ 8B 负载力平衡（第 2 课积木）：</b>
+            <span class="tok tok-int"><math display="inline"><mfrac><mrow><mi mathvariant="normal">d</mi><mi>v</mi></mrow><mrow><mi mathvariant="normal">d</mi><mi>t</mi></mrow></mfrac></math></span>
+            <math display="inline"><mo>=</mo></math>
+            <span class="tok tok-gain"><math display="inline"><mfrac><mn>1</mn><mi>m</mi></mfrac></math></span>
+            <math display="inline"><mo>(</mo></math>
+            <span class="tok tok-in"><math display="inline"><msub><mi>A</mi><mi>p</mi></msub><msub><mi>p</mi><mi>L</mi></msub></math></span>
+            <math display="inline"><mo>−</mo></math>
+            <span class="tok tok-fb"><math display="inline"><mi>b</mi><mi>v</mi></math></span>
+            <math display="inline"><mo>−</mo></math>
+            <span class="tok tok-fb"><math display="inline"><msub><mi>F</mi><mi>L</mi></msub></math></span>
+            <math display="inline"><mo>)</mo><mo>,</mo><mspace width="0.8em"/></math>
+            <span class="tok tok-int"><math display="inline"><mfrac><mrow><mi mathvariant="normal">d</mi><mi>x</mi></mrow><mrow><mi mathvariant="normal">d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mi>v</mi></math></span>
           </div>
         </div>
 
@@ -1620,7 +1651,7 @@ legend('Location', 'southeast'); hold off;</code></pre>
             </defs>
             <!-- Group 8A & 8B -->
             <rect x="86" y="14" width="298" height="178" rx="8" fill="#f3f6fb" stroke="#b9c9df" stroke-dasharray="5 4"/>
-            <text x="98" y="32" font-size="12" font-weight="700" fill="#1d3557">8A：油腔压力连续性（算压差 pL）</text>
+            <text x="98" y="32" font-size="12" font-weight="700" fill="#1d3557">8A：油腔压力连续性（算压差 <tspan font-style="italic">p</tspan><tspan dy="3.5" font-size="78%">L</tspan><tspan dy="-3.5">&#8203;</tspan>）</text>
 
             <rect x="404" y="14" width="382" height="178" rx="8" fill="#fbfaf7" stroke="#c8c2b7" stroke-dasharray="5 4"/>
             <text x="416" y="32" font-size="12" font-weight="700" fill="#8e5807">8B：牛顿力平衡（就是第 2 课双积分器！）</text>
@@ -1632,7 +1663,7 @@ legend('Location', 'southeast'); hold off;</code></pre>
 
             <!-- Kq -->
             <polygon points="100,56 146,74 100,92" fill="#e3f3ee" stroke="#1d7867" stroke-width="1.8"/>
-            <text x="115" y="78" text-anchor="middle" font-size="11.5" font-weight="700" fill="#145c4e">Kq</text>
+            <text x="115" y="78" text-anchor="middle" font-size="11.5" font-weight="700" fill="#145c4e"><tspan font-style="italic">K</tspan><tspan dy="3.5" font-size="78%">q</tspan><tspan dy="-3.5">&#8203;</tspan></text>
             <line x1="146" y1="74" x2="170" y2="74" stroke="#1c2b3f" stroke-width="2" marker-end="url(#arr8)"/>
 
             <!-- Flow Sum -->
@@ -1643,12 +1674,12 @@ legend('Location', 'southeast'); hold off;</code></pre>
 
             <line x1="204" y1="92" x2="226" y2="92" stroke="#1c2b3f" stroke-width="2" marker-end="url(#arr8)"/>
             <polygon points="230,68 298,92 230,116" fill="#fef5e1" stroke="#b87614" stroke-width="1.8"/>
-            <text x="255" y="96" text-anchor="middle" font-size="10.5" font-weight="700" fill="#8e5807">4βe/Vt</text>
+            <text x="255" y="96" text-anchor="middle" font-size="10.5" font-weight="700" fill="#8e5807">4<tspan font-style="italic">β</tspan><tspan dy="3.5" font-size="78%">e</tspan><tspan dy="-3.5">&#8203;</tspan>/<tspan font-style="italic">V</tspan><tspan dy="3.5" font-size="78%">t</tspan><tspan dy="-3.5">&#8203;</tspan></text>
 
             <line x1="298" y1="92" x2="318" y2="92" stroke="#1c2b3f" stroke-width="2" marker-end="url(#arr8)"/>
             <rect x="322" y="70" width="52" height="44" rx="6" fill="#e7eef8" stroke="#1d3557" stroke-width="2"/>
             <text x="348" y="91" text-anchor="middle" font-size="13" font-weight="700" fill="#1d3557">1/s</text>
-            <text x="348" y="106" text-anchor="middle" font-size="10" fill="#1d3557">pL</text>
+            <text x="348" y="106" text-anchor="middle" font-size="10" fill="#1d3557"><tspan font-style="italic">p</tspan><tspan dy="3.5" font-size="78%">L</tspan><tspan dy="-3.5">&#8203;</tspan></text>
 
             <!-- Leakage C feedback -->
             <circle cx="388" cy="92" r="3" fill="#c4532b"/>
@@ -1660,7 +1691,7 @@ legend('Location', 'southeast'); hold off;</code></pre>
             <!-- pL -> Ap -> Force Sum -->
             <line x1="374" y1="92" x2="416" y2="92" stroke="#1c2b3f" stroke-width="2" marker-end="url(#arr8)"/>
             <polygon points="420,74 466,92 420,110" fill="#e3f3ee" stroke="#1d7867" stroke-width="1.8"/>
-            <text x="436" y="96" text-anchor="middle" font-size="11.5" font-weight="700" fill="#145c4e">Ap</text>
+            <text x="436" y="96" text-anchor="middle" font-size="11.5" font-weight="700" fill="#145c4e"><tspan font-style="italic">A</tspan><tspan dy="3.5" font-size="78%">p</tspan><tspan dy="-3.5">&#8203;</tspan></text>
             <line x1="466" y1="92" x2="492" y2="92" stroke="#1c2b3f" stroke-width="2" marker-end="url(#arr8)"/>
 
             <!-- Force Sum -->
@@ -1671,7 +1702,7 @@ legend('Location', 'southeast'); hold off;</code></pre>
 
             <!-- External Load FL -->
             <rect x="410" y="140" width="66" height="36" rx="6" fill="#fdebe4" stroke="#c4532b" stroke-width="1.8"/>
-            <text x="443" y="162" text-anchor="middle" font-size="11" font-weight="700" fill="#a53d1b">外载 FL</text>
+            <text x="443" y="162" text-anchor="middle" font-size="11" font-weight="700" fill="#a53d1b">外载 <tspan font-style="italic">F</tspan><tspan dy="3.5" font-size="78%">L</tspan><tspan dy="-3.5">&#8203;</tspan></text>
             <path d="M 476 158 L 484 158 L 484 132 L 492 132" fill="none" stroke="#c4532b" stroke-width="1.8" marker-end="url(#arr8r)"/>
 
             <!-- 1/m -> Int v -> Int x -->
@@ -1700,18 +1731,18 @@ legend('Location', 'southeast'); hold off;</code></pre>
             <!-- Velocity cross-coupling Ap*v back to Flow Sum -->
             <path d="M 690 168 L 690 232 L 320 232" fill="none" stroke="#c4532b" stroke-width="2" marker-end="url(#arr8r)"/>
             <polygon points="316,214 264,232 316,250" fill="#fdebe4" stroke="#c4532b" stroke-width="2"/>
-            <text x="296" y="236" text-anchor="middle" font-size="12" font-weight="700" fill="#a53d1b">Ap</text>
+            <text x="296" y="236" text-anchor="middle" font-size="12" font-weight="700" fill="#a53d1b"><tspan font-style="italic">A</tspan><tspan dy="3.5" font-size="78%">p</tspan><tspan dy="-3.5">&#8203;</tspan></text>
             <path d="M 264 232 L 136 232 L 136 94 L 170 94" fill="none" stroke="#c4532b" stroke-width="2" marker-end="url(#arr8r)"/>
-            <text x="480" y="224" text-anchor="middle" font-size="11.5" fill="#a53d1b">关键耦合线：活塞一动就扫出容积流量 Ap·v，必须送回左侧流量减号端！</text>
+            <text x="480" y="224" text-anchor="middle" font-size="11.5" fill="#a53d1b">关键耦合线：活塞一动就扫出容积流量 <tspan font-style="italic">A</tspan><tspan dy="3.5" font-size="78%">p</tspan><tspan dy="-3.5">&#8203;</tspan>·v，必须送回左侧流量减号端！</text>
           </svg>
           <div class="svg-cap">图 8-1：子系统 <code>Hydraulic_Cylinder_Plant</code> 内部全貌（已在 <code>08_electrohydraulic_servo/build_model.m</code> 中 1:1 自动搭建）</div>
         </div>
 
         <div class="callout info">
           <b>三行心算，彻底看穿为什么纯 P 受载精准掉 10 mm：</b><br>
-          1. 稳态顶住 <code>FL = 1000 N</code>，需要油腔压差：<code>pL = FL / Ap = 1000 / 10⁻³ = 1.0 MPa</code>。<br>
-          2. 存在压差就会有泄漏 <code>C·pL = 2×10⁻¹¹ × 10⁶ = 2×10⁻⁵ m³/s</code>，必须一直开着阀口 <code>u = C·pL / Kq = 1.0 V</code> 补油。<br>
-          3. 纯 P（<code>Kp = 100 V/m</code>）想输出 <code>1.0 V</code>，就只能被迫留出 <code>e = u / Kp = 1.0 / 100 = 0.01 m = 10 mm</code> 的误差 → 位置掉到 <b>40 mm</b>！而 PI 的积分器会接管这 <code>1.0 V</code>，误差归零，位置稳稳回到 <b>50 mm</b>。
+          1. 稳态顶住 <span class="m"><i>F</i><sub>L</sub></span> = 1000 N，需要油腔压差：<math display="inline"><msub><mi>p</mi><mi>L</mi></msub><mo>=</mo><mfrac><msub><mi>F</mi><mi>L</mi></msub><msub><mi>A</mi><mi>p</mi></msub></mfrac><mo>=</mo><mfrac><mn>1000</mn><msup><mn>10</mn><mrow><mo>−</mo><mn>3</mn></mrow></msup></mfrac><mo>=</mo><mn>1.0</mn><mspace width="0.2em"/><mi mathvariant="normal">MPa</mi></math>。<br>
+          2. 存在压差就会有泄漏 <math display="inline"><mi>C</mi><msub><mi>p</mi><mi>L</mi></msub><mo>=</mo><mn>2</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>11</mn></mrow></msup><mo>×</mo><msup><mn>10</mn><mn>6</mn></msup><mo>=</mo><mn>2</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>5</mn></mrow></msup><mspace width="0.2em"/><msup><mi mathvariant="normal">m</mi><mn>3</mn></msup><mi mathvariant="normal">/s</mi></math>，必须一直开着阀口 <math display="inline"><mi>u</mi><mo>=</mo><mfrac><mrow><mi>C</mi><msub><mi>p</mi><mi>L</mi></msub></mrow><msub><mi>K</mi><mi>q</mi></msub></mfrac><mo>=</mo><mn>1.0</mn><mspace width="0.2em"/><mi mathvariant="normal">V</mi></math> 补油。<br>
+          3. 纯 P（<code>Kp = 100 V/m</code>）想输出 <code>1.0 V</code>，就只能被迫留出 <math display="inline"><mi>e</mi><mo>=</mo><mfrac><mi>u</mi><msub><mi>K</mi><mi>p</mi></msub></mfrac><mo>=</mo><mfrac><mn>1.0</mn><mn>100</mn></mfrac><mo>=</mo><mn>0.01</mn><mspace width="0.2em"/><mi mathvariant="normal">m</mi><mo>=</mo><mn>10</mn><mspace width="0.2em"/><mi mathvariant="normal">mm</mi></math> 的误差 → 位置掉到 <b>40 mm</b>！而 PI 的积分器会接管这 <code>1.0 V</code>，误差归零，位置稳稳回到 <b>50 mm</b>。
         </div>
 
         <table>
@@ -1719,9 +1750,9 @@ legend('Location', 'southeast'); hold off;</code></pre>
             <tr><th>教学参数（全 SI）</th><th>数值</th><th>工程意义</th></tr>
           </thead>
           <tbody>
-            <tr><td><code>τv, Kq, Ap</code></td><td><code>0.03 s</code>，<code>2e-5 m³/(s·V)</code>，<code>1e-3 m²</code></td><td>伺服阀时间常数、流量增益、有效活塞面积</td></tr>
-            <tr><td><code>Vt, βe, C</code></td><td><code>1e-3 m³</code>，<code>7e8 Pa</code>，<code>2e-11 m³/(s·Pa)</code></td><td>两腔总容积、油液有效体积模量、压差/内泄漏总系数</td></tr>
-            <tr><td><code>m, b</code></td><td><code>50 kg</code>，<code>500 N·s/m</code></td><td>负载总质量、黏性阻尼系数</td></tr>
+            <tr><td><span class="m"><i>τ</i><sub>v</sub></span>, <span class="m"><i>K</i><sub>q</sub></span>, <span class="m"><i>A</i><sub>p</sub></span></td><td><code>0.03 s</code>，<code>2e-5 m³/(s·V)</code>，<code>1e-3 m²</code></td><td>伺服阀时间常数、流量增益、有效活塞面积</td></tr>
+            <tr><td><span class="m"><i>V</i><sub>t</sub></span>, <span class="m"><i>β</i><sub>e</sub></span>, <span class="m"><i>C</i></span></td><td><code>1e-3 m³</code>，<code>7e8 Pa</code>，<code>2e-11 m³/(s·Pa)</code></td><td>两腔总容积、油液有效体积模量、压差/内泄漏总系数</td></tr>
+            <tr><td><span class="m"><i>m</i>, <i>b</i></span></td><td><code>50 kg</code>，<code>500 N·s/m</code></td><td>负载总质量、黏性阻尼系数</td></tr>
           </tbody>
         </table>
 
@@ -1750,7 +1781,7 @@ legend('Location', 'southeast'); hold off;</code></pre>
         <details class="quiz">
           <summary>微检验（结业验收题）：同样用纯 P 控制，为什么第 6 课理想缸能零误差停在 50 mm，而第 8 课加上 1000 N 外载后却掉到了 40 mm？</summary>
           <div class="quiz-ans">
-            <b>答案：因为第 8 课同时存在“外载荷（需要 1 MPa 压差顶住）”和“压力流量/内泄漏系数 C”。</b> 有压差就有泄漏流量 <code>C·pL</code>，阀口不能再回 0 V，必须长期维持 1 V 补油；纯 P 必须靠 10 mm 位置误差才能吐出这 1 V。如果 <code>C = 0</code>（完全零泄漏），或换用 PI 控制器，位置才能零静差回到 50 mm。
+            <b>答案：因为第 8 课同时存在“外载荷（需要 1 MPa 压差顶住）”和“压力流量/内泄漏系数 C”。</b> 有压差就有泄漏流量 <span class="m"><i>C</i><i>p</i><sub>L</sub></span>，阀口不能再回 0 V，必须长期维持 1 V 补油；纯 P 必须靠 10 mm 位置误差才能吐出这 1 V。如果 <code>C = 0</code>（完全零泄漏），或换用 PI 控制器，位置才能零静差回到 50 mm。
           </div>
         </details>
 
@@ -1778,9 +1809,9 @@ legend('Location', 'southeast'); hold off;</code></pre>
 一句话物理解释 + 下一次只改哪个参数：</code></pre>
         <p style="margin-bottom:6px"><b>通关本教程后，下一步对接你研究生课题的四个自然延伸：</b></p>
         <ul style="margin-top:0">
-          <li><b>非线性阀口与摩擦</b>：把线性流量 <code>Kq·z − Cv·pL</code> 换成真实节流口平方根公式 <code>Cd·w·xv·√(Δp)</code>，加入死区与库仑/Stribeck 摩擦。</li>
+          <li><b>非线性阀口与摩擦</b>：把线性流量 <span class="m"><i>K</i><sub>q</sub><i>z</i> − <i>C</i><sub>v</sub><i>p</i><sub>L</sub></span> 换成真实节流口平方根公式 <math display="inline"><msub><mi>C</mi><mi>d</mi></msub><mi>w</mi><msub><mi>x</mi><mi>v</mi></msub><msqrt><mi mathvariant="normal">Δ</mi><mi>p</mi></msqrt></math>，加入死区与库仑/Stribeck 摩擦。</li>
           <li><b>Simscape Fluids 物理建模</b>：用双向物理端口（压力与流量自动耦合）验证自己手搭的 Simulink 状态方程。</li>
-          <li><b>频域分析（Bode / 裕度）</b>：在 MATLAB 中用 <code>linmod</code> 或 Linear Analysis Tool 对比阀带宽与液压固有频率 <code>ωh = √(4βe·Ap² / (Vt·m)) ≈ 237 rad/s</code>。</li>
+          <li><b>频域分析（Bode / 裕度）</b>：在 MATLAB 中用 <code>linmod</code> 或 Linear Analysis Tool 对比阀带宽与液压固有频率 <math display="inline"><msub><mi>ω</mi><mi>h</mi></msub><mo>=</mo><msqrt><mfrac><mrow><mn>4</mn><msub><mi>β</mi><mi>e</mi></msub><msubsup><mi>A</mi><mi>p</mi><mn>2</mn></msubsup></mrow><mrow><msub><mi>V</mi><mi>t</mi></msub><mi>m</mi></mrow></mfrac></msqrt><mo>≈</mo><mn>237</mn><mspace width="0.2em"/><mi mathvariant="normal">rad/s</mi></math>。</li>
           <li><b>离散采样控制</b>：把连续 PID 换成离散采样周期（例如 1 kHz / 1 ms），复核采样延迟对高频响阀稳定性的影响。</li>
         </ul>
       </div>
@@ -2021,9 +2052,9 @@ function renderL2(dt) {
   const osPct = st.zeta < 1 ? Math.exp(-Math.PI * st.zeta / Math.sqrt(1 - st.zeta * st.zeta)) * 100 : 0;
   const regime = st.zeta < 0.99 ? '欠阻尼（超调）' : (st.zeta <= 1.02 ? '临界阻尼' : '过阻尼');
   document.getElementById('l2Readout').innerHTML =
-    `固有频率 ωn = <b>${st.wn.toFixed(1)} rad/s</b><br>` +
+    `固有频率 ω<sub>n</sub> = <b>${st.wn.toFixed(1)} rad/s</b><br>` +
     `阻尼比 ζ = <b>${st.zeta.toFixed(2)}</b> · ${regime}<br>` +
-    `稳态位移 x∞ = <b>${(st.xss * 1000).toFixed(1)} mm</b> · 超调 <b>${osPct.toFixed(1)}%</b>`;
+    `稳态位移 x<sub>∞</sub> = <b>${(st.xss * 1000).toFixed(1)} mm</b> · 超调 <b>${osPct.toFixed(1)}%</b>`;
 
   const c1 = prepCanvas(document.getElementById('cv2Mech'));
   const ctx = c1.ctx, w = c1.w;
@@ -2080,8 +2111,8 @@ function renderL3() {
   document.getElementById('l3kpVal').textContent = Kp.toFixed(1) + ' m²/s';
   document.getElementById('l3Readout').innerHTML =
     `稳态水位 h(∞) = <b>${hss.toFixed(3)} m</b><br>` +
-    `稳态误差 e_ss = <b>${ess.toFixed(3)} m</b><br>` +
-    `稳态补水 Kp·e = <b>${(Kp * ess).toFixed(3)} m³/s</b>（=漏水）<br>` +
+    `稳态误差 e<sub>ss</sub> = <b>${ess.toFixed(3)} m</b><br>` +
+    `稳态补水 K<sub>p</sub>·e = <b>${(Kp * ess).toFixed(3)} m³/s</b>（=漏水）<br>` +
     `闭环时间常数 τ = ${tauCl.toFixed(3)} s`;
 
   const c = prepCanvas(document.getElementById('cv3Plot'));
@@ -2254,7 +2285,7 @@ function renderL6(dt) {
   document.getElementById('l6tvVal').textContent = tv.toFixed(2) + ' s';
   const key = Kc + '|' + tv;
   if (key !== l6Key) { l6Cache = simIdealHyd(Kc, tv); l6Key = key; }
-  if (l6.running) { l6.t = Math.min(l6.maxT, l6.t + dt * 2.0); }
+  if (l6.running) { l6.t = Math.max(0, Math.min(l6.maxT, l6.t + dt * 2.0)); }
   const idx = Math.max(0, Math.min(l6Cache.T.length - 1, Math.floor((l6.t / l6.maxT) * (l6Cache.T.length - 1))));
   const xNow = l6Cache.X[idx], vNow = l6Cache.V[idx];
   const peak = Math.max(...l6Cache.X);
@@ -2329,11 +2360,11 @@ function renderL7() {
     x += h * dx;
     pts.push({ t: (t + h) * 1000, v: Math.max(-120, Math.min(120, v * 1000)) });
   }
-  const status = hMs > 2.0 ? '<b style="color:#c4532b">失稳爆炸（h > 2·τv）！</b>' :
+  const status = hMs > 2.0 ? '<b style="color:#c4532b">失稳爆炸（h &gt; 2τ<sub>v</sub>）！</b>' :
                  (hMs > 1.0 ? '<b style="color:#b87614">假振荡（每步过冲反号）</b>' : '<b style="color:#1d7867">数值稳定，逼近真实曲线</b>');
   document.getElementById('l7Readout').innerHTML =
-    `阀时间常数 τv = 1.00 ms<br>` +
-    `步长 h = <b>${hMs.toFixed(2)} ms</b> · 步进系数 (1−h/τv) = <b>${factor.toFixed(2)}</b><br>` +
+    `阀时间常数 τ<sub>v</sub> = 1.00 ms<br>` +
+    `步长 h = <b>${hMs.toFixed(2)} ms</b> · 步进系数 (1 − h / τ<sub>v</sub>) = <b>${factor.toFixed(2)}</b><br>` +
     `状态：${status}`;
 
   const c = prepCanvas(document.getElementById('cv7Solver'));
@@ -2483,15 +2514,16 @@ function renderStatics() { renderL3(); renderL4(); renderL5(); renderL7(); rende
 window.addEventListener('resize', renderStatics);
 renderStatics();
 
-let lastTs = performance.now();
+let lastTs = null;
 function tick(now) {
+  requestAnimationFrame(tick);
+  if (lastTs === null) lastTs = now;
   const dt = Math.max(0, Math.min(0.05, (now - lastTs) / 1000));
   lastTs = now;
   renderL0(dt);
   renderL1(dt);
   renderL2(dt);
   renderL6(dt);
-  requestAnimationFrame(tick);
 }
 requestAnimationFrame(tick);
 </script>
