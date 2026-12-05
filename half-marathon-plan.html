@@ -1651,7 +1651,7 @@ footer { padding-top: 24px; color: var(--soft); font-size: 13px; }
   function loadJSON(k, fb) { try { var r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; } catch (e) { return fb; } }
   function saveJSON(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   /* SEED-LOGS-BEGIN — Muse 端打卡种子：Marston 在微信里报的跑，由 Muse 记在这里并随页面发布；本机浏览器里自己打的勾优先（按字段合并）。由 update_seed.py 根据 checkins.json 生成，勿手改。 */
-  var SEED_LOGS = {"w1-1": {"done": true, "foot": "mild", "note": "9.06 km，1:00:44，均速 6:42/km，平均心率 160；前脚掌有点麻，左脚趾隐约有感觉，未痛出来。"}, "w1-3": {"done": true, "foot": "mild", "note": "7.18 km，51:35，均速 7:10/km，平均心率 152；2–3 km 起前脚掌挤压感，左脚第四趾更明显，无麻无痛，停下消失。"}, "w1-5": {"done": true, "note": "11.04 km，1:15:23，均速 6:49/km，平均心率 157，最高 178，平均步频 158；脚感未反馈。"}};
+  var SEED_LOGS = {"w1-1": {"done": true, "foot": "mild", "note": "9.06 km，1:00:44，均速 6:42/km，平均心率 160；前脚掌有点麻，左脚趾隐约有感觉，未痛出来。"}, "w1-3": {"done": true, "foot": "mild", "note": "7.18 km，51:35，均速 7:10/km，平均心率 152；2–3 km 起前脚掌挤压感，左脚第四趾更明显，无麻无痛，停下消失。"}, "w1-5": {"done": true, "foot": "mild", "note": "11.04 km，1:15:23，均速 6:49/km，平均心率 157，最高 178，平均步频 158；双脚都有前脚掌挤压感，起始公里不清楚。"}};
   var SEED_VOLS = {};
   /* SEED-LOGS-END */
   function mergeSeed(seed, stored) {
