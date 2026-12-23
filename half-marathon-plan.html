@@ -104,6 +104,7 @@ summary strong { display: block; font-size: 16.5px; color: var(--ink); font-fami
 .wk-right { margin-left: auto; text-align: right; flex-shrink: 0; }
 .km { display: block; font-size: 15.5px; font-weight: 700; color: var(--green); }
 .km-sub, .wk-done { display: block; font-size: 12px; color: var(--soft); }
+  .wk-actual { display: block; font-size: 13px; font-weight: 600; color: var(--accent, #e8a33d); }
 .badge { display: inline-block; font-size: 11.5px; font-weight: 600; padding: 1px 7px; border-radius: 999px; line-height: 1.5; }
 .b-base { background: var(--blue-soft); color: var(--blue); }
 .b-down, .b-taper { background: var(--green-soft); color: var(--green); }
@@ -1652,7 +1653,7 @@ footer { padding-top: 24px; color: var(--soft); font-size: 13px; }
   function saveJSON(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   /* SEED-LOGS-BEGIN — Muse 端打卡种子：Marston 在微信里报的跑，由 Muse 记在这里并随页面发布；本机浏览器里自己打的勾优先（按字段合并）。由 update_seed.py 根据 checkins.json 生成，勿手改。 */
   var SEED_LOGS = {"w1-1": {"done": true, "foot": "mild", "note": "9.06 km，1:00:44，均速 6:42/km，平均心率 160；前脚掌有点麻，左脚趾隐约有感觉，未痛出来。"}, "w1-3": {"done": true, "foot": "mild", "note": "7.18 km，51:35，均速 7:10/km，平均心率 152；2–3 km 起前脚掌挤压感，左脚第四趾更明显，无麻无痛，停下消失。"}, "w1-5": {"done": true, "foot": "mild", "note": "实际跑 11.04 km，1:15:23，均速 6:49/km，平均心率 157，最高 178，平均步频 158；双脚都有前脚掌挤压感，起始公里不清楚；课表最后一公里放松没跑。"}, "w3-2": {"done": true, "note": "实际跑 10.02 km，1:04:52，均速 6:28/km，平均心率 150，最高 172，平均步频 160；后半程加速，近5公里 30:46。原定轻松跑 7 km，实际距离与配速均超出课表。"}, "w4-1": {"done": true, "note": "12/21 晚衔接周重新开机，替代原定间歇：实际跑 6.01 km，43:12，均速 7:10/km，平均心率 140，最高 160，平均步频 164，消耗 490 千卡；前 5 km 较稳，最后一公里 6:37/km。"}, "w2-1": {"done": true, "note": "12/9 实际跑阈值课 9.13 km（原定 12/8，顺延一天完成）。"}, "w2-3": {"done": true, "note": "12/10 晚实际轻松跑 8.02 km。"}, "w2-5": {"note": "12/12 长距离 13 km 因雨大取消，未补跑。"}, "w3-1": {"note": "12/15 阈值巡航未跑。"}, "w3-3": {"note": "12/17 未跑。"}, "w3-5": {"note": "12/19–12/20 的 14 km 长距离最终取消，未补跑。"}};
-  var SEED_VOLS = {"w2": "17.2", "w3": "10.0"};
+  var SEED_VOLS = {"w2": "17.2", "w3": "10.0", "w1": "27.3"};
   /* SEED-LOGS-END */
   function mergeSeed(seed, stored) {
     var out = {};
@@ -1730,6 +1731,16 @@ footer { padding-top: 24px; color: var(--soft); font-size: 13px; }
     if (inp && document.activeElement !== inp) inp.value = v;
     var pv = document.querySelector('[data-print-vol="' + wid + '"]');
     if (pv) pv.textContent = v.trim() ? ('本周实际总跑量：' + v.trim() + ' km') : '';
+    var wkEl = document.querySelector('.week[data-wid="' + wid + '"]');
+    if (wkEl) {
+      var kmEl = wkEl.querySelector('.km');
+      var act = wkEl.querySelector('.wk-actual');
+      if (v.trim()) {
+        if (kmEl && kmEl.textContent.indexOf('计划') < 0) kmEl.textContent = '计划 ' + kmEl.textContent;
+        if (!act) { act = document.createElement('span'); act.className = 'wk-actual'; kmEl.insertAdjacentElement('afterend', act); }
+        act.textContent = '实际 ' + v.trim() + ' km';
+      } else if (act) { act.remove(); }
+    }
     drawActual(wid);
   }
 
